@@ -1,104 +1,129 @@
-# Graph Report - cyberia-content  (2026-11-14)
+# Graph Report - cyberia-content  (2026-11-28)
 
 ## Corpus Check
-- 18 files · ~23,962 words
+- 19 files · ~31,592 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 259 nodes · 758 edges · 8 communities
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.85)
+- 319 nodes · 959 edges · 13 communities
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0bd88284`
+- Built from commit: `8aa52d47`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- index.js
+- prompts.js
 - schema/definitions.js
 - content.js
 - compiler.js
 - validation/definitions.js
+- synthesizeTheme
 - package.js
 - validation/procedural.js
-- gemini-client.js
+- anthropic-client.js
+- options.js
+- index.js
+- content.js
+- stageStep
 
 ## God Nodes (most connected - your core abstractions)
-1. `kindOf()` - 42 edges
-2. `slugOf()` - 35 edges
-3. `compileDefinitions()` - 19 edges
-4. `checkDefinition()` - 17 edges
-5. `compileSaga()` - 16 edges
-6. `isLabeled()` - 16 edges
-7. `readContent()` - 16 edges
-8. `validateDefinitions()` - 13 edges
-9. `normalizePackage()` - 12 edges
-10. `validatePackage()` - 12 edges
+1. `kindOf()` - 43 edges
+2. `slugOf()` - 38 edges
+3. `checkDefinition()` - 20 edges
+4. `compileDefinitions()` - 19 edges
+5. `readContent()` - 18 edges
+6. `compileSaga()` - 16 edges
+7. `isLabeled()` - 16 edges
+8. `normalizePackage()` - 14 edges
+9. `validateDefinitions()` - 14 edges
+10. `runStep()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `readProcedural()` --indirect_call--> `slugOf()`  [INFERRED]
   src/procedural.js → src/schema/definitions.js
-- `skinOf()` --calls--> `kindOf()`  [EXTRACTED]
+- `summonedEntityOf()` --calls--> `skillLogicOf()`  [EXTRACTED]
+  src/compiler.js → src/schema/contract.js
+- `compileDefinitions()` --calls--> `validateStats()`  [EXTRACTED]
+  src/compiler.js → src/schema/contract.js
+- `compileDefinitions()` --indirect_call--> `standsInWorld()`  [INFERRED]
   src/compiler.js → src/schema/definitions.js
-- `labelOf()` --calls--> `kindOf()`  [EXTRACTED]
-  src/compiler.js → src/schema/definitions.js
-- `entityTypeDefault()` --calls--> `kindOf()`  [EXTRACTED]
-  src/compiler.js → src/schema/definitions.js
-- `entitySignature()` --calls--> `slugOf()`  [EXTRACTED]
+- `compileFoundation()` --calls--> `slugOf()`  [EXTRACTED]
   src/compiler.js → src/schema/definitions.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (8 total, 0 thin omitted)
+## Communities (13 total, 0 thin omitted)
 
-### Community 0 - "index.js"
-Cohesion: 0.09
-Nodes (46): definitionsOfKind(), fullDefinitions(), generateSaga(), GENERATION_STEPS, generationState(), nextStep(), nonEmpty(), runStep() (+38 more)
+### Community 0 - "prompts.js"
+Cohesion: 0.11
+Nodes (17): ACTION_CAPABILITY_FIELDS, actionCapabilitiesOf(), buildCustomizationGuidance(), COMPLETION_PROMPTS, definitionGuide(), describeFields(), describeSpec(), factionGuidance() (+9 more)
 
 ### Community 1 - "schema/definitions.js"
 Cohesion: 0.07
-Nodes (36): abilities, ART_BRIEF_FIELDS, artBrief(), boolean(), bounded(), CATEGORIES, CHARACTER_ARCHETYPES, color() (+28 more)
+Nodes (39): repairScope(), abilities, ART_BRIEF_FIELDS, artBrief(), behaviorsOf(), boolean(), bounded(), CHARACTER_ARCHETYPES (+31 more)
 
 ### Community 2 - "content.js"
-Cohesion: 0.09
-Nodes (41): compileContext(), FAMILIES, IGNORED_SAGAS, CONTENT_ROOT, CONTENT_VERSION, ContentError, createRegistry(), extendRegistry() (+33 more)
+Cohesion: 0.11
+Nodes (26): compileFoundation(), defaultKey(), FAMILIES, IGNORED_SAGAS, ignoredSagas(), sagaCodeOf(), CONTENT_ROOT, ARTIFACT_SCHEMA_VERSION (+18 more)
 
 ### Community 3 - "compiler.js"
-Cohesion: 0.20
-Nodes (28): compileBaseline(), compileDefinitions(), compileFoundation(), compileSaga(), defaultKey(), dialogues(), economyDocument(), entityRow() (+20 more)
+Cohesion: 0.14
+Nodes (39): compileBaseline(), compileContext(), compileDefinitions(), compileSaga(), dialogues(), economyDocument(), entityRow(), entitySignature() (+31 more)
 
 ### Community 4 - "validation/definitions.js"
-Cohesion: 0.17
-Nodes (27): entitySignature(), validateStats(), kindOf(), checkAbility(), checkCarriedAbilities(), checkCharacter(), checkComposition(), checkDefinition() (+19 more)
+Cohesion: 0.15
+Nodes (31): CONTRACT, CONTRACT_FILE, ENTITY_TYPES, isActivable(), isCarried(), isHeld(), skillLogicOf(), validateStats() (+23 more)
+
+### Community 5 - "synthesizeTheme"
+Cohesion: 0.36
+Nodes (11): synthesizeTheme(), themeStep(), effectiveRequest(), buildNamingGuidance(), pickRandom(), resolveCharacterContext(), resolveCulturalExposure(), resolveFactionContext() (+3 more)
 
 ### Community 6 - "package.js"
-Cohesion: 0.20
-Nodes (22): ACTIVABLE_TYPES, asArray(), completeInteractions(), isPlainObject(), nonEmpty(), normalizeDefinition(), normalizeFields(), normalizeObjectLayer() (+14 more)
+Cohesion: 0.21
+Nodes (21): asArray(), completeInteractions(), isPlainObject(), nonEmpty(), normalizeDefinition(), normalizeFields(), normalizeObjectLayer(), normalizePackage() (+13 more)
 
 ### Community 7 - "validation/procedural.js"
-Cohesion: 0.14
-Nodes (20): readProcedural(), readTemplates(), CONTRACT, CONTRACT_FILE, ENTITY_TYPES, COLOR_PATTERN, SLUG_PATTERN, checkDirections() (+12 more)
+Cohesion: 0.22
+Nodes (16): readProcedural(), readTemplates(), COLOR_PATTERN, SLUG_PATTERN, checkDirections(), checkFrame(), checkIdentity(), checkRoles() (+8 more)
 
-### Community 8 - "gemini-client.js"
-Cohesion: 0.31
-Nodes (5): GEMINI_API_BASE, GEMINI_DEFAULT_MODEL, GeminiClient, parseJsonLoose(), retryDelayOf()
+### Community 8 - "anthropic-client.js"
+Cohesion: 0.29
+Nodes (9): answerOf(), AnthropicClient, costOf(), failure(), parseJson(), PRICING, REQUEST_TIMEOUT_MS, retryAfterOf() (+1 more)
+
+### Community 9 - "options.js"
+Cohesion: 0.14
+Nodes (16): definitionsOfKind(), confederationsOf(), contractDigest(), FOUNDATION_LORE, GENERATOR_DEFAULTS, generatorOptions(), LORE_DIR, loreSources() (+8 more)
+
+### Community 10 - "index.js"
+Cohesion: 0.13
+Nodes (21): ADDITION_STEPS, CALL_PURPOSES, CALL_TARGETS, generateSaga(), GENERATION_STEPS, generationState(), modelOf(), nextStep() (+13 more)
+
+### Community 11 - "content.js"
+Cohesion: 0.25
+Nodes (21): createRegistry(), readFoundation(), sagaBase(), generationRegistry(), walletProblem(), checkPackage(), economyFindings(), entriesOf() (+13 more)
+
+### Community 12 - "stageStep"
+Cohesion: 0.25
+Nodes (14): additionStep(), applyRepair(), fullDefinitions(), nonEmpty(), repairStep(), reworkStep(), stageStep(), worldChanges() (+6 more)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `kindOf()` connect `validation/definitions.js` to `index.js`, `schema/definitions.js`, `content.js`, `compiler.js`, `package.js`, `validation/procedural.js`?**
-  _High betweenness centrality (0.114) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `compileDefinitions()` (e.g. with `economyDocument()` and `itemStack()`) actually correct?**
-  _`compileDefinitions()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **Should `index.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.09268707482993198 - nodes in this community are weakly interconnected._
-- **Why does `slugOf()` connect `compiler.js` to `index.js`, `schema/definitions.js`, `content.js`, `validation/definitions.js`, `package.js`, `validation/procedural.js`?**
-  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Why does `kindOf()` connect `compiler.js` to `prompts.js`, `schema/definitions.js`, `validation/definitions.js`, `package.js`, `validation/procedural.js`, `options.js`, `index.js`, `content.js`, `stageStep`?**
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+- **Are the 4 inferred relationships involving `compileDefinitions()` (e.g. with `economyDocument()` and `itemStack()`) actually correct?**
+  _`compileDefinitions()` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Should `prompts.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.10822510822510822 - nodes in this community are weakly interconnected._
+- **Why does `slugOf()` connect `compiler.js` to `prompts.js`, `schema/definitions.js`, `content.js`, `validation/definitions.js`, `synthesizeTheme`, `package.js`, `validation/procedural.js`, `options.js`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `schema/definitions.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06852497096399536 - nodes in this community are weakly interconnected._
-- **Why does `GeminiClient` connect `gemini-client.js` to `index.js`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _Cohesion score 0.06659619450317125 - nodes in this community are weakly interconnected._
+- **Why does `AnthropicClient` connect `anthropic-client.js` to `index.js`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `content.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.09216255442670537 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10810810810810811 - nodes in this community are weakly interconnected._
