@@ -81,9 +81,7 @@
     },
     "primary": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAl0lEQVR4Ae3BsQ2DMABE0e9r2YPKC7n1AszCAm69kCv2SE1EhyIKE4iuCO/x9wIHhnFa6fRa5sCHYZxWOgkzYSbMxEmtVK5opbInOrVS2cSc+EYrlU3MiT3RKebEFTEnjggzYSbMhJl4PMwCB4ZxWun0WubABcJMmAkzcVIrlTuJTq1UNjEn7iQ6xZz4BWEmzISZMBMPszctABvOkO+I8gAAAABJRU5ErkJggg=="
   },
-  "itemIds": [
-    "predictive-core"
-  ],
+  "itemIds": [],
   "registration": {
     "reason": "catalog",
     "by": "export-live 20261029T155459Z-bf9f09",

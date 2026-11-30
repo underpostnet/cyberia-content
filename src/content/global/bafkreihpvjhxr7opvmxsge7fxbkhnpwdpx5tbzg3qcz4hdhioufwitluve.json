@@ -1,0 +1,95 @@
+{
+  "definition": {
+    "schemaVersion": 1,
+    "profile": {
+      "id": "cyberia",
+      "version": 2
+    },
+    "data": {
+      "item": {
+        "id": "wood-drop-2",
+        "type": "resource",
+        "description": "",
+        "activable": false
+      },
+      "stats": {
+        "effect": 0,
+        "resistance": 0,
+        "agility": 0,
+        "range": 0,
+        "intelligence": 0,
+        "utility": 0
+      },
+      "render": {
+        "cid": "bafkreicuojnz5xdsbgnycuyilhoycicgkt74maxvh6zhtuzoumowpy6w4q",
+        "metadataCid": "bafkreiakmfu4tyzqoxhsmgxicxwhiyjqdpy6h7dodzn6iiuoivl7kyzo5e"
+      }
+    }
+  },
+  "render": {
+    "layout": {
+      "atlasHeight": 48,
+      "atlasWidth": 48,
+      "cellPixelDim": 1,
+      "frame_duration": 500,
+      "frames": {
+        "up_idle": [],
+        "down_idle": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 24,
+            "height": 24,
+            "frameIndex": 0
+          }
+        ],
+        "right_idle": [],
+        "left_idle": [],
+        "up_right_idle": [],
+        "down_right_idle": [],
+        "up_left_idle": [],
+        "down_left_idle": [],
+        "default_idle": [
+          {
+            "x": 24,
+            "y": 0,
+            "width": 24,
+            "height": 24,
+            "frameIndex": 0
+          }
+        ],
+        "up_walking": [],
+        "down_walking": [],
+        "right_walking": [],
+        "left_walking": [],
+        "up_right_walking": [],
+        "down_right_walking": [],
+        "up_left_walking": [],
+        "down_left_walking": [],
+        "none_idle": [
+          {
+            "x": 0,
+            "y": 24,
+            "width": 24,
+            "height": 24,
+            "frameIndex": 0
+          }
+        ]
+      },
+      "itemKey": "wood-drop-2",
+      "upscaleFactor": 20
+    },
+    "primary": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEI0lEQVR4Ae3BMW4TSxjA8f/ntwWyhDRKxScqMkQ0G7ocYU9Bg9iahgNYcJCRQuFT7BHownQwVFhDFQYRBbp5HsmIZTH2mpcXp8jvx609E/7CYj7NLGXg4LGlmB6/Fa7IYj7NLGXg4LGlmB6/FdYQdvRxPs2SARFmpw/YxHVe2NHH+TRLBkSYnT5gE9d5qRjp8uw4IyBABp6/yFyly7PjjIAAGXj+IjNGxQiL+TR/PgvMXh/S91ANmV+FmNjVYj7Nn88Cs9eH9D1UQ+ZXISb6KrZYzKd5dnrIkFXD+5gorBqKEBO7WsyneXZ6yJBVw/uYKKwaihATQxO2uP/kUl49/cCfWDUUISb6XOeFEe4/uZRXTz/wJ1YNRYiJPtd5YekfRvjy9dFLeqwaioO7dyhCTPS5zgs7+PL10Ut6rBqKg7t3KEJM9LnOCysVO7JqKEJMDLnOC/+RVUMRYmLIdV4YmLBF29SZFauGq9Y2dWbFqmFXwgZtU2dWrBrWCTFRuM4LO2qbOrNi1bBOiInCdV5YQxhomzrTY9VQhJiwaihCTFg1hJgoXOeFkdqmzvRYNRQhJqwaihATVg0hJgrXeeEPJuwoxIRVQ4iJ/0OICauGEBNjCD1tU2d6rBqKEBO/EyDjOi+M1DZ1pseqoQgx8TsBMq7zwgYVa1g1/BBiwqqhCDHxU+ZvWTX8EGLCqqEIMfFTZoyKlbapMwMhJqwaQkys4zovjNQ2dWYgxIRVQ4iJdVznhS0mDFg1FCEmihAT65wcKc+aOrMjq4YixEQRYmKdkyPlWVNntpiw1DZ1ZsmqYQyrhvOLbwjjtE2dWbJqGMOq4fziG8J2FStWDUWIiU1Oju7x5t0nCtd5YSSrhiLExCYnR/d48+4Theu8sEXFSFYNxfnFdwrXeeEKWTUU5xffKVznhREqVkJMDLnOC1ckxMSQ67xw69at/0T4C4v5NLOUgYPHlmJ6/FbYA2FHH+fTLBkQYXb6gE1c54X/WcVIl2fHGQEBMvD8ReYmqBhhMZ/mz2eB2etD+h6qIfOrEBPXqWKLxXyaZ6eHDFk1vI+JwqqhCDFx3SZscf/Jpbx6+oE/sWooQkz0uc4L1+AfRvjy9dFLeqwaioO7dyhCTPS5zgvXpGJHVg1FiIkh13nhmk3Yom3qzIpVw00jbNA2dWbFqmGdEBOF67ywB8JA29SZHquGIsSEVUMRYsKqIcRE4Tov7MmEHYWYsGoIMXETCD1tU2d6rBqKEBO/EyDjOi/sUcUaVg0/hJiwaihCTPyUuQkqVtqmzgyEmLBqCDGxjuu8sGcTBqwaihATRYiJdU6OlGdNndmzCUttU2eWrBrGsGo4v/iGsH8VK1YNRYiJTU6O7vHm3ScK13lhzypGsmoozi++U7jOCzdAxUqIiSHXeeHWrY3+BcsIr18ZMGvOAAAAAElFTkSuQmCC"
+  },
+  "itemIds": [],
+  "registration": {
+    "reason": "owned",
+    "by": "export-live 20261128T193503Z-2b8124",
+    "registeredAt": "2026-11-28T19:44:51.426Z",
+    "provenance": {
+      "domain": "objectlayer.org",
+      "createdBy": "service:services.cyberiaonline.com",
+      "createdAt": "2026-11-22T13:40:07.506Z"
+    }
+  }
+}
