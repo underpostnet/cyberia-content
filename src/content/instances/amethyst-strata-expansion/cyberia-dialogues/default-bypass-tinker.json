@@ -1,0 +1,35 @@
+[
+  {
+    "_id": "6b0db96e52107f012397e0f0",
+    "code": "default-bypass-tinker",
+    "order": 0,
+    "__v": 0,
+    "createdAt": "2026-11-30T17:59:10.941Z",
+    "mood": "neutral",
+    "speaker": "Ruhi Castellan-Oduya",
+    "text": "Shut the curtain, the gutter drone is listening again.",
+    "updatedAt": "2026-11-30T17:59:10.941Z"
+  },
+  {
+    "_id": "6b0db96e52107f012397e0f1",
+    "order": 1,
+    "code": "default-bypass-tinker",
+    "__v": 0,
+    "createdAt": "2026-11-30T17:59:10.941Z",
+    "mood": "happy",
+    "speaker": "Ruhi Castellan-Oduya",
+    "text": "Your soap opera buffers because the market is cheap. The patch is not.",
+    "updatedAt": "2026-11-30T17:59:10.941Z"
+  },
+  {
+    "_id": "6b0db96e52107f012397e0f2",
+    "code": "default-bypass-tinker",
+    "order": 2,
+    "__v": 0,
+    "createdAt": "2026-11-30T17:59:10.941Z",
+    "mood": "sad",
+    "speaker": "Ruhi Castellan-Oduya",
+    "text": "Yes, I know the noodles are a legal category now. Sit down.",
+    "updatedAt": "2026-11-30T17:59:10.941Z"
+  }
+]

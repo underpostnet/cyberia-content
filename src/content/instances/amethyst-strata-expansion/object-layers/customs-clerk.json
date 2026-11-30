@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db17b83b31455460b8bd9",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "customs-clerk",
+      "type": "skin",
+      "description": "A narrow, upright clerk in a grey Atlas customs smock with a gold sash and a stamp pad clipped at the belt. A clipboard tablet is tucked under one arm, and sleeve garters keep the cuffs spotless.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreifbxwbn7u4s5mx6i57e7js6qrolykz22tgt2hcnn5lwzhb3bpuhsm",
+      "metadataCid": "bafkreiamwogzczhfvltqh4qee6sddzmpr2ulebkzcad2t3qytzxisuozxe"
+    }
+  },
+  "cid": "bafkreidhy3owyqpvpra7grmywflxjzuwn6pgtm2q5ercayvxk456aua4ti",
+  "contentHash": "67c6dd6c41f57c41f34598b15774e6966f9e69b350e9222062b7573be0501c9a",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:25:15.255Z",
+  "updatedAt": "2026-11-30T17:59:23.312Z",
+  "__v": 0
+}

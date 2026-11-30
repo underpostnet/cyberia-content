@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db16a83b31455460b8b5c",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "link-bypass-patch",
+      "type": "resource",
+      "description": "A thin foil-wrapped tab that tells a neural link to skip its compliance ping, so an Instance soap opera plays through without a Nova check. The foil is printed with a cartoon noodle bowl and a price written by hand. The cell's trademark is a slightly crooked stamp.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreig622ntro2luwjmgclyledm6qemxghyt477y633fh36kghr5y5lwi",
+      "metadataCid": "bafkreig46gth3xa2uk37lmwfmmhfzcmqrrkrbihmt4s65efpkdxmi6kfpu"
+    }
+  },
+  "cid": "bafkreiafvrvdf26uyu7ddzuzhzyeafg34za7op3mlzhi5o33ilvg67ohtm",
+  "contentHash": "05ac6a32ebd4c53e31e6993e704014dbe641f73f6c5e4e8ebb7b42ea6f7dc79b",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:24:58.532Z",
+  "updatedAt": "2026-11-30T17:59:13.550Z",
+  "__v": 0
+}

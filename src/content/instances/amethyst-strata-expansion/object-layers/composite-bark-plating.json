@@ -1,5 +1,5 @@
 {
-  "_id": "6b0b336c90119822a5e29b5f",
+  "_id": "6b0de5a583b31455460ba123",
   "schemaVersion": 1,
   "profile": {
     "id": "cyberia",
@@ -10,7 +10,7 @@
       "id": "composite-bark-plating",
       "type": "breastplate",
       "description": "Protective gear fashioned from the hardened, indigo-hued stems of the local flora.",
-      "activable": false
+      "activable": true
     },
     "stats": {
       "effect": 0,
@@ -25,11 +25,11 @@
       "metadataCid": "bafkreihirkpse7hfmnzk6wweuhhlszamswe76vbutkadctyrs2czt2byem"
     }
   },
-  "cid": "bafkreiccbe4of23seraxr637zma7depx7pfj27r3pb47dlcgziffrqmucm",
-  "contentHash": "420938e2eb72244178fb7fcb01f191f7fbca9d7e3b7879f1ac46ca0a58c19413",
-  "createdBy": "system:saga-auto-run",
+  "cid": "bafkreigyc3khpzktgnkoqecspwrzlj4rxjabvr5uqjhsjjsu3ecfbtgnrq",
+  "contentHash": "d816d477e5533354e810527da395a791ba401ac7b4824f24a654d90450cccd8c",
+  "createdBy": "",
   "archivedAt": null,
-  "createdAt": "2026-11-28T20:02:52.568Z",
-  "updatedAt": "2026-11-28T20:08:01.488Z",
+  "createdAt": "2026-11-30T21:07:49.867Z",
+  "updatedAt": "2026-11-30T21:07:49.904Z",
   "__v": 0
 }

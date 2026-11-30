@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db18b83b31455460b958a",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "wedding-livestream-rig",
+      "type": "static",
+      "description": "A tripod-mounted camera rig with a dish antenna, a battery crate and a banner for the cousin's wedding, parked on the stall row and streaming to the whole enclave.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreiguspeuewrncqhubxh4fokxd6n36m43d4tb7jr5rz6sgbkjhgctgi",
+      "metadataCid": "bafkreihkio5pji26xoqfxzhpvhcowxssjga3sumkm65f7mzipmjuvacmza"
+    }
+  },
+  "cid": "bafkreicjgvqjq6liivl2rtobgsldp6wjirrc4tq5vfv5czxphgntmzukaq",
+  "contentHash": "4935609879684557a8cdc1349637fac944622e4e1da96bd166ef399b36668a04",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:25:31.284Z",
+  "updatedAt": "2026-11-30T17:59:24.355Z",
+  "__v": 0
+}

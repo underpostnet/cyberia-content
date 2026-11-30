@@ -1,0 +1,62 @@
+{
+  "_id": "6b0db16a52107f012397e089",
+  "objectLayerCid": "bafkreicadqgsabyv5qrf7mnz4iidmnub2532hvspu2d4vcshh5y4tfyvgi",
+  "__v": 0,
+  "createdAt": "2026-11-30T17:24:58.348Z",
+  "fileId": "2d89936fdd2e7190157fda06",
+  "idlePreviewFileId": "59071e829cb9adcf67f0f4f4",
+  "metadata": {
+    "itemKey": "duty-chit",
+    "atlasWidth": 50,
+    "atlasHeight": 50,
+    "cellPixelDim": 1,
+    "upscaleFactor": 20,
+    "frame_duration": 500,
+    "frames": {
+      "up_idle": [],
+      "down_idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 25,
+          "height": 25,
+          "frameIndex": 0
+        }
+      ],
+      "right_idle": [],
+      "left_idle": [],
+      "up_right_idle": [],
+      "down_right_idle": [],
+      "up_left_idle": [],
+      "down_left_idle": [],
+      "default_idle": [
+        {
+          "x": 25,
+          "y": 0,
+          "width": 25,
+          "height": 25,
+          "frameIndex": 0
+        }
+      ],
+      "up_walking": [],
+      "down_walking": [],
+      "right_walking": [],
+      "left_walking": [],
+      "up_right_walking": [],
+      "down_right_walking": [],
+      "up_left_walking": [],
+      "down_left_walking": [],
+      "none_idle": [
+        {
+          "x": 0,
+          "y": 25,
+          "width": 25,
+          "height": 25,
+          "frameIndex": 0
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-30T17:24:58.348Z",
+  "upscaleFileId": "43f8f66f0f069066d5104a8e"
+}

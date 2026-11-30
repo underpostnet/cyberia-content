@@ -1,0 +1,81 @@
+{
+  "sourceMapCode": "noodle-stall-back-room",
+  "sourceCellX": 61,
+  "sourceCellY": 57,
+  "code": "noodle-stall-counter",
+  "label": "Noodle Stall Counter",
+  "dialogCode": "default-bypass-tinker",
+  "questDialogueCodes": [
+    {
+      "questCode": "instance-diver-loop",
+      "dialogCode": "quest-talk-instance-diver-loop",
+      "_id": "6b0db96e83b31455460b9cab"
+    }
+  ],
+  "shopItems": [
+    {
+      "itemId": "link-bypass-patch",
+      "priceItemId": "coin",
+      "priceQty": 3,
+      "_id": "6b0db96e83b31455460b9ca8"
+    },
+    {
+      "itemId": "link-bypass-patch",
+      "priceItemId": "scrap-alloy",
+      "priceQty": 2,
+      "_id": "6b0db96e83b31455460b9ca9"
+    },
+    {
+      "itemId": "neural-link",
+      "priceItemId": "coin",
+      "priceQty": 25,
+      "_id": "6b0db96e83b31455460b9caa"
+    }
+  ],
+  "craftRecipes": [
+    {
+      "outputItems": [
+        {
+          "itemId": "link-bypass-patch",
+          "qty": 2,
+          "_id": "6b0db96e83b31455460b9ca5"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "scrap-alloy",
+          "qty": 1,
+          "_id": "6b0db96e83b31455460b9ca6"
+        },
+        {
+          "itemId": "rustbark-log",
+          "qty": 1,
+          "_id": "6b0db96e83b31455460b9ca7"
+        }
+      ],
+      "craftTimeMs": 6000,
+      "fee": 1,
+      "_id": "6b0db96e83b31455460b9ca4"
+    }
+  ],
+  "storageSlots": 12,
+  "buybackItems": [
+    "rustbark-log",
+    "scrap-alloy"
+  ],
+  "burnItems": [],
+  "market": {
+    "marketCode": "",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0db96e52107f012397e104",
+  "createdAt": "2026-11-30T17:59:10.955Z",
+  "updatedAt": "2026-11-30T17:59:34.077Z",
+  "__v": 0
+}

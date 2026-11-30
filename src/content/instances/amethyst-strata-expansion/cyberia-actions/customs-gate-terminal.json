@@ -1,0 +1,81 @@
+{
+  "sourceMapCode": "stall-row-gutters",
+  "sourceCellX": 57,
+  "sourceCellY": 51,
+  "code": "customs-gate-terminal",
+  "label": "Customs Gate Terminal",
+  "dialogCode": "default-customs-clerk",
+  "questDialogueCodes": [
+    {
+      "questCode": "curtain-stays-shut",
+      "dialogCode": "quest-talk-curtain-stays-shut",
+      "_id": "6b0db96e83b31455460b9ca0"
+    },
+    {
+      "questCode": "wedding-livestream-cover",
+      "dialogCode": "quest-talk-wedding-livestream-cover",
+      "_id": "6b0db96e83b31455460b9ca1"
+    }
+  ],
+  "shopItems": [],
+  "craftRecipes": [
+    {
+      "outputItems": [
+        {
+          "itemId": "rustbark-log",
+          "qty": 1,
+          "_id": "6b0db96e83b31455460b9c9b"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "scrap-alloy",
+          "qty": 1,
+          "_id": "6b0db96e83b31455460b9c9c"
+        }
+      ],
+      "craftTimeMs": 3000,
+      "fee": 2,
+      "_id": "6b0db96e83b31455460b9c9a"
+    },
+    {
+      "outputItems": [
+        {
+          "itemId": "scrap-alloy",
+          "qty": 1,
+          "_id": "6b0db96e83b31455460b9c9e"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "hatchet",
+          "qty": 1,
+          "_id": "6b0db96e83b31455460b9c9f"
+        }
+      ],
+      "craftTimeMs": 3000,
+      "fee": 3,
+      "_id": "6b0db96e83b31455460b9c9d"
+    }
+  ],
+  "storageSlots": 0,
+  "buybackItems": [],
+  "burnItems": [
+    "hatchet"
+  ],
+  "market": {
+    "marketCode": "frontier-exchange",
+    "selection": "items",
+    "itemIds": [
+      "link-bypass-patch"
+    ],
+    "listingModes": [
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0db96e52107f012397e102",
+  "createdAt": "2026-11-30T17:59:10.949Z",
+  "updatedAt": "2026-11-30T17:59:34.072Z",
+  "__v": 0
+}

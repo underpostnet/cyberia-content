@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0db96e52107f012397e0fc",
+    "order": 0,
+    "code": "quest-talk-every-patch-declared",
+    "__v": 0,
+    "createdAt": "2026-11-30T17:59:10.947Z",
+    "mood": "angry",
+    "speaker": "Sayeed Kroll",
+    "text": "A wedding feed rig is a sacred broth ceremony? My scanner says the rig is a restricted noodle appliance, and the scanner has never once been wrong about noodles.",
+    "updatedAt": "2026-11-30T17:59:10.947Z"
+  },
+  {
+    "_id": "6b0db96e52107f012397e0fd",
+    "code": "quest-talk-every-patch-declared",
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-11-30T17:59:10.947Z",
+    "mood": "neutral",
+    "speaker": "Sayeed Kroll",
+    "text": "Very well. I will record the stall row as a broth ceremony, provided nobody says sacred to my face again. The duty is paid, the chits are counted, and my scanner is, regrettably, convinced.",
+    "updatedAt": "2026-11-30T17:59:10.947Z"
+  }
+]

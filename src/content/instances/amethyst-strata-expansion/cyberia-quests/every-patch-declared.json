@@ -1,0 +1,54 @@
+{
+  "sourceMapCode": "stall-row-gutters",
+  "sourceCellX": 57,
+  "sourceCellY": 51,
+  "code": "every-patch-declared",
+  "title": "Every Patch, Please",
+  "description": "Pilar will stop counting out loud once the stamp duty is paid in full, but the Zenith levy assessor has noticed the foil wrappers and is circling the counter with a permit scanner. Buy duty chits at the levy desk, pay the duty in full, then talk Sayeed Kroll out of the idea that a noodle stall is a restricted zone.",
+  "prerequisiteCodes": [
+    "curtain-stays-shut"
+  ],
+  "unlocksQuestCodes": [
+    "instance-diver-loop"
+  ],
+  "steps": [
+    {
+      "id": "pay-the-stamp-duty",
+      "description": "Buy thirty duty chits at the levy permit desk and place them on the customs counter. Pilar will count each one aloud, slowly, and then count them again.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "duty-chit",
+          "quantity": 30,
+          "_id": "6b0db96e83b31455460b9c8c"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c8b"
+    },
+    {
+      "id": "explain-the-noodles-to-the-assessor",
+      "description": "Sayeed Kroll is convinced the stall row is a restricted zone. Tell him the wedding livestream rig is a sacred broth ceremony and see whether his permit scanner believes you.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "levy-assessor",
+          "quantity": 1,
+          "_id": "6b0db96e83b31455460b9c8e"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c8d"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "link-bypass-patch",
+      "quantity": 2,
+      "_id": "6b0db96e83b31455460b9c8a"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0db96e52107f012397e0e5",
+  "createdAt": "2026-11-30T17:59:10.926Z",
+  "updatedAt": "2026-11-30T17:59:34.065Z",
+  "__v": 0
+}

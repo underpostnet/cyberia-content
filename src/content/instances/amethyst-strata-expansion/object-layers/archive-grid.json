@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee944660e7bc1a92991f",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "archive-grid",
+      "type": "floor",
+      "description": "The white-lined floor grid of a civic archive Instance.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreig6n67ncui25ih3hj5tkk5jxd7uahzpkjs7jdzb5tl25cv5ocl7du",
+      "metadataCid": "bafkreiachxd7wl45c4fawap2o2o3hxzca6mxoxulozhop66inl75o2eume"
+    }
+  },
+  "cid": "bafkreievygzyaa7giy47gepwsjt34vi27mg3fsts3m2h7p7ktphre7wzgu",
+  "contentHash": "95c1b38003e64639f311f69267be551afb0db2ca72db347fbfea9bcf127ed935",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:23.758Z",
+  "updatedAt": "2026-11-28T19:51:23.790Z",
+  "__v": 0
+}

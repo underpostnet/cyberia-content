@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0db96e52107f012397e100",
+    "order": 0,
+    "code": "quest-talk-wedding-livestream-cover",
+    "__v": 0,
+    "createdAt": "2026-11-30T17:59:10.948Z",
+    "mood": "happy",
+    "speaker": "Pilar Ndiaye-Vos",
+    "text": "The wedding feed is certified as a regional broth recipe. I read every line aloud, including the cousin's vows, which were mostly about noodles. I stamped it twice, which is what the feed deserves.",
+    "updatedAt": "2026-11-30T17:59:10.948Z"
+  },
+  {
+    "_id": "6b0db96e52107f012397e101",
+    "code": "quest-talk-wedding-livestream-cover",
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-11-30T17:59:10.948Z",
+    "mood": "happy",
+    "speaker": "Pilar Ndiaye-Vos",
+    "text": "The gutter drone has been told it is only cleaning gutters, and it hummed agreement. In twelve years of stamping crates I have never been hummed at before. I have decided to find it charming, which is not in my job description.",
+    "updatedAt": "2026-11-30T17:59:10.948Z"
+  }
+]

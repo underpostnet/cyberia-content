@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db18583b31455460b8f3a",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "gutter-drone",
+      "type": "static",
+      "description": "A round, hovering cleaner the size of a serving tray, with four drooping brush arms and a fogged lens that always tilts toward the noodle stall. The cell hides spare patches in its under-belly hatch, and the drone believes it is doing gutter maintenance. Its hum is slightly off-key.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreiclsxauixfnqwisampfpdehd4i35oejjkug4kimrcnu22utluspli",
+      "metadataCid": "bafkreifk6h52pwbfbjzdsweftahyw5by6wnvyi4zkn33ssiqs2jish22jq"
+    }
+  },
+  "cid": "bafkreiazomhiwvrfljfroishc6s37q3gtkdofp6lxyzsljkubgjih3ollu",
+  "contentHash": "19730e8b56255a4b17224717a5bfc3669a86e2bfcbbe3325a554099283edcb5d",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:25:25.255Z",
+  "updatedAt": "2026-11-30T17:59:23.592Z",
+  "__v": 0
+}

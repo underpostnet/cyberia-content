@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1226",
+    "code": "default-index-pillar",
+    "order": 0,
+    "speaker": "Index Pillar",
+    "text": "A glowing index column that holds a slice of an archive Instance.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.353Z",
+    "updatedAt": "2026-11-28T15:05:30.353Z",
+    "__v": 0
+  }
+]

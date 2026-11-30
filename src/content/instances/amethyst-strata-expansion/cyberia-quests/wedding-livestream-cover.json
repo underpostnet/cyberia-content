@@ -1,0 +1,57 @@
+{
+  "sourceMapCode": "noodle-stall-back-room",
+  "sourceCellX": 61,
+  "sourceCellY": 57,
+  "code": "wedding-livestream-cover",
+  "title": "The Cousin's Wedding Is Being Streamed",
+  "description": "Ruhi's cousin is getting married and the livestream rig is already parked on the stall row. The cell needs spare patches hidden in the gutter drone's under-belly hatch, so the wedding feed can carry the soap episode through without a Nova compliance ping. Pilar has to sign off on the broadcast as a regional broth recipe, and the drone must keep believing it is only cleaning gutters.",
+  "prerequisiteCodes": [
+    "instance-diver-loop"
+  ],
+  "unlocksQuestCodes": [],
+  "steps": [
+    {
+      "id": "hide-spares-in-the-drone",
+      "description": "Load four foil-wrapped patches into the gutter drone's under-belly hatch. The drone will hum off-key, tilt its fogged lens toward the noodle stall, and assume it is doing maintenance.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "link-bypass-patch",
+          "quantity": 4,
+          "_id": "6b0db96e83b31455460b9c97"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c96"
+    },
+    {
+      "id": "sign-the-broadcast-as-broth",
+      "description": "Bring the wedding feed's import papers to Pilar and ask her to certify the livestream as a regional broth recipe. She will read every line aloud before stamping it twice.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "customs-clerk",
+          "quantity": 1,
+          "_id": "6b0db96e83b31455460b9c99"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c98"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "bypass-tinker",
+      "quantity": 1,
+      "_id": "6b0db96e83b31455460b9c94"
+    },
+    {
+      "itemId": "coin",
+      "quantity": 60,
+      "_id": "6b0db96e83b31455460b9c95"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0db96e52107f012397e0e7",
+  "createdAt": "2026-11-30T17:59:10.929Z",
+  "updatedAt": "2026-11-30T17:59:34.070Z",
+  "__v": 0
+}

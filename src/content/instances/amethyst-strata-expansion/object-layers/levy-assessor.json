@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db18183b31455460b8c12",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "levy-assessor",
+      "type": "skin",
+      "description": "A broad-shouldered Zenith assessor in a pressed red tunic, a brass permit scanner on a lanyard and a collar stiff with rank pins. White gloves are always on and the sleeves are always pressed.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreigqbvhw5vjasy654mpfnf25agqrv7iavui4wpporkmeriktpxwcga",
+      "metadataCid": "bafkreiesqgfk6gyusk3ep5auqfj7jr3xs34kt3cqqs44doer6h2eibktyi"
+    }
+  },
+  "cid": "bafkreifpaen2sf3xvvqewwjchm6e5i6cgjmfy66dnn2mpj24hpm3aqegzq",
+  "contentHash": "af011ba91777ad604b59223b3c4ea3c232585c7bc36b74c7a75c3bd9b04086cc",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:25:21.227Z",
+  "updatedAt": "2026-11-30T17:59:23.754Z",
+  "__v": 0
+}

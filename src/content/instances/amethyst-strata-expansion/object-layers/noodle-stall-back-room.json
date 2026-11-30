@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db17983b31455460b8bc4",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "noodle-stall-back-room",
+      "type": "obstacle",
+      "description": "The walled-in back of the noodle stall: a steamed-up cubby with a soldering bench, foil-wrapped shelves and a ledger no customs clerk has ever opened.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreia5qngg7qj6oppxx3vfxzyzdgtq5ohwfgiane7kusi2dfrlumu3ua",
+      "metadataCid": "bafkreibbutnmwkdfkvlg3dxifin7le5hzaed2xeigeehiojw55kwe77bue"
+    }
+  },
+  "cid": "bafkreif6qh2wtkmkg64hsplz3yvza3ya4llbxf4buxsyt6qoojazn4zhmm",
+  "contentHash": "be81f569a98a37b8793d79de2b906f00e2d61b9781a5e589fa0e724196f32763",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:25:13.055Z",
+  "updatedAt": "2026-11-30T17:59:17.460Z",
+  "__v": 0
+}

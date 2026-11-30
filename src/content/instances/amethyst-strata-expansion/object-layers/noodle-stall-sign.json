@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db18783b31455460b9151",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "noodle-stall-sign",
+      "type": "static",
+      "description": "A hand-painted sign with a cartoon noodle bowl and a crooked stall name, hung above the counter and lit by a single sodium bulb.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreiei7rboqvw56pyyzme4z2za5sabhsov2zmyamkwkawi45l7fbg5ii",
+      "metadataCid": "bafkreiabgrxeltgcoa5w6ktj7q6nxljihu77dinz5goygqlxzbcovwetoi"
+    }
+  },
+  "cid": "bafkreietdhhj226745tfrny2pppuyy2xeim4unnrxsdrsvjd3gbdbpe43i",
+  "contentHash": "9319ce9d6bdfe76658b71a7bdf4c63572219ca35b1bc87195523d98230bc9cda",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:25:27.233Z",
+  "updatedAt": "2026-11-30T17:59:24.152Z",
+  "__v": 0
+}

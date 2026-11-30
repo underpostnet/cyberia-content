@@ -1,0 +1,54 @@
+{
+  "sourceMapCode": "noodle-stall-back-room",
+  "sourceCellX": 61,
+  "sourceCellY": 57,
+  "code": "instance-diver-loop",
+  "title": "Doors That Open Onto Your Own Kitchen",
+  "description": "A soap episode got stuck in the Soap Mirror Lobby again, and two Instance divers have started following customers around the index pillars looking for the rest of the plot. Ruhi needs them thinned out before the cell's paying customers start buffering in circles. Come back and report that the doors have stopped leading to the room you just left.",
+  "prerequisiteCodes": [
+    "every-patch-declared"
+  ],
+  "unlocksQuestCodes": [
+    "wedding-livestream-cover"
+  ],
+  "steps": [
+    {
+      "id": "clear-the-index-pillars",
+      "description": "Enter the Soap Mirror Lobby and deal with the two Instance divers who keep grabbing customers by the buffer. They are not villains, merely very keen fans of an episode that ended in 2041.",
+      "objectives": [
+        {
+          "type": "kill",
+          "itemId": "instance-diver",
+          "quantity": 2,
+          "_id": "6b0db96e83b31455460b9c91"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c90"
+    },
+    {
+      "id": "report-the-looping-doors",
+      "description": "Return to the back room and tell Ruhi that the door you came through opened onto the same stall twice, and that the memory cantor is still on its third hour of the same confession.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "bypass-tinker",
+          "quantity": 1,
+          "_id": "6b0db96e83b31455460b9c93"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c92"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "coin",
+      "quantity": 40,
+      "_id": "6b0db96e83b31455460b9c8f"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0db96e52107f012397e0e6",
+  "createdAt": "2026-11-30T17:59:10.928Z",
+  "updatedAt": "2026-11-30T17:59:34.068Z",
+  "__v": 0
+}

@@ -1,0 +1,52 @@
+{
+  "sourceMapCode": "noodle-stall-back-room",
+  "sourceCellX": 61,
+  "sourceCellY": 57,
+  "code": "curtain-stays-shut",
+  "title": "The Curtain Stays Shut",
+  "description": "Ruhi's soap opera is buffering through the back-room wall again, and a customer on the stall row is about to start a fight over the last episode. Fetch the foil-wrapped stock from the back room, then carry it out to the gutters and get Pilar to stamp the tabs as something other than what they are.",
+  "prerequisiteCodes": [],
+  "unlocksQuestCodes": [
+    "every-patch-declared"
+  ],
+  "steps": [
+    {
+      "id": "fetch-foil-stock",
+      "description": "Take two foil-wrapped patches from the back-room shelf before the broth goes cold and the neighbours start humming the theme tune.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "link-bypass-patch",
+          "quantity": 2,
+          "_id": "6b0db96e83b31455460b9c87"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c86"
+    },
+    {
+      "id": "declare-the-tabs-to-pilar",
+      "description": "Walk the tabs out to the stall row and hand them to Pilar Ndiaye-Vos, who will inspect each one twice and count them aloud in the wrong order.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "customs-clerk",
+          "quantity": 1,
+          "_id": "6b0db96e83b31455460b9c89"
+        }
+      ],
+      "_id": "6b0db96e83b31455460b9c88"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "coin",
+      "quantity": 25,
+      "_id": "6b0db96e83b31455460b9c85"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0db96e52107f012397e0e4",
+  "createdAt": "2026-11-30T17:59:10.923Z",
+  "updatedAt": "2026-11-30T17:59:34.063Z",
+  "__v": 0
+}

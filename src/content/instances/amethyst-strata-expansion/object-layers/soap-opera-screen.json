@@ -1,0 +1,35 @@
+{
+  "_id": "6b0db17983b31455460b8bcc",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "soap-opera-screen",
+      "type": "static",
+      "description": "A cracked wall-mounted screen in the back room that plays the enclave's soap operas through a bypass feed, buffering at the worst moments and humming through the wall into the stall row.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreiczkmvrdn3lkndvbvdguej3xildppjbs74sbvmhnxqikn5wplwxyi",
+      "metadataCid": "bafkreidhnrkrewurwhgiuraawkgemtsye7veynu3ay4kxaoffmg7m2urie"
+    }
+  },
+  "cid": "bafkreiayq6nw75nonwft7v55bxp5vf7i6vghdrwdbcfrmbekzkxord2kdu",
+  "contentHash": "18879b6ff5ae6d8b3fd7bd0ddfda97e8f54c71c6c3088b16048acaaee88f4a1d",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T17:25:13.546Z",
+  "updatedAt": "2026-11-30T17:59:17.583Z",
+  "__v": 0
+}

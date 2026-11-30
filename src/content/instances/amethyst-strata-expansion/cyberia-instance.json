@@ -14,13 +14,16 @@
     "athel-ferrum-outpost",
     "sap-logic-array",
     "verdant-buffer-zone",
-    "the-bloom-apex"
+    "the-bloom-apex",
+    "noodle-stall-back-room",
+    "soap-mirror-lobby",
+    "stall-row-gutters"
   ],
   "portals": [
     {
       "sourceMapCode": "amethyst-foliage-expanse",
-      "sourceCellX": 27,
-      "sourceCellY": 56,
+      "sourceCellX": 53,
+      "sourceCellY": 5,
       "targetMapCode": "athel-ferrum-outpost",
       "targetCellX": 16,
       "targetCellY": 10,
@@ -40,24 +43,69 @@
       "sourceCellX": 7,
       "sourceCellY": 18,
       "targetMapCode": "verdant-buffer-zone",
-      "targetCellX": 24,
-      "targetCellY": 12,
+      "targetCellX": 42,
+      "targetCellY": 13,
       "portalMode": "inter-portal"
     },
     {
       "sourceMapCode": "verdant-buffer-zone",
       "sourceCellX": 24,
       "sourceCellY": 12,
+      "targetMapCode": "the-bloom-apex",
+      "targetCellX": 58,
+      "targetCellY": 15,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "the-bloom-apex",
+      "sourceCellX": 58,
+      "sourceCellY": 15,
+      "targetMapCode": "noodle-stall-back-room",
+      "targetCellX": 39,
+      "targetCellY": 10,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "noodle-stall-back-room",
+      "sourceCellX": 39,
+      "sourceCellY": 10,
+      "targetMapCode": "soap-mirror-lobby",
+      "targetCellX": 48,
+      "targetCellY": 42,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "soap-mirror-lobby",
+      "sourceCellX": 1,
+      "sourceCellY": 7,
+      "targetMapCode": "stall-row-gutters",
+      "targetCellX": 53,
+      "targetCellY": 0,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "stall-row-gutters",
+      "sourceCellX": 53,
+      "sourceCellY": 0,
       "targetMapCode": "amethyst-foliage-expanse",
       "targetCellX": 53,
       "targetCellY": 5,
       "portalMode": "inter-portal"
     },
     {
+      "sourceMapCode": "amethyst-foliage-expanse",
+      "sourceCellX": 27,
+      "sourceCellY": 56,
+      "targetMapCode": "amethyst-foliage-expanse",
+      "targetCellX": 53,
+      "targetCellY": 5,
+      "portalMode": "intra-portal"
+    },
+    {
       "sourceMapCode": "athel-ferrum-outpost",
       "sourceCellX": 16,
       "sourceCellY": 10,
-      "targetMapCode": "verdant-buffer-zone",
+      "targetMapCode": "noodle-stall-back-room",
       "targetCellX": -1,
       "targetCellY": -1,
       "portalMode": "inter-random"
@@ -66,95 +114,119 @@
       "sourceMapCode": "athel-ferrum-outpost",
       "sourceCellX": 35,
       "sourceCellY": 38,
-      "targetMapCode": "athel-ferrum-outpost",
-      "targetCellX": 16,
+      "targetMapCode": "noodle-stall-back-room",
+      "targetCellX": 39,
       "targetCellY": 10,
-      "portalMode": "intra-portal"
+      "portalMode": "inter-portal"
     },
     {
       "sourceMapCode": "sap-logic-array",
       "sourceCellX": 58,
       "sourceCellY": 58,
-      "targetMapCode": "verdant-buffer-zone",
-      "targetCellX": -1,
-      "targetCellY": -1,
-      "portalMode": "inter-random"
-    },
-    {
-      "sourceMapCode": "verdant-buffer-zone",
-      "sourceCellX": 31,
-      "sourceCellY": 25,
-      "targetMapCode": "amethyst-foliage-expanse",
-      "targetCellX": 53,
-      "targetCellY": 5,
-      "portalMode": "inter-portal"
+      "targetMapCode": "sap-logic-array",
+      "targetCellX": 7,
+      "targetCellY": 18,
+      "portalMode": "intra-portal"
     },
     {
       "sourceMapCode": "verdant-buffer-zone",
       "sourceCellX": 42,
       "sourceCellY": 13,
+      "targetMapCode": "athel-ferrum-outpost",
+      "targetCellX": 16,
+      "targetCellY": 10,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "verdant-buffer-zone",
+      "sourceCellX": 31,
+      "sourceCellY": 25,
       "targetMapCode": "verdant-buffer-zone",
-      "targetCellX": -1,
-      "targetCellY": -1,
-      "portalMode": "intra-random"
-    },
-    {
-      "sourceMapCode": "amethyst-foliage-expanse",
-      "sourceCellX": 53,
-      "sourceCellY": 5,
-      "targetMapCode": "the-bloom-apex",
-      "targetCellX": -1,
-      "targetCellY": -1,
-      "portalMode": "inter-random"
-    },
-    {
-      "sourceMapCode": "the-bloom-apex",
-      "sourceCellX": 58,
-      "sourceCellY": 15,
-      "targetMapCode": "amethyst-foliage-expanse",
-      "targetCellX": -1,
-      "targetCellY": -1,
-      "portalMode": "inter-random"
+      "targetCellX": 24,
+      "targetCellY": 12,
+      "portalMode": "intra-portal"
     },
     {
       "sourceMapCode": "the-bloom-apex",
       "sourceCellX": 26,
       "sourceCellY": 34,
-      "targetMapCode": "amethyst-foliage-expanse",
+      "targetMapCode": "athel-ferrum-outpost",
       "targetCellX": -1,
       "targetCellY": -1,
       "portalMode": "inter-random"
+    },
+    {
+      "sourceMapCode": "noodle-stall-back-room",
+      "sourceCellX": 0,
+      "sourceCellY": 59,
+      "targetMapCode": "noodle-stall-back-room",
+      "targetCellX": 39,
+      "targetCellY": 10,
+      "portalMode": "intra-portal"
+    },
+    {
+      "sourceMapCode": "soap-mirror-lobby",
+      "sourceCellX": 48,
+      "sourceCellY": 42,
+      "targetMapCode": "sap-logic-array",
+      "targetCellX": 58,
+      "targetCellY": 58,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "stall-row-gutters",
+      "sourceCellX": 10,
+      "sourceCellY": 45,
+      "targetMapCode": "stall-row-gutters",
+      "targetCellX": -1,
+      "targetCellY": -1,
+      "portalMode": "intra-random"
     }
   ],
   "mapLayout": [
-    {
-      "mapCode": "amethyst-foliage-expanse",
-      "x": 0,
-      "y": 0
-    },
     {
       "mapCode": "athel-ferrum-outpost",
       "x": 2,
       "y": -1
     },
     {
+      "mapCode": "stall-row-gutters",
+      "x": 0,
+      "y": -1
+    },
+    {
+      "mapCode": "amethyst-foliage-expanse",
+      "x": -1,
+      "y": 0
+    },
+    {
       "mapCode": "sap-logic-array",
+      "x": 5,
+      "y": 0
+    },
+    {
+      "mapCode": "noodle-stall-back-room",
       "x": 1,
       "y": 0
     },
     {
       "mapCode": "verdant-buffer-zone",
-      "x": 1,
-      "y": 1
+      "x": 3,
+      "y": 0
     },
     {
       "mapCode": "the-bloom-apex",
       "x": 2,
-      "y": 0
+      "y": 2
+    },
+    {
+      "mapCode": "soap-mirror-lobby",
+      "x": 0,
+      "y": 1
     }
   ],
-  "preview": "6b0b361d90119822a5e2bcd8",
-  "previewKey": "ddc6131bb052bd7e3a7102840bfe6161",
+  "preview": "6b0dd0f383b31455460ba0e4",
+  "previewKey": "1062dc8fd4f7b274c2f6cc2466926b54",
   "playerSpawn": {
     "sourceMapCode": "sap-logic-array",
     "sourceCellX": 35,
@@ -164,8 +236,8 @@
   "seed": "",
   "topologyMode": "procedural",
   "conf": "6a4019d98df0fac6c13c2168",
-  "revision": 15,
+  "revision": 18,
   "createdAt": "2026-06-27T18:13:51.301Z",
-  "updatedAt": "2026-11-28T20:08:40.071Z",
+  "updatedAt": "2026-11-30T19:39:31.247Z",
   "__v": 0
 }

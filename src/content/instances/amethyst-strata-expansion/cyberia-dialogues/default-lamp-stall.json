@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d121a",
+    "code": "default-lamp-stall",
+    "order": 0,
+    "speaker": "Lamp Stall",
+    "text": "A market stall lit by a sodium lamp, stacked with salvaged goods.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.327Z",
+    "updatedAt": "2026-11-28T15:05:30.327Z",
+    "__v": 0
+  }
+]
