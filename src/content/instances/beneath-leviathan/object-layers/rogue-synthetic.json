@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee9a4660e7bc1a92994f",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "rogue-synthetic",
+      "type": "skin",
+      "description": "A service Synthetic with its owner insignia scraped off and its casing patched by its own hands.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 10,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 3
+    },
+    "render": {
+      "cid": "bafkreibpoweg4ta7ysi3wcjejcnj66o3xnjjmjuwovjs54pj6lgbrr6xfe",
+      "metadataCid": "bafkreifbjoyirrrf4bcgqxmyx7nphngrplor3exnctvbfhvhaetzdmn5aq"
+    }
+  },
+  "cid": "bafkreib4eeatsgcsfyv3jvgxw2zkapjjf4q2tb4wkecsqtcfg2lvz4zg3a",
+  "contentHash": "3c21013918522e2bb4d4d7b6b2a03d292f21a987965105284c4536975cf326d8",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:33.913Z",
+  "updatedAt": "2026-11-28T19:51:33.943Z",
+  "__v": 0
+}

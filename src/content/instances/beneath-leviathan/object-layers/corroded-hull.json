@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3097c8612a79411a4d46",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "corroded-hull",
+      "type": "obstacle",
+      "description": "The hull of a wrecked ship half dissolved by chemical tides.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreigotfcwu7i2xatpxzxgcf726au2v3cjxijqmrasnhoygmvc7mpdk4",
+  "contentHash": "ce99456a7d1ab826fbe6e6117faf029aaec49ba1306441269dd8332a2fb1e357",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:47.254Z",
+  "updatedAt": "2026-11-28T19:50:47.279Z",
+  "__v": 0
+}

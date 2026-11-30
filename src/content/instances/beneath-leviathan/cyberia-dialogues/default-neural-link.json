@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d122e",
+    "code": "default-neural-link",
+    "order": 0,
+    "speaker": "Neural Link",
+    "text": "A port and interface that connects a body to an Instance.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.369Z",
+    "updatedAt": "2026-11-28T15:05:30.369Z",
+    "__v": 0
+  }
+]

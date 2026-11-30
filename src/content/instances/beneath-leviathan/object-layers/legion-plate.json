@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8a4660e7bc1a9298f1",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "legion-plate",
+      "type": "breastplate",
+      "description": "Iron Legion chest armor: graphite plates with a red chevron.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 22,
+      "agility": -10,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 2
+    },
+    "render": {
+      "cid": "bafkreicasbvg6wvq3hzyftdo4btt24mjcqipthpjzyyysscckgppp66z4q",
+      "metadataCid": "bafkreihfxhwvdnj7njyeqb5qacxtyebjt2v2h5dzehk2pne2bejxsevmym"
+    }
+  },
+  "cid": "bafkreick7nz4cmfwjbzbisnh3bbbzh7b4gl62ymegzch4hozjvyz2pumwa",
+  "contentHash": "4afb73c130b648721449a7d8421c9fe1e197ed618436447e1dd94d719d3e8cb0",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:31.394Z",
+  "updatedAt": "2026-11-28T19:51:31.456Z",
+  "__v": 0
+}

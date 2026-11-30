@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee894660e7bc1a9298eb",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "cracked-card",
+      "type": "resource",
+      "description": "A pre-Cataclysm trading card split by a hairline crack from corner to corner, with no entry in any catalogue of the card halls. Its printed numbers read differently on each look. Inside a Nova municipal tax-records Instance the stat box rewrites itself, and the debts it names move with it on the physical layer.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 1,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreidl5yt2lgjxn3h2nkdirarckok4dx5zahax7jynxlxzpkt2cdqina",
+      "metadataCid": "bafkreiezvyb3p3cqeky4xqbpcgipqwjog36uk7ogccai3ax3o7qk6eljti"
+    }
+  },
+  "cid": "bafkreifm5q4uzss4sfzhzfuwmkgda2gicdm5n2s7d2rfrztx6k5ez52jxe",
+  "contentHash": "acec394cca5c91727c9696628c3068c810d9d6ea5f1ea258e677f2ba4cf749b9",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:26.347Z",
+  "updatedAt": "2026-11-28T19:51:26.371Z",
+  "__v": 0
+}

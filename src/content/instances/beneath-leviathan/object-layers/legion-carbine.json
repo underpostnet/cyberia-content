@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeea44660e7bc1a9299a0",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "legion-carbine",
+      "type": "weapon",
+      "description": "The Iron Legion service carbine: heavy, reliable and loud, firing solid slugs.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 12,
+      "resistance": -2,
+      "agility": -4,
+      "range": 6,
+      "intelligence": 0,
+      "utility": 2
+    },
+    "render": {
+      "cid": "bafkreiffk2ay53w22b5d4c72zclckfpp5llbhnnqxfw42ifcl22qpuu5wy",
+      "metadataCid": "bafkreigw2b3nsmbeqmxyunzbqlszu6x4tarxt77e3dwamzzdvzefwgwf2e"
+    }
+  },
+  "cid": "bafkreiceoi6oylcskmd3fn3e3qtvqxdvodgnuwj5i7eyxlpqn26wtipt2e",
+  "contentHash": "44723cec2c525307b2b764dc27585c7570ccda593d47c98badf06ebd69a1f3d1",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:10.808Z",
+  "updatedAt": "2026-11-28T19:51:10.847Z",
+  "__v": 0
+}

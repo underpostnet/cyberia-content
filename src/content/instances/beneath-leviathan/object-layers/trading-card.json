@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8d4660e7bc1a9298ff",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "trading-card",
+      "type": "resource",
+      "description": "A pre-Cataclysm trading card with a faded crest, a printed stat box and a foil border that catches the sodium light of the card halls. Stacks are counted by the edge, and a clean card is worth more at the table than the chits it would buy outside it.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreibaw25luhs263y6ofxebmqdlqeuhzfgxskp4dkzcxxgkplq7ypb3u",
+      "metadataCid": "bafkreieaaintmadkt23ggf7ppnwgfrlii3br6lk5uq3v2a2rzap4lxs3m4"
+    }
+  },
+  "cid": "bafkreic65shynoy3wjd6ft3bvlotel6xgi35syjct64lml5phlxln6hh44",
+  "contentHash": "5eec8f86bb1bb247e2cf61aadd322fd73237d961229fb8b62faf3aeeb6f8e7e7",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:37.261Z",
+  "updatedAt": "2026-11-28T19:51:37.288Z",
+  "__v": 0
+}

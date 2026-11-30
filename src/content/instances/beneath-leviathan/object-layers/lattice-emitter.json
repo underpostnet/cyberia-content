@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeea04660e7bc1a92997e",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "lattice-emitter",
+      "type": "weapon",
+      "description": "A Nova hand device that projects a lattice of light shaped like its user.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 5,
+      "resistance": 0,
+      "agility": 2,
+      "range": 4,
+      "intelligence": 5,
+      "utility": 6
+    },
+    "render": {
+      "cid": "bafkreic7kw6gi76th6qo54xaatf3trwoo2s55fr34jseyv4qy4wgq6yghu",
+      "metadataCid": "bafkreieh3bskjwaobusfajwk4kfgu4fjgqq6qj6mr4ke2mzenatixf4xpy"
+    }
+  },
+  "cid": "bafkreiblqj7ayfyrpn7qkzxmdkm55kbjeej5p6ay5jrur25tgun4jklnai",
+  "contentHash": "2b827e0c17117b7f0566ec1a99dea8292113d7f818ea6348ebb3351bc4a96d02",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:30.580Z",
+  "updatedAt": "2026-11-28T19:51:30.641Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8a4660e7bc1a9298ee",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "goldcrown-log",
+      "type": "resource",
+      "description": "A cut log of goldcrown timber, darker and denser than rustbark.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreieaaupbockklq2xm35btz4dqyegl2bqpc7fp2ve6op4mzysj4x76u",
+      "metadataCid": "bafkreid2ulov5p6zk3eeewsjqfopft5e5iw2srwyi3unpbfrlxbpnajnt4"
+    }
+  },
+  "cid": "bafkreihubhpsba6gfgtovde54gjm3b7bra5wcoktk42sfxmkcypuxi6w3e",
+  "contentHash": "f409df2083c629a6ea8c9de192cd87e1883b613953573522dd8a161f4ba3d6d9",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:08.196Z",
+  "updatedAt": "2026-11-28T19:51:08.239Z",
+  "__v": 0
+}

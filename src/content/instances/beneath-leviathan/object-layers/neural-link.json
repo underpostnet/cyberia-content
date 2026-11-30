@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3099c8612a79411a4d72",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "neural-link",
+      "type": "resource",
+      "description": "A port and interface that connects a body to an Instance.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreicyxke4eiaszwimy44jqutw6kn6w3sl2zddb6rvkrxwq5kpqtq74i",
+  "contentHash": "58ba89c22012cd90cc738985276f29beb6e4bd64630fa35546f68754f84e1fe2",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:49.456Z",
+  "updatedAt": "2026-11-28T19:50:49.540Z",
+  "__v": 0
+}

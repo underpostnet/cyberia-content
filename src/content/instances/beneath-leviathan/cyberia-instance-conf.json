@@ -1,0 +1,158 @@
+{
+  "instanceCode": "beneath-leviathan",
+  "tickRate": 60,
+  "aoiRadius": 10,
+  "portalHoldTimeMs": 3000,
+  "portalSpawnRadius": 3,
+  "entityBaseSpeed": 5,
+  "entityBaseMaxLife": 100,
+  "entityBaseActionCooldownMs": 500,
+  "entityBaseMinActionCooldownMs": 100,
+  "botAggroRange": 10,
+  "defaultPlayerWidth": 2,
+  "defaultPlayerHeight": 2,
+  "playerBaseSpeed": 8,
+  "playerBaseLifeRegenMin": 0.5,
+  "playerBaseLifeRegenMax": 1.5,
+  "progressionRules": {
+    "maxLevel": 100,
+    "xpPerLevel": 100,
+    "killXp": 25,
+    "questXp": 100,
+    "objectiveXp": 10,
+    "minAwardIntervalMs": 500,
+    "repeatWindowMs": 60000,
+    "maxRepeatAwards": 4,
+    "maxAwardsPerWindow": 30,
+    "defaultBotLevel": 1,
+    "baseStats": {
+      "effect": 5,
+      "resistance": 10,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "perLevelStats": {
+      "effect": 2,
+      "resistance": 5,
+      "agility": 1,
+      "range": 10,
+      "intelligence": 1,
+      "utility": 1
+    }
+  },
+  "maxActiveLayers": 4,
+  "initialLifeFraction": 1,
+  "collisionLifeLoss": 10,
+  "economyCode": "beneath-leviathan",
+  "lifeRegenChance": 0.15,
+  "maxChance": 0.95,
+  "entityDefaults": [
+    "6b0aef65bed4f521905d12f3",
+    "6b0aef65bed4f521905d12f4",
+    "6b0aef65bed4f521905d12f5",
+    "6b0aef65bed4f521905d12f6",
+    "6b0aef65bed4f521905d12f7",
+    "6b0aef65bed4f521905d12f8",
+    "6abb2bbc6360e10954db9f22",
+    "6b0aedbabed4f521905d11e2",
+    "6abb2bbc6360e10954db9f23",
+    "6abb2bbc6360e10954db9f25",
+    "6b0aedbabed4f521905d11f7",
+    "6b0aedbabed4f521905d11fc",
+    "6abb2bbc6360e10954db9f26",
+    "6b0aedbabed4f521905d11d6",
+    "6b0aedbabed4f521905d11dc",
+    "6b0aedbabed4f521905d11d1",
+    "6b0aedbabed4f521905d11e8",
+    "6b0aedbabed4f521905d11f1",
+    "6b0aedbabed4f521905d11f9"
+  ],
+  "statusIcons": [
+    {
+      "id": 0,
+      "name": "none",
+      "description": "No icon (skill/coin bots, world objects)"
+    },
+    {
+      "id": 1,
+      "name": "passive",
+      "description": "Passive bot — no weapon, non-aggressive"
+    },
+    {
+      "id": 2,
+      "name": "hostile",
+      "description": "Hostile bot — has weapon, will aggro"
+    },
+    {
+      "id": 3,
+      "name": "frozen",
+      "description": "Player in FrozenInteractionState (modal open)"
+    },
+    {
+      "id": 4,
+      "name": "player",
+      "description": "Normal player — alive, not frozen"
+    },
+    {
+      "id": 5,
+      "name": "dead",
+      "description": "Entity is dead / respawning"
+    },
+    {
+      "id": 6,
+      "name": "resource",
+      "description": "Resource entity — static, exploitable (wood, minerals, etc.)"
+    },
+    {
+      "id": 7,
+      "name": "resource-extracted",
+      "description": "Resource entity extracted/depleted (dead state)"
+    },
+    {
+      "id": 8,
+      "name": "action-provider",
+      "description": "Capability: bot has a usable cyberia-action (shop/storage/craft/talk) for players who can interact with it. Sent as a capability bit, not a presence state."
+    },
+    {
+      "id": 9,
+      "name": "quest-provider",
+      "description": "Capability: bot offers or advances a cyberia-quest for the viewing player (acceptable offer or active talk-target). Sent as a capability bit, not a presence state."
+    },
+    {
+      "id": 10,
+      "name": "portal",
+      "description": "Presence: fixed-target portal / transport entity. The client renders the transport icon plus a \"<targetMapCode> <x>,<y>\" nameplate."
+    },
+    {
+      "id": 11,
+      "name": "portal-random",
+      "description": "Presence: random-target portal (inter-random / intra-random, targetCell -1,-1). The client renders the transport-random icon plus a \"<targetMapCode>\" nameplate (no cell, the destination is random)."
+    }
+  ],
+  "skillRules": {
+    "projectileSpawnChance": 0.75,
+    "projectileLifetimeMs": 2000,
+    "projectileWidth": 1,
+    "projectileHeight": 1,
+    "projectileSpeedMultiplier": 3,
+    "doppelgangerSpawnChance": 0.6,
+    "doppelgangerLifetimeMs": 5000,
+    "doppelgangerSpawnRadius": 3,
+    "doppelgangerInitialLifeFraction": 1
+  },
+  "equipmentRules": {
+    "activeItemTypes": [
+      "skin",
+      "breastplate",
+      "weapon"
+    ],
+    "onePerType": true,
+    "requireSkin": true
+  },
+  "_id": "6b0aef65bed4f521905d1315",
+  "createdAt": "2026-11-28T15:12:37.273Z",
+  "updatedAt": "2026-11-28T20:12:25.990Z",
+  "__v": 0
+}

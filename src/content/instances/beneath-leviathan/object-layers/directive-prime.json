@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee964660e7bc1a92992f",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "directive-prime",
+      "type": "skin",
+      "description": "The speaker of the Singularity Directive: a synthetic body of white shell and blue light with no face.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 6,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "bafkreiacfvptrnhjzgnzmyhka7mb7z4j4vih762dkzh5zolhqetpqm76fq",
+      "metadataCid": "bafkreidznl5jge2bwrqo37amwwmifd6c6tlq6yndnm4z5fzc55n4hg3i3u"
+    }
+  },
+  "cid": "bafkreiewarbwu3cfgc2obaynxvdcvgkt5jwkywxdg34wrsltk4qeca2nwy",
+  "contentHash": "9604436a6c4530b4e0830dbd462a9953ea6cac5ae336f968c973572041034db6",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:26.766Z",
+  "updatedAt": "2026-11-28T19:51:26.791Z",
+  "__v": 0
+}

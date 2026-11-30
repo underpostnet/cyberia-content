@@ -1,0 +1,20 @@
+{
+  "_id": "6b0aedbabed4f521905d11fc",
+  "entityType": "bot",
+  "liveItemIds": [
+    "void-nomad"
+  ],
+  "deadItemIds": [
+    "fragmentation"
+  ],
+  "dropItemIds": [],
+  "inventoryItemsIds": [
+    "salvager-knife",
+    "coin"
+  ],
+  "overrideItemsIdsState": [],
+  "behavior": "passive",
+  "createdAt": "2026-11-28T15:05:30.256Z",
+  "updatedAt": "2026-11-28T15:05:30.256Z",
+  "__v": 0
+}

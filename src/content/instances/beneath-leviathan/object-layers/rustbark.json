@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeea64660e7bc1a9299a9",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "rustbark",
+      "type": "resource",
+      "description": "A colony timber tree with a lime-green crown and rust-brown bark.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreigz4pz7yse375iks3wwcxwpbxxhgo26lo3qsh5avunow75w3dzine",
+      "metadataCid": "bafkreicvjaioedjlc4uz4ibq3h7znuaf3tczjvapc4vs52d4k6npwlvije"
+    }
+  },
+  "cid": "bafkreifuhowhuemubtbn2avzglq57vy26xxzx5ar4xgo2k7vqcgopsrrvu",
+  "contentHash": "b43bac7a11940cc2dd02b932e1dfd71af5ef9bf411e5cced2bf5808ce7ca31ad",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:13.606Z",
+  "updatedAt": "2026-11-28T19:51:13.639Z",
+  "__v": 0
+}

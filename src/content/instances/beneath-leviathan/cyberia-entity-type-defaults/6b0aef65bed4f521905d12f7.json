@@ -1,0 +1,19 @@
+{
+  "_id": "6b0aef65bed4f521905d12f7",
+  "entityType": "resource",
+  "liveItemIds": [
+    "card-stack"
+  ],
+  "deadItemIds": [
+    "empty-card-holder"
+  ],
+  "dropItemIds": [
+    "trading-card"
+  ],
+  "inventoryItemsIds": [],
+  "overrideItemsIdsState": [],
+  "behavior": "",
+  "createdAt": "2026-11-28T15:12:37.189Z",
+  "updatedAt": "2026-11-28T15:12:37.189Z",
+  "__v": 0
+}

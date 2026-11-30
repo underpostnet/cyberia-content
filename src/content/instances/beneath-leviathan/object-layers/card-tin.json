@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeeac4660e7bc1a9299db",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "card-tin",
+      "type": "resource",
+      "description": "A small brass tin sealed with a tally ribbon and set out on the felt on game nights. The lid is pressed shut and the cracked card rests inside, out of sight of the table, where the matriarch keeps it at her belt.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreiepqzvymwlzlpic6ulza4vjlcdtudlhydimwnty734k7tnwsyhldy",
+      "metadataCid": "bafkreidegfylgwy2hizuvustpxbbpxz26k7woknhe4ktbmzrca3cqy6omu"
+    }
+  },
+  "cid": "bafkreiejf7mfgndy6oljor7ornpwgeasqs32badvfdhbq7iggcpjdjegx4",
+  "contentHash": "892fd8533478f3969747ee8b5f63101284b7a0807528ce187d06309e91a486bf",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:25.507Z",
+  "updatedAt": "2026-11-28T19:51:25.564Z",
+  "__v": 0
+}

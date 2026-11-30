@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8e4660e7bc1a929908",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "void-nomad",
+      "type": "skin",
+      "description": "A Void Nomad in black leathers with a neon green crest of hair.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 8,
+      "agility": 10,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "bafkreiarwr5hx4hq3w6f2yband6k3tnqv4liu5wju6icczuiknb7jhi2du",
+      "metadataCid": "bafkreifku3r7brz4h46fmobfxmk6idf6qvoc5fa23asmw5fcb5i66din4y"
+    }
+  },
+  "cid": "bafkreiga2e4evnqvsx6aawla4k7hngrrmndpjypgrs3jokmkaw2tjxttl4",
+  "contentHash": "c0d1384ab61595fc005960e2be769a316346f4e1e68cb697298a05b534de735f",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:37.552Z",
+  "updatedAt": "2026-11-28T19:51:37.578Z",
+  "__v": 0
+}

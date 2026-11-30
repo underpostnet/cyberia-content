@@ -1,0 +1,16 @@
+{
+  "_id": "6b0aedbabed4f521905d1203",
+  "triggerItemId": "salvager-knife",
+  "skills": [
+    {
+      "skillId": "knife-throw",
+      "logicEventId": "projectile",
+      "name": "Knife Throw",
+      "description": "Throws a salvager knife toward the target.",
+      "summonedEntityItemId": "thrown-knife"
+    }
+  ],
+  "createdAt": "2026-11-28T15:05:30.271Z",
+  "updatedAt": "2026-11-28T15:05:30.271Z",
+  "__v": 0
+}

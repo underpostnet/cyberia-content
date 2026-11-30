@@ -1,0 +1,1512 @@
+{
+  "_id": "6b0aef65bed4f521905d1314",
+  "code": "beneath-leviathan",
+  "name": "Beneath Leviathan",
+  "description": "In the sodium-lit card halls of a hollowed asteroid bazaar, the Oyelaran-Vidal family deals in pre-Cataclysm trading cards as hard currency. Their table is called the Leviathan by everyone who has lost on it. A cracked, uncatalogued card has begun to rewrite its own printed stats inside a Nova municipal tax-records Instance, and the family's debts and wallet balances on the physical layer shift with it. Iron Legion auditors, Nova assessment clerks and Void Nomad runners all want the card before the next high-stakes game night. The table is where the knives come out, and the ledger is where the family learns what its numbers have been worth all along.",
+  "references": [
+    "ability.anchor-resonance",
+    "biome.archive-instance",
+    "biome.frontier-grassland",
+    "biome.hollow-markets",
+    "character.directive-prime",
+    "character.drifter",
+    "character.legion-sergeant",
+    "character.rogue-synthetic",
+    "character.void-nomad-fence",
+    "currency.coin",
+    "economy.standard",
+    "effect.credit-transfer",
+    "faction.atlas-confederation",
+    "faction.iron-legion",
+    "faction.nova-republic",
+    "faction.void-nomads",
+    "floor.archive-grid",
+    "floor.frontier-grass",
+    "floor.market-grating",
+    "map.archive-halls",
+    "map.hollow-bazaar",
+    "market.frontier-exchange",
+    "origin.baseline-human",
+    "origin.synthetic",
+    "portal.breach-gate",
+    "prop.lamp-stall",
+    "region.hyperspace",
+    "region.the-overlap",
+    "relic.pre-cataclysm-drive",
+    "resource.rustbark-log",
+    "resource.scrap-alloy",
+    "rock.rust-boulder",
+    "structure.index-pillar",
+    "technology.predictive-core",
+    "tree.rustbark",
+    "weapon.hatchet",
+    "weapon.scrap-maul"
+  ],
+  "definitions": [
+    {
+      "id": "ability.ledger-rewrite",
+      "name": "Ledger Rewrite",
+      "description": "Held up inside a Nova tax-records Instance, the card's printed figures are read by the ledger as its own entries. The debts it names shift across the table to whoever holds it, and wallet balances on the physical layer follow the new figures, so a bill that was owed can read as settled. The numbers change again each time a clerk looks, and the clerks do not always look at the same card twice.",
+      "role": "Narrative ability of the cracked card. It alters debts and wallet balances inside the tax-records Instance and has no executable handler.",
+      "tags": [
+        "narrative",
+        "instance-linked",
+        "debt",
+        "wallet"
+      ],
+      "locations": [
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "relic.cracked-card"
+        },
+        {
+          "type": "depends-on",
+          "target": "region.hyperspace"
+        },
+        {
+          "type": "rival-of",
+          "target": "faction.nova-republic"
+        }
+      ],
+      "effects": [
+        "effect.credit-transfer"
+      ]
+    },
+    {
+      "id": "action.hana-table-stakes",
+      "name": "Table Stakes at the Oyelaran-Vidal Table",
+      "description": "Hana's table opens each game night with stacks of trading cards in place of chits. She sells dealer gear and bazaar staples at the table's rate, and when a stake is too heavy to carry across the rail she posts it to the frontier exchange. Nothing on the felt is free, and the odds are written on the brass tally rail for anyone who can read them.",
+      "role": "Principal dealer's trade: sells dealer gear and bazaar stock for trading cards and chits, and posts the night's stakes to the frontier exchange.",
+      "tags": [
+        "table-stakes",
+        "card-game",
+        "dealer",
+        "trade"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "trades-with",
+          "target": "market.frontier-exchange"
+        },
+        {
+          "type": "depends-on",
+          "target": "prop.card-table"
+        },
+        {
+          "type": "found-with",
+          "target": "relic.cracked-card"
+        }
+      ],
+      "provider": "character.hana-oyelaran-vidal",
+      "shop": [
+        {
+          "item": "skin.hollow-dealer",
+          "price": "resource.trading-card",
+          "quantity": 1
+        },
+        {
+          "item": "resource.scrap-alloy",
+          "price": "currency.coin",
+          "quantity": 20
+        },
+        {
+          "item": "resource.rustbark-log",
+          "price": "currency.coin",
+          "quantity": 30
+        }
+      ],
+      "market": {
+        "market": "market.frontier-exchange",
+        "selection": "items",
+        "items": [
+          "resource.scrap-alloy",
+          "relic.pre-cataclysm-drive",
+          "technology.predictive-core"
+        ],
+        "listingModes": [
+          "fixed",
+          "auction"
+        ]
+      }
+    },
+    {
+      "id": "action.nomad-fence-grey-stock",
+      "name": "Grey Stock Buyback and Salvage",
+      "description": "The fence buys back what the bazaar has lost, paying a few chits for scrap alloy, rustbark log and the odd hatchet. Hatchets it salvages down to their metal for a coin fee. Nothing is asked about where the lot came from, and everything returns a little cheaper than it left. For a coin fee it also welds scrap and timber into a maul on the spot.",
+      "role": "Grey market fence's buyback, salvage and crafting: buys back scrap, logs and hatchets, burns hatchets down for alloy, and welds scrap alloy and rustbark log into a scrap maul.",
+      "tags": [
+        "grey-market",
+        "buyback",
+        "salvage",
+        "crafting"
+      ],
+      "factions": [
+        "faction.void-nomads"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets",
+        "biome.frontier-grassland"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "character.hana-oyelaran-vidal"
+        },
+        {
+          "type": "found-with",
+          "target": "prop.lamp-stall"
+        }
+      ],
+      "provider": "character.void-nomad-fence",
+      "recipes": [
+        {
+          "outputs": [
+            {
+              "item": "weapon.scrap-maul",
+              "quantity": 1
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "resource.scrap-alloy",
+              "quantity": 2
+            },
+            {
+              "item": "resource.rustbark-log",
+              "quantity": 1
+            }
+          ],
+          "timeMs": 4000,
+          "fee": 2
+        }
+      ],
+      "buyback": [
+        "resource.scrap-alloy",
+        "resource.rustbark-log",
+        "weapon.hatchet"
+      ],
+      "burn": [
+        "weapon.hatchet"
+      ]
+    },
+    {
+      "id": "action.rogue-synthetic-withdrawn",
+      "name": "Withdrawn Owner Record",
+      "description": "The Synthetic keeps no table and sells nothing. It answers only when an answer is worth more to it than silence, and the drive it carries is held the way a person holds a sentence they have not decided to finish. Offers arrive after long pauses, and what it asks in return is never money.",
+      "role": "Recurring passive character with no trade capability: offers its knowledge of forgotten archive records in exchange for its freedom.",
+      "tags": [
+        "synthetic",
+        "withdrawn",
+        "recurring"
+      ],
+      "origin": "origin.synthetic",
+      "locations": [
+        "region.the-overlap",
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "relic.pre-cataclysm-drive"
+        }
+      ],
+      "provider": "character.rogue-synthetic"
+    },
+    {
+      "id": "action.serafin-assessment-impound",
+      "name": "Assessment Desk Impound",
+      "description": "The assessment desk holds cards and drives in numbered lockers while a disputed levy is reconciled. Every locker is logged against a balance on the public debt terminal, and each day the stored total is read back at the desk twice, the second reading always higher than the first.",
+      "role": "Nova auditor's keeper: holds impounded cards and drives in assessment lockers while disputed balances are reconciled.",
+      "tags": [
+        "impound",
+        "assessment",
+        "nova",
+        "storage"
+      ],
+      "factions": [
+        "faction.nova-republic"
+      ],
+      "locations": [
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.archive-halls"
+        },
+        {
+          "type": "depends-on",
+          "target": "prop.debt-terminal"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.hana-oyelaran-vidal"
+        },
+        {
+          "type": "rival-of",
+          "target": "relic.cracked-card"
+        }
+      ],
+      "provider": "character.serafin-quaye-lind",
+      "storageSlots": 12
+    },
+    {
+      "id": "character.hana-oyelaran-vidal",
+      "name": "Hana Oyelaran-Vidal",
+      "description": "Matriarch of the Oyelaran-Vidal card table in the Hollow Bazaar. She runs the game night, holds the family's debts in her head and keeps the cracked card in a sealed tin at her belt. Her family's grandparents came from a Lagos water-trade and a Valencia salt-port, and their table has outlasted both.",
+      "role": "Principal dealer who hosts the family table, sets the stakes of the night's game and offers the first trades to anyone who sits down.",
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "character.void-nomad-fence"
+        },
+        {
+          "type": "trades-with",
+          "target": "market.frontier-exchange"
+        }
+      ],
+      "archetype": "principal",
+      "voice": "Dry, exact and warm only when counting money. Speaks in odds, bets and debts, never in fear.",
+      "loadout": [
+        "skin.hollow-dealer"
+      ],
+      "carries": [
+        "relic.cracked-card",
+        "resource.trading-card"
+      ],
+      "entity": {
+        "type": "bot",
+        "behavior": "provider",
+        "level": 8,
+        "maxLife": 340,
+        "lifeRegen": 2,
+        "aggroRange": 0,
+        "spawnRadius": 0
+      },
+      "greeting": [
+        {
+          "text": "Sit down. Cut the deck and tell me what you are holding.",
+          "mood": "neutral"
+        },
+        {
+          "text": "Somebody has been reading the tax rolls about my cards. That is bad luck for them.",
+          "mood": "angry"
+        }
+      ]
+    },
+    {
+      "id": "character.serafin-quaye-lind",
+      "name": "Serafin Quaye-Lind",
+      "description": "A Nova municipal auditor who works the tax-records Instance and buys cracked cards for the Nova assessment desk. Her offers rise with each refusal. Her father was a Ga dockworker from a Lagos water-trade and her mother a Swedish archivist from a northern frontier colony, and she counts every debt twice.",
+      "role": "Nova assessment auditor who tracks the drift in tax records and offers to buy the cracked card for the Nova desk, at a price that climbs with every refusal.",
+      "factions": [
+        "faction.nova-republic"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "faction.iron-legion"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.hana-oyelaran-vidal"
+        }
+      ],
+      "archetype": "recurring",
+      "voice": "Soft, polite and precise. Reads every number back to you twice, and the second time it is always higher.",
+      "loadout": [
+        "skin.nova-auditor"
+      ],
+      "carries": [
+        "technology.predictive-core"
+      ],
+      "entity": {
+        "type": "bot",
+        "behavior": "provider",
+        "level": 6,
+        "maxLife": 260,
+        "lifeRegen": 1,
+        "aggroRange": 0,
+        "spawnRadius": 0
+      },
+      "greeting": [
+        {
+          "text": "Your balance has changed since this morning. Let us look at why.",
+          "mood": "neutral"
+        },
+        {
+          "text": "The assessment desk will pay for that card. The assessment desk does not ask twice.",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "id": "map.legion-checkpoint-road",
+      "name": "Legion Checkpoint Road",
+      "description": "A rust-grass road where an Iron Legion checkpoint searches every cart bound for the Hollow Bazaar. The sergeant reads permits aloud and turns back anyone without one. Beyond the grass line, the nomads wait with their knives and the drifters sell the road its gossip about who is carrying what to the card halls.",
+      "role": "The Legion checkpoint on the road to the bazaar: permits, searches and the grey-zone fences who wait just past them.",
+      "tags": [
+        "checkpoint",
+        "permits",
+        "road",
+        "grey-zone"
+      ],
+      "factions": [
+        "faction.iron-legion",
+        "faction.void-nomads"
+      ],
+      "locations": [
+        "biome.frontier-grassland"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.night-table"
+        },
+        {
+          "type": "rival-of",
+          "target": "faction.void-nomads"
+        }
+      ],
+      "biome": "biome.frontier-grassland",
+      "composition": [
+        {
+          "entity": "floor.frontier-grass",
+          "count": 1
+        },
+        {
+          "entity": "rock.rust-boulder",
+          "count": 2
+        },
+        {
+          "entity": "tree.rustbark",
+          "count": 2
+        },
+        {
+          "entity": "portal.breach-gate",
+          "count": 1
+        },
+        {
+          "entity": "character.legion-sergeant",
+          "count": 1
+        },
+        {
+          "entity": "character.void-nomad-fence",
+          "count": 1
+        },
+        {
+          "entity": "character.drifter",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "map.night-table",
+      "name": "Leviathan Table",
+      "description": "The card-hall stall where the Oyelaran-Vidal family sets the night's stakes on scarred green felt under sodium lamps. Everyone who has lost here calls it the Leviathan. The felt has been cut and stitched three times, and the stacks are counted by the edge, never by the chit.",
+      "role": "The family table of the Hollow Bazaar: the night's stakes, the settled debts and the first trade offered to anyone who sits down, with the knives never far away.",
+      "tags": [
+        "card-game",
+        "stakes",
+        "night-game",
+        "trade-floor"
+      ],
+      "factions": [
+        "faction.atlas-confederation",
+        "faction.void-nomads"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "character.hana-oyelaran-vidal"
+        },
+        {
+          "type": "found-with",
+          "target": "prop.card-table"
+        },
+        {
+          "type": "trades-with",
+          "target": "economy.standard"
+        }
+      ],
+      "biome": "biome.hollow-markets",
+      "composition": [
+        {
+          "entity": "floor.market-grating",
+          "count": 1
+        },
+        {
+          "entity": "prop.lamp-stall",
+          "count": 4
+        },
+        {
+          "entity": "prop.card-table",
+          "count": 2
+        },
+        {
+          "entity": "portal.breach-gate",
+          "count": 1
+        },
+        {
+          "entity": "character.hana-oyelaran-vidal",
+          "count": 1
+        },
+        {
+          "entity": "character.void-nomad-fence",
+          "count": 1
+        },
+        {
+          "entity": "character.drifter",
+          "count": 2
+        },
+        {
+          "entity": "resource.card-stack",
+          "count": 3
+        },
+        {
+          "entity": "resource.card-tin",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "map.tax-rolls-desk",
+      "name": "Assessment Desk Hall",
+      "description": "A tiled hall of the Nova tax rolls where citizens queue at debt terminals to learn what they owe. Here the printed stat boxes of cracked cards rewrite themselves, and the balances they name move in the physical world. The index pillars hold every levy ever filed, and the queue stanchions are worn smooth by people waiting to be told the truth.",
+      "role": "The Nova assessment desk where drift in the tax rolls is traced, disputed and bought, and where the ledger decides who is in debt.",
+      "tags": [
+        "tax-records",
+        "assessment",
+        "debt",
+        "civic-desk"
+      ],
+      "factions": [
+        "faction.nova-republic"
+      ],
+      "locations": [
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "prop.debt-terminal"
+        },
+        {
+          "type": "found-with",
+          "target": "relic.cracked-card"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.hana-oyelaran-vidal"
+        }
+      ],
+      "biome": "biome.archive-instance",
+      "composition": [
+        {
+          "entity": "floor.archive-grid",
+          "count": 1
+        },
+        {
+          "entity": "structure.index-pillar",
+          "count": 4
+        },
+        {
+          "entity": "prop.debt-terminal",
+          "count": 3
+        },
+        {
+          "entity": "portal.breach-gate",
+          "count": 1
+        },
+        {
+          "entity": "character.serafin-quaye-lind",
+          "count": 1
+        },
+        {
+          "entity": "character.directive-prime",
+          "count": 1
+        },
+        {
+          "entity": "character.rogue-synthetic",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "prop.card-table",
+      "name": "Card Table",
+      "description": "A long bazaar card table of scarred green felt with rows of stacked trading cards, a brass tally rail and one leg that tilts when shoved. The table is where the night's stakes go down and where the knives come out. Overturned, it spills the stacks across the grating.",
+      "role": "Card-game table of the Hollow Bazaar where stakes are placed and debts settled, and which can be overturned in a fight.",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "prop.lamp-stall"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Low rectangular table with a sagging felt top and a brass rail along one edge.",
+        "detail": "Scarred green felt, stacked cards, a tally board and a cracked lamp hooked to one corner.",
+        "distinctiveFeatures": [
+          "Green felt top",
+          "Brass tally rail",
+          "Tilting leg"
+        ],
+        "visualMotifs": [
+          "amber lamp light on felt",
+          "card stacks"
+        ],
+        "paletteDirection": "Faded green felt, brass and amber light",
+        "spriteScale": "Obstacle footprint, readable from top-down",
+        "readability": "Solid felt top and brass rail read as an obstacle against the grating",
+        "matches": [
+          "resource.trading-card",
+          "prop.lamp-stall"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "obstacle",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      },
+      "behavior": "destructible"
+    },
+    {
+      "id": "prop.debt-terminal",
+      "name": "Debt Terminal",
+      "description": "A public terminal in the archive halls where citizens check their tax balances, appeal assessments and read their own liabilities. Its screen shows a total that moves when no one is typing, and the queue stanchions in front of it are worn smooth by people waiting to be told what they owe.",
+      "role": "Public Nova terminal in the archive halls where citizens read and dispute their tax balances.",
+      "locations": [
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.archive-halls"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Waist-high kiosk with a tilted screen and a coin slot below it.",
+        "detail": "Amber balance readout, grey housing, rope stanchions on brass posts.",
+        "distinctiveFeatures": [
+          "Tilted screen",
+          "Coin slot",
+          "Stanchion rope"
+        ],
+        "visualMotifs": [
+          "white-lined grid reflection",
+          "amber readout glow"
+        ],
+        "paletteDirection": "Pale grey housing, white lines and cool amber readout",
+        "spriteScale": "Static prop at the standard prop scale",
+        "readability": "Tilted screen and grey housing read against the white grid floor",
+        "matches": [
+          "floor.archive-grid",
+          "currency.coin"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "static",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "quest.count-it-twice",
+      "name": "Count It Twice",
+      "description": "Serafin's predictive core models the choices of a crowd, and for one night the crowd is a card table. Hana wants the core in her hand before the stakes go down, because whoever holds the final count decides which hand walks out of the Leviathan. The last errand settles the debts on the felt, with the knives never far from the table.",
+      "role": "Final errand: take the predictive core from the auditor's desk and settle the night's count with the matriarch of the card table.",
+      "tags": [
+        "card-game",
+        "finale",
+        "stakes",
+        "prediction"
+      ],
+      "factions": [
+        "faction.atlas-confederation",
+        "faction.nova-republic"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets",
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.night-table"
+        },
+        {
+          "type": "found-with",
+          "target": "technology.predictive-core"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.serafin-quaye-lind"
+        }
+      ],
+      "provider": "character.hana-oyelaran-vidal",
+      "prerequisites": [
+        "quest.drift-in-the-rolls"
+      ],
+      "steps": [
+        {
+          "id": "step.take-the-core",
+          "description": "Take the predictive core Serafin carries and bring it back across the grating to the Leviathan table.",
+          "objectives": [
+            {
+              "type": "collect",
+              "target": "technology.predictive-core",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "step.settle-the-night",
+          "description": "Put the core on the felt beside Hana's tin and let her settle the night's count.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.hana-oyelaran-vidal",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "currency.coin",
+          "quantity": 150
+        },
+        {
+          "item": "resource.scrap-alloy",
+          "quantity": 5
+        }
+      ],
+      "talk": [
+        {
+          "text": "The core is on the felt beside my tin. Now the count is mine to read, and every hand that sat down tonight has already paid to hear it.",
+          "mood": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "quest.count-the-stacks",
+      "name": "Count the Stacks",
+      "description": "Hana Oyelaran-Vidal has noticed three cards in the family's night stakes sitting a shade too thin along one edge. Before the next game night the table needs a clean count, so the first errand is to pull the loose cards off the stacks and bring the tally to the dealer who holds the family debts in her head.",
+      "role": "Opening errand: gather loose trading cards from the stakes and report the count to the matriarch of the card table.",
+      "tags": [
+        "card-game",
+        "opening",
+        "stakes",
+        "debt"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.night-table"
+        },
+        {
+          "type": "found-with",
+          "target": "resource.trading-card"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.card-stack"
+        }
+      ],
+      "provider": "character.hana-oyelaran-vidal",
+      "unlocks": [
+        "quest.permit-without-a-name"
+      ],
+      "steps": [
+        {
+          "id": "step.gather-loose-stakes",
+          "description": "Pull three loose trading cards from the stacks on the night table. Count them by the edge, not by the chit.",
+          "objectives": [
+            {
+              "type": "collect",
+              "target": "resource.trading-card",
+              "quantity": 3
+            }
+          ]
+        },
+        {
+          "id": "step.report-the-count",
+          "description": "Bring the tally back to Hana at the Leviathan table and let her read it aloud.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.hana-oyelaran-vidal",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "currency.coin",
+          "quantity": 40
+        },
+        {
+          "item": "resource.scrap-alloy",
+          "quantity": 2
+        }
+      ],
+      "talk": [
+        {
+          "text": "Three cards counted by the edge. Good. The chit lies, the edge does not. The count is honest now, and an honest count at this table is worth more than the coin on it.",
+          "mood": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "quest.drift-in-the-rolls",
+      "name": "Drift in the Rolls",
+      "description": "Serafin Quaye-Lind has found the printed stat boxes of cracked cards rewriting levies inside the tax-records Instance, and the debts they name move on the physical layer. She reads every balance back twice and wants the card that does it, at a price that climbs with each refusal. The errand runs through the assessment desk, the cracked card taken from the card halls, and the Synthetic that walked out of service with what its makers wanted erased.",
+      "role": "Civic errand: hear the auditor's reading of the drift, bring her the cracked card, and question the Rogue Synthetic about what the archive forgot.",
+      "tags": [
+        "tax-records",
+        "assessment",
+        "debt",
+        "cracked-card"
+      ],
+      "factions": [
+        "faction.nova-republic"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.archive-instance",
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.tax-rolls-desk"
+        },
+        {
+          "type": "found-with",
+          "target": "relic.cracked-card"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.hana-oyelaran-vidal"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.card-tin"
+        }
+      ],
+      "provider": "character.serafin-quaye-lind",
+      "prerequisites": [
+        "quest.permit-without-a-name"
+      ],
+      "unlocks": [
+        "quest.count-it-twice"
+      ],
+      "steps": [
+        {
+          "id": "step.hear-the-balance",
+          "description": "Stand at the assessment desk and let Serafin read your balance back to you, twice.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.serafin-quaye-lind",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "step.bring-the-cracked-card",
+          "description": "Take a cracked card from the card halls and carry it to the assessment desk, where its stat box will rewrite in front of the auditors.",
+          "objectives": [
+            {
+              "type": "collect",
+              "target": "relic.cracked-card",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "step.ask-the-deleted-owner",
+          "description": "Find the Rogue Synthetic in the assessment hall and ask it what the archive forgot.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.rogue-synthetic",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "relic.pre-cataclysm-drive",
+          "quantity": 1
+        },
+        {
+          "item": "currency.coin",
+          "quantity": 80
+        }
+      ],
+      "talk": [
+        {
+          "text": "You have heard your balance read back. Listen to the second reading, because that is the one that costs you. The cracked cards are rewriting levies in the tax rolls, and the debts they name move on the physical layer. Bring me one. The desk will pay, and the desk does not ask twice.",
+          "mood": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "quest.permit-without-a-name",
+      "name": "Permit Without a Name",
+      "description": "The Legion checkpoint on the grass road searches every cart bound for the bazaar, and the sergeant turns back anyone without a permit. Hana needs a cart through that checkpoint that carries no paper. The fence waiting past the grass line sells routes the way he sells salvage, and the sergeant is the only thing standing between the cart and the card halls.",
+      "role": "Route errand: buy the road's gossip from the grey-zone fence, then break the checkpoint that stops the carts.",
+      "tags": [
+        "checkpoint",
+        "permits",
+        "road",
+        "grey-zone"
+      ],
+      "factions": [
+        "faction.atlas-confederation",
+        "faction.void-nomads",
+        "faction.iron-legion"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.frontier-grassland"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.legion-checkpoint-road"
+        },
+        {
+          "type": "rival-of",
+          "target": "faction.iron-legion"
+        },
+        {
+          "type": "depends-on",
+          "target": "quest.count-the-stacks"
+        }
+      ],
+      "provider": "character.hana-oyelaran-vidal",
+      "prerequisites": [
+        "quest.count-the-stacks"
+      ],
+      "unlocks": [
+        "quest.drift-in-the-rolls"
+      ],
+      "steps": [
+        {
+          "id": "step.buy-the-road-gossip",
+          "description": "Find the Void Nomad fence beyond the grass line and ask which cart the sergeant will open next.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.void-nomad-fence",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "step.break-the-checkpoint",
+          "description": "Put down the Iron Legion sergeant who holds the checkpoint, so the carts run through without a permit.",
+          "objectives": [
+            {
+              "type": "kill",
+              "target": "character.legion-sergeant",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "weapon.hatchet",
+          "quantity": 1
+        },
+        {
+          "item": "currency.coin",
+          "quantity": 60
+        }
+      ],
+      "talk": [
+        {
+          "text": "The sergeant opens the next cart at the second bell, paper or no paper. Your cart goes through that gap. The road is worth the coin, and the coin is worth more than the sergeant's pride.",
+          "mood": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "relic.cracked-card",
+      "name": "Cracked Card",
+      "description": "A pre-Cataclysm trading card split by a hairline crack from corner to corner, with no entry in any catalogue of the card halls. Its printed numbers read differently on each look. Inside a Nova municipal tax-records Instance the stat box rewrites itself, and the debts it names move with it on the physical layer.",
+      "role": "The saga's central object: a card whose printed stats rewrite inside the tax-records Instance, letting its holder alter debts and wallet balances on the physical layer.",
+      "tags": [
+        "relic",
+        "card-game",
+        "uncatalogued",
+        "instance-linked"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets",
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "resource.trading-card"
+        },
+        {
+          "type": "depends-on",
+          "target": "region.hyperspace"
+        },
+        {
+          "type": "rival-of",
+          "target": "faction.nova-republic"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Trading card with a hairline crack running corner to corner and one stat box gone pale.",
+        "detail": "Cyan sheen filling the fracture, printed numbers that shift when the card is turned.",
+        "distinctiveFeatures": [
+          "Hairline crack across the face",
+          "Cyan sheen in the fracture",
+          "Stat box that drifts"
+        ],
+        "visualMotifs": [
+          "cyan fracture light",
+          "faint grid reflection"
+        ],
+        "paletteDirection": "Cream card stock with a cold cyan fracture and dark red border",
+        "spriteScale": "Small inventory icon, the fracture must read at icon size",
+        "readability": "The cyan crack is the readable mark against the cream card",
+        "matches": [
+          "resource.trading-card",
+          "relic.pre-cataclysm-drive"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 1,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      },
+      "abilities": [
+        "ability.anchor-resonance",
+        "ability.ledger-rewrite"
+      ]
+    },
+    {
+      "id": "resource.card-stack",
+      "name": "Card Stack",
+      "description": "A loose stack of trading cards left on the green felt of the night table, counted by the edge and never by the chit. Pulling one card from the stack leaves a thinner pile behind.",
+      "role": "Harvest node of the night table: each stack yields one loose trading card and empties into the empty card holder.",
+      "tags": [
+        "card-game",
+        "stakes",
+        "harvest"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "resource.trading-card"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.empty-card-holder"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Small squared pile of cards on a brass-edged felt tile, slightly fanned at the top.",
+        "detail": "Printed card edges in cream and red, a loose top card and an amber lamp glint on the foil border.",
+        "distinctiveFeatures": [
+          "Fanned loose card",
+          "Foil edge glint",
+          "Stacked card edges"
+        ],
+        "visualMotifs": [
+          "amber lamp light",
+          "stacked card edges"
+        ],
+        "paletteDirection": "Cream card stock with muted red crest accents and warm amber glint",
+        "spriteScale": "Small harvest node footprint, readable as a pile at tile size",
+        "readability": "Stacked cream edges read clearly against the green felt",
+        "matches": [
+          "resource.trading-card",
+          "prop.card-table"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      },
+      "harvest": {
+        "depleted": "resource.empty-card-holder",
+        "yields": "resource.trading-card"
+      }
+    },
+    {
+      "id": "resource.card-tin",
+      "name": "Sealed Card Tin",
+      "description": "A small brass tin sealed with a tally ribbon and set out on the felt on game nights. The lid is pressed shut and the cracked card rests inside, out of sight of the table, where the matriarch keeps it at her belt.",
+      "role": "Harvest node of the night table: the sealed tin that holds the cracked card. Opening it yields the card and leaves an empty card holder.",
+      "tags": [
+        "card-game",
+        "relic",
+        "harvest"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "relic.cracked-card"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.empty-card-holder"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Small flat metal tin with a sealed lid and a ribbon tied round it.",
+        "detail": "Violet-bordered tally ribbon, a brass seal and a faint cyan glow leaking from the lid seam.",
+        "distinctiveFeatures": [
+          "Sealed brass lid",
+          "Tally ribbon",
+          "Cyan seam glow"
+        ],
+        "visualMotifs": [
+          "cyan fracture light",
+          "tally ribbon"
+        ],
+        "paletteDirection": "Tarnished brass tin with violet ribbon and cold cyan seam light",
+        "spriteScale": "Small harvest node footprint, readable at tile size",
+        "readability": "The cyan seam glow reads against the felt",
+        "matches": [
+          "relic.cracked-card",
+          "prop.card-table"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      },
+      "harvest": {
+        "depleted": "resource.empty-card-holder",
+        "yields": "relic.cracked-card"
+      }
+    },
+    {
+      "id": "resource.empty-card-holder",
+      "name": "Empty Card Holder",
+      "description": "An empty card case or tin left on the felt once its stack has been taken or its lid opened, with the bare green felt showing beneath it.",
+      "role": "Depleted state of the card stacks and the sealed card tin of the night table.",
+      "tags": [
+        "card-game",
+        "depleted"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "prop.card-table"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Low empty card case lying open on bare green felt.",
+        "detail": "Hollow case with a bent lid, a few stray card edges and a dull brass rim.",
+        "distinctiveFeatures": [
+          "Open empty lid",
+          "Bare felt patch",
+          "Dull brass rim"
+        ],
+        "visualMotifs": [
+          "felt wear"
+        ],
+        "paletteDirection": "Dulled brass and faded green felt",
+        "spriteScale": "Small depleted node footprint, reads as an empty case at tile size",
+        "readability": "The open lid reads as empty against the felt",
+        "matches": [
+          "prop.card-table",
+          "resource.trading-card"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "resource.trading-card",
+      "name": "Trading Card",
+      "description": "A pre-Cataclysm trading card with a faded crest, a printed stat box and a foil border that catches the sodium light of the card halls. Stacks are counted by the edge, and a clean card is worth more at the table than the chits it would buy outside it.",
+      "role": "Physical barter item and store of value of the card halls: a pre-Cataclysm card whose printed numbers the table honours, traded and wagered between dealers and players.",
+      "tags": [
+        "barter",
+        "card-game",
+        "pre-cataclysm"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "trades-with",
+          "target": "economy.standard"
+        },
+        {
+          "type": "found-with",
+          "target": "relic.cracked-card"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Rectangular card, slightly curled at one corner, held edge-on between two fingers.",
+        "detail": "Printed face with a faded illustrated crest, a stat box in the lower corner and a worn foil border.",
+        "distinctiveFeatures": [
+          "Foil border",
+          "Printed stat box",
+          "Faded pre-Cataclysm crest"
+        ],
+        "visualMotifs": [
+          "sodium amber light",
+          "stacked card edges"
+        ],
+        "paletteDirection": "Warm amber and cream card stock with muted red and teal crests",
+        "spriteScale": "Small inventory icon, readable as a stack at icon size",
+        "readability": "Reads as a stacked card at small scale",
+        "matches": [
+          "currency.coin",
+          "relic.cracked-card"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "skin.hollow-dealer",
+      "name": "Hollow Dealer",
+      "description": "A card dealer of the Hollow Bazaar in a sodium-orange apron over a dark shirt, sleeves rolled to the elbow, a card case hung at the hip and a brass card-cutter on a cord. Dealers in the halls dress for hours at the table, and this look marks a family that has kept its table for three generations.",
+      "role": "Dealer look of the card-table families of the Hollow Bazaar.",
+      "tags": [
+        "dealer",
+        "bazaar",
+        "card-game"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "allied-with",
+          "target": "map.hollow-bazaar"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Slim standing dealer in a long apron, sleeves rolled, card case at the hip.",
+        "detail": "Fingerless gloves, a brass card-cutter on a cord, a violet-bordered tally ribbon at the wrist.",
+        "distinctiveFeatures": [
+          "Sodium-orange apron",
+          "Brass card-cutter",
+          "Hip card case"
+        ],
+        "visualMotifs": [
+          "card stack edges",
+          "tally ribbon"
+        ],
+        "paletteDirection": "Amber apron, charcoal shirt, cream card accents",
+        "spriteScale": "Character sprite at the standard player and bot scale",
+        "readability": "Orange apron and card case read clearly against the bazaar floor",
+        "matches": [
+          "resource.trading-card",
+          "prop.card-table"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "skin",
+        "activable": true,
+        "stats": {
+          "effect": 1,
+          "resistance": 2,
+          "agility": 3,
+          "range": 0,
+          "intelligence": 2,
+          "utility": 3
+        }
+      }
+    },
+    {
+      "id": "skin.nova-auditor",
+      "name": "Nova Auditor",
+      "description": "A municipal auditor of a Nova tax-records Instance in a grey tailored coat with a high collar, a thin lattice of pale light along the collar line and a slate tablet clipped to the forearm. Auditors do not carry weapons. They carry the file, and the file decides who is in debt.",
+      "role": "Nova civil-service look of the tax-records auditors who assess, levy and reconcile balances across the Archive halls.",
+      "tags": [
+        "auditor",
+        "civic",
+        "nova"
+      ],
+      "factions": [
+        "faction.nova-republic"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "map.archive-halls"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Narrow standing figure in a long grey coat with a high collar.",
+        "detail": "Lattice of pale light at the collar, a slate tablet clipped to the forearm, cropped hair.",
+        "distinctiveFeatures": [
+          "High grey collar",
+          "Collar lattice of light",
+          "Forearm slate tablet"
+        ],
+        "visualMotifs": [
+          "pale blue light lines",
+          "grid reflections"
+        ],
+        "paletteDirection": "Slate grey coat with pale blue light lines and white collar",
+        "spriteScale": "Character sprite at the standard player and bot scale",
+        "readability": "Grey coat and blue collar light separate the auditor from the bazaar crowd",
+        "matches": [
+          "floor.archive-grid",
+          "technology.predictive-core"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "skin",
+        "activable": true,
+        "stats": {
+          "effect": 1,
+          "resistance": 2,
+          "agility": 2,
+          "range": 0,
+          "intelligence": 2,
+          "utility": 4
+        }
+      }
+    }
+  ],
+  "mapCodes": [
+    "legion-checkpoint-road",
+    "night-table",
+    "tax-rolls-desk"
+  ],
+  "placeCodes": [],
+  "itemIds": [
+    "archive-grid",
+    "breach-gate",
+    "card-stack",
+    "card-table",
+    "card-tin",
+    "coin",
+    "cracked-card",
+    "debt-terminal",
+    "directive-prime",
+    "drifter",
+    "empty-card-holder",
+    "frontier-grass",
+    "hatchet",
+    "hollow-dealer",
+    "index-pillar",
+    "lamp-stall",
+    "legion-sergeant",
+    "market-grating",
+    "nova-auditor",
+    "pre-cataclysm-drive",
+    "predictive-core",
+    "rogue-synthetic",
+    "rust-boulder",
+    "rustbark",
+    "rustbark-log",
+    "scrap-alloy",
+    "scrap-maul",
+    "trading-card",
+    "void-nomad"
+  ],
+  "questCodes": [
+    {
+      "providerSkinItemId": "hollow-dealer",
+      "questCode": "count-it-twice",
+      "mapCode": "night-table",
+      "_id": "6b0aef654660e7bc1a92a87a"
+    },
+    {
+      "providerSkinItemId": "hollow-dealer",
+      "questCode": "count-the-stacks",
+      "mapCode": "night-table",
+      "_id": "6b0aef654660e7bc1a92a87b"
+    },
+    {
+      "providerSkinItemId": "nova-auditor",
+      "questCode": "drift-in-the-rolls",
+      "mapCode": "tax-rolls-desk",
+      "_id": "6b0aef654660e7bc1a92a87c"
+    },
+    {
+      "providerSkinItemId": "hollow-dealer",
+      "questCode": "permit-without-a-name",
+      "mapCode": "night-table",
+      "_id": "6b0aef654660e7bc1a92a87d"
+    }
+  ],
+  "actionCodes": [
+    {
+      "providerSkinItemId": "hollow-dealer",
+      "actionCode": "hana-table-stakes",
+      "mapCode": "night-table",
+      "_id": "6b0aef654660e7bc1a92a876"
+    },
+    {
+      "providerSkinItemId": "void-nomad",
+      "actionCode": "nomad-fence-grey-stock",
+      "mapCode": "legion-checkpoint-road",
+      "_id": "6b0aef654660e7bc1a92a877"
+    },
+    {
+      "providerSkinItemId": "rogue-synthetic",
+      "actionCode": "rogue-synthetic-withdrawn",
+      "mapCode": "tax-rolls-desk",
+      "_id": "6b0aef654660e7bc1a92a878"
+    },
+    {
+      "providerSkinItemId": "nova-auditor",
+      "actionCode": "serafin-assessment-impound",
+      "mapCode": "tax-rolls-desk",
+      "_id": "6b0aef654660e7bc1a92a879"
+    }
+  ],
+  "stable": {
+    "revision": 2,
+    "digest": "sha256:021094d9671f9453016da85bdd32d61adeac6252c5cbe0081bd6a20130a48328",
+    "schemaVersion": 3,
+    "publicationId": "bc2f122f-cc27-462f-ad74-1ca533c182fb",
+    "workflowId": "6b0aee424660e7bc1a9298e7",
+    "publishedBy": "6b02c048bff0eff11c27351e",
+    "publishedAt": "2026-11-28T15:13:21.407Z",
+    "source": "sha256:021094d9671f9453016da85bdd32d61adeac6252c5cbe0081bd6a20130a48328"
+  },
+  "pending": null,
+  "status": "unlisted",
+  "createdAt": "2026-11-28T15:12:37.269Z",
+  "updatedAt": "2026-11-28T15:12:37.269Z",
+  "__v": 0
+}

@@ -1,0 +1,62 @@
+{
+  "_id": "6b0b30bebed4f521905d1579",
+  "objectLayerCid": "bafkreifm5q4uzss4sfzhzfuwmkgda2gicdm5n2s7d2rfrztx6k5ez52jxe",
+  "__v": 0,
+  "createdAt": "2026-11-28T19:51:26.381Z",
+  "fileId": "8393a6aa76fbb2a93aa2f194",
+  "idlePreviewFileId": "c7b2e49a0adc58655dab1903",
+  "metadata": {
+    "itemKey": "cracked-card",
+    "atlasWidth": 32,
+    "atlasHeight": 32,
+    "cellPixelDim": 1,
+    "upscaleFactor": 20,
+    "frame_duration": 100,
+    "frames": {
+      "up_idle": [],
+      "down_idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "frameIndex": 0
+        }
+      ],
+      "right_idle": [],
+      "left_idle": [],
+      "up_right_idle": [],
+      "down_right_idle": [],
+      "up_left_idle": [],
+      "down_left_idle": [],
+      "default_idle": [
+        {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "frameIndex": 0
+        }
+      ],
+      "up_walking": [],
+      "down_walking": [],
+      "right_walking": [],
+      "left_walking": [],
+      "up_right_walking": [],
+      "down_right_walking": [],
+      "up_left_walking": [],
+      "down_left_walking": [],
+      "none_idle": [
+        {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16,
+          "frameIndex": 0
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-28T19:51:26.381Z",
+  "upscaleFileId": "a9e65fd2ebbac9f84cb4aeca"
+}

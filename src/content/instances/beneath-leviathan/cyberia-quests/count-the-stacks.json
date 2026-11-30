@@ -1,0 +1,57 @@
+{
+  "sourceMapCode": "night-table",
+  "sourceCellX": 31,
+  "sourceCellY": 2,
+  "code": "count-the-stacks",
+  "title": "Count the Stacks",
+  "description": "Hana Oyelaran-Vidal has noticed three cards in the family's night stakes sitting a shade too thin along one edge. Before the next game night the table needs a clean count, so the first errand is to pull the loose cards off the stacks and bring the tally to the dealer who holds the family debts in her head.",
+  "prerequisiteCodes": [],
+  "unlocksQuestCodes": [
+    "permit-without-a-name"
+  ],
+  "steps": [
+    {
+      "id": "step.gather-loose-stakes",
+      "description": "Pull three loose trading cards from the stacks on the night table. Count them by the edge, not by the chit.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "trading-card",
+          "quantity": 3,
+          "_id": "6b0aef654660e7bc1a92a854"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a853"
+    },
+    {
+      "id": "step.report-the-count",
+      "description": "Bring the tally back to Hana at the Leviathan table and let her read it aloud.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "hollow-dealer",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a856"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a855"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "coin",
+      "quantity": 40,
+      "_id": "6b0aef654660e7bc1a92a851"
+    },
+    {
+      "itemId": "scrap-alloy",
+      "quantity": 2,
+      "_id": "6b0aef654660e7bc1a92a852"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d12fd",
+  "createdAt": "2026-11-28T15:12:37.196Z",
+  "updatedAt": "2026-11-28T15:12:37.196Z",
+  "__v": 0
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1219",
+    "code": "default-ruin-meadow",
+    "order": 0,
+    "speaker": "Ruin Meadow",
+    "text": "Emerald meadow grass that grew over the paved streets of a dead city.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.325Z",
+    "updatedAt": "2026-11-28T15:05:30.325Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aef65bed4f521905d1301",
+    "code": "default-debt-terminal",
+    "order": 0,
+    "speaker": "Debt Terminal",
+    "text": "A public terminal in the archive halls where citizens check their tax balances, appeal assessments and read their own liabilities. Its screen shows a total that moves when no one is typing, and the queue stanchions in front of it are worn smooth by people waiting to be told what they owe.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:12:37.205Z",
+    "updatedAt": "2026-11-28T15:12:37.205Z",
+    "__v": 0
+  }
+]

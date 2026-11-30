@@ -1,0 +1,34 @@
+{
+  "sourceMapCode": "tax-rolls-desk",
+  "sourceCellX": 17,
+  "sourceCellY": 25,
+  "code": "rogue-synthetic-withdrawn",
+  "label": "Withdrawn Owner Record",
+  "dialogCode": "default-rogue-synthetic",
+  "questDialogueCodes": [
+    {
+      "questCode": "drift-in-the-rolls",
+      "dialogCode": "quest-talk-drift-in-the-rolls",
+      "_id": "6b0aef654660e7bc1a92a86f"
+    }
+  ],
+  "shopItems": [],
+  "craftRecipes": [],
+  "storageSlots": 0,
+  "buybackItems": [],
+  "burnItems": [],
+  "market": {
+    "marketCode": "",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d1311",
+  "createdAt": "2026-11-28T15:12:37.221Z",
+  "updatedAt": "2026-11-28T15:12:37.221Z",
+  "__v": 0
+}

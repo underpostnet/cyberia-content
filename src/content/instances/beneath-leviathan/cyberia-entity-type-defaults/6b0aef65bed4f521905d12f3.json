@@ -1,0 +1,20 @@
+{
+  "_id": "6b0aef65bed4f521905d12f3",
+  "entityType": "bot",
+  "liveItemIds": [
+    "hollow-dealer"
+  ],
+  "deadItemIds": [
+    "fragmentation"
+  ],
+  "dropItemIds": [],
+  "inventoryItemsIds": [
+    "cracked-card",
+    "trading-card"
+  ],
+  "overrideItemsIdsState": [],
+  "behavior": "provider",
+  "createdAt": "2026-11-28T15:12:37.183Z",
+  "updatedAt": "2026-11-28T15:12:37.183Z",
+  "__v": 0
+}

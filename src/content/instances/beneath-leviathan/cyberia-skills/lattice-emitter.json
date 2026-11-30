@@ -1,0 +1,23 @@
+{
+  "_id": "6b0aedbabed4f521905d1201",
+  "triggerItemId": "lattice-emitter",
+  "skills": [
+    {
+      "skillId": "echo-double",
+      "logicEventId": "doppelganger",
+      "name": "Echo Double",
+      "description": "Projects a passive double of the caster that wanders nearby and draws attention. Spawn chance scales with Intelligence.",
+      "summonedEntityItemId": "$active_skin"
+    },
+    {
+      "skillId": "pulse-shot",
+      "logicEventId": "projectile",
+      "name": "Pulse Shot",
+      "description": "Fires a cyan pulse round toward the target. Spawn chance and lifetime scale with Intelligence and Range.",
+      "summonedEntityItemId": "pulse-round"
+    }
+  ],
+  "createdAt": "2026-11-28T15:05:30.267Z",
+  "updatedAt": "2026-11-28T15:05:30.267Z",
+  "__v": 0
+}

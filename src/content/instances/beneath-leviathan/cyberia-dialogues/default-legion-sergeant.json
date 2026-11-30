@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1247",
+    "code": "default-legion-sergeant",
+    "order": 0,
+    "speaker": "Iron Legion Sergeant",
+    "text": "Permit. Now. No permit, no passage.",
+    "mood": "angry",
+    "createdAt": "2026-11-28T15:05:30.410Z",
+    "updatedAt": "2026-11-28T15:05:30.410Z",
+    "__v": 0
+  }
+]

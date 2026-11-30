@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d2a",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "ruin-meadow-poppies",
+      "type": "floor",
+      "description": "Meadow grass dotted with red poppies, the first flowers to return to the ruins.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreibbllb7wjuy22vnqzwdt66og5diw2wg5t2ur5gq7wtfgu6jnhzauy",
+  "contentHash": "215ac3fb2698d6aad866c39fbce37468b6ac6ecf548f4d0fda65353c969f20a6",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.439Z",
+  "updatedAt": "2026-11-28T19:50:46.465Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309bc8612a79411a4da4",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "memory-cantor",
+      "type": "skin",
+      "description": "A performer robed in pale blue light, with memory threads trailing from the sleeves.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 10,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 5
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreihqfuud4ffircm7ix4dnvsxws5565vn3uhtsk7wokzsvfeyuzlcry",
+  "contentHash": "f02d283e14a88899f45f836d657b4bbdf76addd0f392bf672b32a9498a65628e",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:51.661Z",
+  "updatedAt": "2026-11-28T19:50:51.687Z",
+  "__v": 0
+}

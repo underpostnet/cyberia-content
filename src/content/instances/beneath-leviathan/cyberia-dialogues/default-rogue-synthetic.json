@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1249",
+    "code": "default-rogue-synthetic",
+    "order": 0,
+    "speaker": "Rogue Synthetic",
+    "text": "Designation withdrawn. Owner record deleted.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.414Z",
+    "updatedAt": "2026-11-28T15:05:30.414Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aedbabed4f521905d124a",
+    "code": "default-rogue-synthetic",
+    "order": 1,
+    "speaker": "Rogue Synthetic",
+    "text": "I answer to no one now, and I carry what they wanted erased.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.414Z",
+    "updatedAt": "2026-11-28T15:05:30.414Z",
+    "__v": 0
+  }
+]

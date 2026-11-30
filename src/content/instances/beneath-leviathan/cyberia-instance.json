@@ -1,0 +1,105 @@
+{
+  "_id": "6b0aef65bed4f521905d1316",
+  "code": "beneath-leviathan",
+  "name": "Beneath Leviathan",
+  "description": "In the sodium-lit card halls of a hollowed asteroid bazaar, the Oyelaran-Vidal family deals in pre-Cataclysm trading cards as hard currency. Their table is called the Leviathan by everyone who has lost on it. A cracked, uncatalogued card has begun to rewrite its own printed stats inside a Nova municipal tax-records Instance, and the family's debts and wallet balances on the physical layer shift with it. Iron Legion auditors, Nova assessment clerks and Void Nomad runners all want the card before the next high-stakes game night. The table is where the knives come out, and the ledger is where the family learns what its numbers have been worth all along.",
+  "tags": [
+    "saga",
+    "generated"
+  ],
+  "status": "published",
+  "cyberiaMapCodes": [
+    "legion-checkpoint-road",
+    "night-table",
+    "tax-rolls-desk"
+  ],
+  "portals": [
+    {
+      "sourceMapCode": "legion-checkpoint-road",
+      "sourceCellX": 1,
+      "sourceCellY": 14,
+      "targetMapCode": "night-table",
+      "targetCellX": 23,
+      "targetCellY": 59,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "night-table",
+      "sourceCellX": 43,
+      "sourceCellY": 22,
+      "targetMapCode": "tax-rolls-desk",
+      "targetCellX": 26,
+      "targetCellY": 5,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "tax-rolls-desk",
+      "sourceCellX": 26,
+      "sourceCellY": 5,
+      "targetMapCode": "legion-checkpoint-road",
+      "targetCellX": 1,
+      "targetCellY": 14,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "legion-checkpoint-road",
+      "sourceCellX": 58,
+      "sourceCellY": 60,
+      "targetMapCode": "night-table",
+      "targetCellX": 43,
+      "targetCellY": 22,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "night-table",
+      "sourceCellX": 23,
+      "sourceCellY": 59,
+      "targetMapCode": "tax-rolls-desk",
+      "targetCellX": 26,
+      "targetCellY": 5,
+      "portalMode": "inter-portal"
+    },
+    {
+      "sourceMapCode": "tax-rolls-desk",
+      "sourceCellX": 13,
+      "sourceCellY": 56,
+      "targetMapCode": "legion-checkpoint-road",
+      "targetCellX": 58,
+      "targetCellY": 60,
+      "portalMode": "inter-portal"
+    }
+  ],
+  "mapLayout": [
+    {
+      "mapCode": "legion-checkpoint-road",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "mapCode": "night-table",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "mapCode": "tax-rolls-desk",
+      "x": 0,
+      "y": 1
+    }
+  ],
+  "preview": "6b0aefa84660e7bc1a92ac2c",
+  "previewKey": "88eb11c56c86ea2a0f25006441fa12d8",
+  "playerSpawn": {
+    "sourceMapCode": "legion-checkpoint-road",
+    "sourceCellX": 32,
+    "sourceCellY": 32,
+    "random": false
+  },
+  "seed": "",
+  "topologyMode": "procedural",
+  "conf": "6b0aef65bed4f521905d1315",
+  "revision": 4,
+  "createdAt": "2026-11-28T15:12:37.276Z",
+  "updatedAt": "2026-11-28T20:12:25.924Z",
+  "__v": 0,
+  "thumbnail": "6b0b35a990119822a5e2bccc"
+}

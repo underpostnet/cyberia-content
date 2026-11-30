@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0aef65bed4f521905d1309",
+    "code": "default-nova-auditor",
+    "order": 0,
+    "speaker": "Serafin Quaye-Lind",
+    "text": "Your balance has changed since this morning. Let us look at why.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:12:37.213Z",
+    "updatedAt": "2026-11-28T15:12:37.213Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aef65bed4f521905d130a",
+    "code": "default-nova-auditor",
+    "order": 1,
+    "speaker": "Serafin Quaye-Lind",
+    "text": "The assessment desk will pay for that card. The assessment desk does not ask twice.",
+    "mood": "happy",
+    "createdAt": "2026-11-28T15:12:37.213Z",
+    "updatedAt": "2026-11-28T15:12:37.213Z",
+    "__v": 0
+  }
+]

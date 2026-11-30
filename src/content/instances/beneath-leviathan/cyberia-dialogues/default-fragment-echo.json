@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1241",
+    "code": "default-fragment-echo",
+    "order": 0,
+    "speaker": "Fragment Echo",
+    "text": "A pale, grey after-image of a body, the Fragmented State as some layers render it.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.402Z",
+    "updatedAt": "2026-11-28T15:05:30.402Z",
+    "__v": 0
+  }
+]

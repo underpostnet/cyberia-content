@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1253",
+    "code": "default-legion-carbine",
+    "order": 0,
+    "speaker": "Legion Carbine",
+    "text": "The Iron Legion service carbine: heavy, reliable and loud, firing solid slugs.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.433Z",
+    "updatedAt": "2026-11-28T15:05:30.433Z",
+    "__v": 0
+  }
+]

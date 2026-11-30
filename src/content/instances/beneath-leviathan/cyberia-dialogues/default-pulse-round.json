@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1230",
+    "code": "default-pulse-round",
+    "order": 0,
+    "speaker": "Pulse Round",
+    "text": "A cyan energy round that dissipates on impact.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.373Z",
+    "updatedAt": "2026-11-28T15:05:30.373Z",
+    "__v": 0
+  }
+]

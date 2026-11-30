@@ -1,0 +1,35 @@
+{
+  "_id": "6ac549388365bda83eae7dc2",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "fragmentation",
+      "type": "skin",
+      "description": "A body in the Fragmented State: a cluster of cyan fragments held at the point of collapse.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 6,
+      "agility": 3,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "bafkreibnwu4ekbiuw7r54g4d52dhlece432nmfjz73dsuzwvdafhkrrmnm",
+      "metadataCid": "bafkreiandfxcawcdcehkgxmttcfsa3np75pur4vezriyspyzce4vt235di"
+    }
+  },
+  "cid": "bafkreicmjoqau37dut3ygjokgjtb3rjc2l3763f3dhgkzdtmfrcytldpay",
+  "contentHash": "4c4ba00a6fe3a4f78325ca32661dc522d2f7ff6cbb19ccac8e6c2c4589ac6f06",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:07.503Z",
+  "updatedAt": "2026-11-28T19:51:07.541Z",
+  "__v": 0
+}

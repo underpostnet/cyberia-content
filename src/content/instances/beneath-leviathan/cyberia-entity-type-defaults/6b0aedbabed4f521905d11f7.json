@@ -1,0 +1,34 @@
+{
+  "_id": "6b0aedbabed4f521905d11f7",
+  "entityType": "bot",
+  "liveItemIds": [
+    "legion-sergeant",
+    "legion-carbine"
+  ],
+  "deadItemIds": [
+    "fragmentation"
+  ],
+  "dropItemIds": [
+    "legion-plate",
+    "coin"
+  ],
+  "inventoryItemsIds": [
+    "legion-plate"
+  ],
+  "overrideItemsIdsState": [
+    {
+      "itemId": "legion-plate",
+      "quantity": 1,
+      "dropChance": 0.05
+    },
+    {
+      "itemId": "coin",
+      "quantity": 5,
+      "dropChance": 0.4
+    }
+  ],
+  "behavior": "hostile",
+  "createdAt": "2026-11-28T15:05:30.246Z",
+  "updatedAt": "2026-11-28T15:05:30.246Z",
+  "__v": 0
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "6b0aef65bed4f521905d12f5",
+  "entityType": "obstacle",
+  "liveItemIds": [
+    "card-table"
+  ],
+  "deadItemIds": [],
+  "dropItemIds": [],
+  "inventoryItemsIds": [],
+  "overrideItemsIdsState": [],
+  "behavior": "destructible",
+  "createdAt": "2026-11-28T15:12:37.187Z",
+  "updatedAt": "2026-11-28T15:12:37.187Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8a4660e7bc1a9298f3",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "pre-cataclysm-drive",
+      "type": "resource",
+      "description": "A sealed data drive from before 2045, its contents unknown.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 2,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreifbblmms4s3mskrp6wrf2ojfnpkrpk3nqe5uptyeqh5gpg3xlgf3y",
+      "metadataCid": "bafkreigibkq7gkub675jju6pmclgvkdpf7l5wcf3gbidcgui3pmcpim6oi"
+    }
+  },
+  "cid": "bafkreig64e2tdxkcvewtu2ysbznhddn3wfaebb5uf76pcpoyr4sjfs6lmy",
+  "contentHash": "dee13531dd42a92d3a6b120e5a718dbbb1404087b42ffcf13dd88f2492cbcb66",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:33.115Z",
+  "updatedAt": "2026-11-28T19:51:33.141Z",
+  "__v": 0
+}

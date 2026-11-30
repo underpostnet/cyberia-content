@@ -1,0 +1,57 @@
+{
+  "sourceMapCode": "night-table",
+  "sourceCellX": 31,
+  "sourceCellY": 2,
+  "code": "count-it-twice",
+  "title": "Count It Twice",
+  "description": "Serafin's predictive core models the choices of a crowd, and for one night the crowd is a card table. Hana wants the core in her hand before the stakes go down, because whoever holds the final count decides which hand walks out of the Leviathan. The last errand settles the debts on the felt, with the knives never far from the table.",
+  "prerequisiteCodes": [
+    "drift-in-the-rolls"
+  ],
+  "unlocksQuestCodes": [],
+  "steps": [
+    {
+      "id": "step.take-the-core",
+      "description": "Take the predictive core Serafin carries and bring it back across the grating to the Leviathan table.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "predictive-core",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a84e"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a84d"
+    },
+    {
+      "id": "step.settle-the-night",
+      "description": "Put the core on the felt beside Hana's tin and let her settle the night's count.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "hollow-dealer",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a850"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a84f"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "coin",
+      "quantity": 150,
+      "_id": "6b0aef654660e7bc1a92a84b"
+    },
+    {
+      "itemId": "scrap-alloy",
+      "quantity": 5,
+      "_id": "6b0aef654660e7bc1a92a84c"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d12fc",
+  "createdAt": "2026-11-28T15:12:37.194Z",
+  "updatedAt": "2026-11-28T15:12:37.194Z",
+  "__v": 0
+}

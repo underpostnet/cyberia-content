@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0aef65bed4f521905d1307",
+    "code": "default-hollow-dealer",
+    "order": 0,
+    "speaker": "Hana Oyelaran-Vidal",
+    "text": "Sit down. Cut the deck and tell me what you are holding.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:12:37.211Z",
+    "updatedAt": "2026-11-28T15:12:37.211Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aef65bed4f521905d1308",
+    "code": "default-hollow-dealer",
+    "order": 1,
+    "speaker": "Hana Oyelaran-Vidal",
+    "text": "Somebody has been reading the tax rolls about my cards. That is bad luck for them.",
+    "mood": "angry",
+    "createdAt": "2026-11-28T15:12:37.211Z",
+    "updatedAt": "2026-11-28T15:12:37.211Z",
+    "__v": 0
+  }
+]

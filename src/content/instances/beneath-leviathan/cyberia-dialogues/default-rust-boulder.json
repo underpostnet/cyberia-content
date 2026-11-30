@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1220",
+    "code": "default-rust-boulder",
+    "order": 0,
+    "speaker": "Rust Boulder",
+    "text": "An iron-rich boulder weathered to a rust-orange shell.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.341Z",
+    "updatedAt": "2026-11-28T15:05:30.341Z",
+    "__v": 0
+  }
+]

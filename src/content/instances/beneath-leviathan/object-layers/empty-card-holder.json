@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee894660e7bc1a9298ec",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "empty-card-holder",
+      "type": "resource",
+      "description": "An empty card case or tin left on the felt once its stack has been taken or its lid opened, with the bare green felt showing beneath it.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreic3gzl7y3inehpsnuhudhrdu2r5oorkhvt23z2lbjo4hgzsmvbtsm",
+      "metadataCid": "bafkreigasajq2ihqlnxo7o46ibkuklxfkerhzxfbwrmoyvtjsv3etick5y"
+    }
+  },
+  "cid": "bafkreibxd5cf62wovlctn433drmopissxkdu74r45626rtpyj73ykytqsm",
+  "contentHash": "371f445f6aceaac536f37b1c58e7a252ba874ff23cefb5e8cdf84ff785627093",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:27.827Z",
+  "updatedAt": "2026-11-28T19:51:27.856Z",
+  "__v": 0
+}

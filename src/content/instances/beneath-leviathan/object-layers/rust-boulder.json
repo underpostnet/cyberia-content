@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeea44660e7bc1a929999",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "rust-boulder",
+      "type": "obstacle",
+      "description": "An iron-rich boulder weathered to a rust-orange shell.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreiepl7t6vrxstrzksyiretr2cc2cokqcxmxlkycoayyggxfta4ofom",
+      "metadataCid": "bafkreieutdsijard5ln5g4dl2ymiqmmbb7dzjn6gtwpwrhme5y74tv6hsa"
+    }
+  },
+  "cid": "bafkreidabb47ngqkj4ijq632uwvcy3mbcsfs7kh2shckjspczb6uawnlzm",
+  "contentHash": "600879f69a0a4f10987b7aa5aa2c6d81148b2fa8fa91c4a4c9e2c87d4059abcb",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:34.392Z",
+  "updatedAt": "2026-11-28T19:51:34.549Z",
+  "__v": 0
+}

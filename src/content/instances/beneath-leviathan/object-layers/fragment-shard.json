@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3099c8612a79411a4d80",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "fragment-shard",
+      "type": "resource",
+      "description": "A shard of breach glass that hums when held near a crossing.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 3,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreidbdyp5qfrnzt66nuxufzw6tkrthcdrpdefsc4qh2hm5ql27qtdaa",
+  "contentHash": "611e1fd8162dccfde6d2f42e6de9aa333887178c8590b903e8ecec17afc26300",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:49.898Z",
+  "updatedAt": "2026-11-28T19:50:49.949Z",
+  "__v": 0
+}

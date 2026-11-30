@@ -1,0 +1,62 @@
+{
+  "_id": "6b0b30c3bed4f521905d1599",
+  "objectLayerCid": "bafkreick7nz4cmfwjbzbisnh3bbbzh7b4gl62ymegzch4hozjvyz2pumwa",
+  "__v": 0,
+  "createdAt": "2026-11-28T19:51:31.467Z",
+  "fileId": "aa71e5dcdf67b66dff14c165",
+  "idlePreviewFileId": "0f55a9479feded92eb06f2bf",
+  "metadata": {
+    "itemKey": "legion-plate",
+    "atlasWidth": 48,
+    "atlasHeight": 48,
+    "cellPixelDim": 1,
+    "upscaleFactor": 20,
+    "frame_duration": 500,
+    "frames": {
+      "up_idle": [],
+      "down_idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "right_idle": [],
+      "left_idle": [],
+      "up_right_idle": [],
+      "down_right_idle": [],
+      "up_left_idle": [],
+      "down_left_idle": [],
+      "default_idle": [
+        {
+          "x": 24,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "up_walking": [],
+      "down_walking": [],
+      "right_walking": [],
+      "left_walking": [],
+      "up_right_walking": [],
+      "down_right_walking": [],
+      "up_left_walking": [],
+      "down_left_walking": [],
+      "none_idle": [
+        {
+          "x": 0,
+          "y": 24,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-28T19:51:31.467Z",
+  "upscaleFileId": "2f8ba3d4ab589335f8850d00"
+}

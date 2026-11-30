@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3099c8612a79411a4d70",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "chitin-graft",
+      "type": "resource",
+      "description": "A grown plate of Mutagen chitin prepared for grafting.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 5,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreigzik6yrrwbnxcelxvzamncvsukejginzuw5xi5wbleuoaclvass4",
+  "contentHash": "d942bd88c6c16dc445deb9031a2aca8a224c86e696edd1db0564a38025d41297",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:49.356Z",
+  "updatedAt": "2026-11-28T19:50:49.444Z",
+  "__v": 0
+}

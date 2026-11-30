@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8e4660e7bc1a929904",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "survivor",
+      "type": "skin",
+      "description": "A plain figure in pale, worn clothes, anonymous on purpose.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 6,
+      "agility": 2,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "bafkreicdxuju7lhto4ujeuqjbdeukqbjjjzltgp6jeysgu4s6yhi3hijze",
+      "metadataCid": "bafkreifm7rrdzpohlplozp3mqsvtvfn4l4rgwndrovugtmw7ksentlsn44"
+    }
+  },
+  "cid": "bafkreigrzeo5d2cdq2sgcllws6y5mhs464qi74dq52unjf6ilf5y6tjgou",
+  "contentHash": "d1c91dd1e84386a4612d7697b1d61e5cf7208ff070eea8d497c8597b8f4d2675",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:16.715Z",
+  "updatedAt": "2026-11-28T19:51:16.750Z",
+  "__v": 0
+}

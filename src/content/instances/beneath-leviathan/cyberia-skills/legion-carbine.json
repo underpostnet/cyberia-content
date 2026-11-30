@@ -1,0 +1,16 @@
+{
+  "_id": "6b0aedbabed4f521905d1202",
+  "triggerItemId": "legion-carbine",
+  "skills": [
+    {
+      "skillId": "slug-volley",
+      "logicEventId": "projectile",
+      "name": "Slug Volley",
+      "description": "Fires a heavy slug with a red tracer toward the target.",
+      "summonedEntityItemId": "legion-slug"
+    }
+  ],
+  "createdAt": "2026-11-28T15:05:30.269Z",
+  "updatedAt": "2026-11-28T15:05:30.269Z",
+  "__v": 0
+}

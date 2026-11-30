@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309ac8612a79411a4d98",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "fragment-echo",
+      "type": "skin",
+      "description": "A pale, grey after-image of a body, the Fragmented State as some layers render it.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 3,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreidb2odroryidlalum755wahm2qgcgrva5l4gcpx4alb6rc7bs35f4",
+  "contentHash": "61d3871747081ac0ba33fded80766a0611a350757c309f7e0161f445f0cb7d2f",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:50.868Z",
+  "updatedAt": "2026-11-28T19:50:50.944Z",
+  "__v": 0
+}

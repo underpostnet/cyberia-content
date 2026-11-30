@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3097c8612a79411a4d50",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "bulkhead",
+      "type": "obstacle",
+      "description": "A heavy steel bulkhead of an orbital fortress, with a red warning strip.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreifarjei6f4zrrgstowewlmd6citztz6k6zaqilrc5dp4gdmf5cfk4",
+  "contentHash": "a08a488f17998c4d29bac4b2d83f0913ccf3e57b20821711746fe186c2f44557",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:47.677Z",
+  "updatedAt": "2026-11-28T19:50:47.748Z",
+  "__v": 0
+}

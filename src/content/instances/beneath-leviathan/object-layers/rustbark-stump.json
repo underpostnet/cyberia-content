@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8b4660e7bc1a9298f7",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "rustbark-stump",
+      "type": "resource",
+      "description": "What is left of a rustbark tree after it is cut.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreiag3gfjtadblceppkkcvioroz6zutbmzdxjbz74icztyzfzwb6ari",
+      "metadataCid": "bafkreiglfx446b7olf4ymrd4b2kuuqivfp2j2zxdypriqme2tnbxhfle7e"
+    }
+  },
+  "cid": "bafkreifbkswjcz7deqq243rrigein3mb3hgi5htd3lpbfv745zszyeu4li",
+  "contentHash": "a154ac9167e32421ae6e31418886ed81d9cc8e9e63dade12d7fcee659c129c5a",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:13.392Z",
+  "updatedAt": "2026-11-28T19:51:13.439Z",
+  "__v": 0
+}

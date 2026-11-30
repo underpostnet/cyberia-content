@@ -1,0 +1,15 @@
+{
+  "_id": "6b0aedbabed4f521905d11d6",
+  "entityType": "floor",
+  "liveItemIds": [
+    "market-grating"
+  ],
+  "deadItemIds": [],
+  "dropItemIds": [],
+  "inventoryItemsIds": [],
+  "overrideItemsIdsState": [],
+  "behavior": "",
+  "createdAt": "2026-11-28T15:05:30.163Z",
+  "updatedAt": "2026-11-28T15:05:30.163Z",
+  "__v": 0
+}

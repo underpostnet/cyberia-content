@@ -1,0 +1,59 @@
+{
+  "sourceMapCode": "night-table",
+  "sourceCellX": 31,
+  "sourceCellY": 2,
+  "code": "permit-without-a-name",
+  "title": "Permit Without a Name",
+  "description": "The Legion checkpoint on the grass road searches every cart bound for the bazaar, and the sergeant turns back anyone without a permit. Hana needs a cart through that checkpoint that carries no paper. The fence waiting past the grass line sells routes the way he sells salvage, and the sergeant is the only thing standing between the cart and the card halls.",
+  "prerequisiteCodes": [
+    "count-the-stacks"
+  ],
+  "unlocksQuestCodes": [
+    "drift-in-the-rolls"
+  ],
+  "steps": [
+    {
+      "id": "step.buy-the-road-gossip",
+      "description": "Find the Void Nomad fence beyond the grass line and ask which cart the sergeant will open next.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "void-nomad",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a862"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a861"
+    },
+    {
+      "id": "step.break-the-checkpoint",
+      "description": "Put down the Iron Legion sergeant who holds the checkpoint, so the carts run through without a permit.",
+      "objectives": [
+        {
+          "type": "kill",
+          "itemId": "legion-sergeant",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a864"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a863"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "hatchet",
+      "quantity": 1,
+      "_id": "6b0aef654660e7bc1a92a85f"
+    },
+    {
+      "itemId": "coin",
+      "quantity": 60,
+      "_id": "6b0aef654660e7bc1a92a860"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d12ff",
+  "createdAt": "2026-11-28T15:12:37.200Z",
+  "updatedAt": "2026-11-28T15:12:37.200Z",
+  "__v": 0
+}

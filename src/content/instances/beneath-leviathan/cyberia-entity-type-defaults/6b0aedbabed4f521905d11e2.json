@@ -1,0 +1,15 @@
+{
+  "_id": "6b0aedbabed4f521905d11e2",
+  "entityType": "obstacle",
+  "liveItemIds": [
+    "rust-boulder"
+  ],
+  "deadItemIds": [],
+  "dropItemIds": [],
+  "inventoryItemsIds": [],
+  "overrideItemsIdsState": [],
+  "behavior": "",
+  "createdAt": "2026-11-28T15:05:30.201Z",
+  "updatedAt": "2026-11-28T15:05:30.201Z",
+  "__v": 0
+}

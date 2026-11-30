@@ -1,0 +1,35 @@
+{
+  "_id": "6ac549378365bda83eae7dba",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "drifter",
+      "type": "skin",
+      "description": "A wanderer in a magenta coat, one of the countless drifters of the frontier.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 9,
+      "agility": 3,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 1
+    },
+    "render": {
+      "cid": "bafkreibyyhahows5ht43q4lovqpg2meorybulmhlxu6p4ycxz6qncmxrg4",
+      "metadataCid": "bafkreidbl34etfu3qoaztmcmsrob53wlf2r5na6meg3nbhghyhqukiogum"
+    }
+  },
+  "cid": "bafkreidmszr75myi2maxoxfytdtuxfazpmt4tatxjb5ytmsp3fjfa7pzj4",
+  "contentHash": "6c9663feb308d301775cb898e74b94197b27c98277487b89b24fd952507df94f",
+  "createdBy": "6abb06a3b40fbce41a64242d",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:06.560Z",
+  "updatedAt": "2026-11-28T19:51:06.845Z",
+  "__v": 0
+}

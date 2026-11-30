@@ -1,0 +1,15 @@
+{
+  "_id": "6b0aef65bed4f521905d12f6",
+  "entityType": "static",
+  "liveItemIds": [
+    "debt-terminal"
+  ],
+  "deadItemIds": [],
+  "dropItemIds": [],
+  "inventoryItemsIds": [],
+  "overrideItemsIdsState": [],
+  "behavior": "",
+  "createdAt": "2026-11-28T15:12:37.188Z",
+  "updatedAt": "2026-11-28T15:12:37.188Z",
+  "__v": 0
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1254",
+    "code": "default-salvager-knife",
+    "order": 0,
+    "speaker": "Salvager's Knife",
+    "text": "A short black blade with a red-wrapped grip, used to cut cable and open crates.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.435Z",
+    "updatedAt": "2026-11-28T15:05:30.435Z",
+    "__v": 0
+  }
+]

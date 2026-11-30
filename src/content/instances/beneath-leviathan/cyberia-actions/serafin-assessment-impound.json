@@ -1,0 +1,34 @@
+{
+  "sourceMapCode": "tax-rolls-desk",
+  "sourceCellX": 61,
+  "sourceCellY": 10,
+  "code": "serafin-assessment-impound",
+  "label": "Assessment Desk Impound",
+  "dialogCode": "default-nova-auditor",
+  "questDialogueCodes": [
+    {
+      "questCode": "drift-in-the-rolls",
+      "dialogCode": "quest-talk-drift-in-the-rolls",
+      "_id": "6b0aef654660e7bc1a92a870"
+    }
+  ],
+  "shopItems": [],
+  "craftRecipes": [],
+  "storageSlots": 12,
+  "buybackItems": [],
+  "burnItems": [],
+  "market": {
+    "marketCode": "",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d1312",
+  "createdAt": "2026-11-28T15:12:37.222Z",
+  "updatedAt": "2026-11-28T15:12:37.222Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee9e4660e7bc1a929978",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "debt-terminal",
+      "type": "static",
+      "description": "A public terminal in the archive halls where citizens check their tax balances, appeal assessments and read their own liabilities. Its screen shows a total that moves when no one is typing, and the queue stanchions in front of it are worn smooth by people waiting to be told what they owe.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreic6effbn7wbmpabjyl74s5mfpqispy2xbzkqrzakiznonvydhn5wq",
+      "metadataCid": "bafkreibzvj5xe5qghifu57zz25phvouo6froezlvyucpqk46laszlzozhi"
+    }
+  },
+  "cid": "bafkreiagngnjtjpgdbr7v2jvncqgimxi4ve5bs52zcy6zt43btpixdxq3y",
+  "contentHash": "06699a99a5e61863fae93568a06432e8e549d0cbbac8b1eccf9b0cde8b8ef0de",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:26.493Z",
+  "updatedAt": "2026-11-28T19:51:26.517Z",
+  "__v": 0
+}

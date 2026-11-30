@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3097c8612a79411a4d3e",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "fragment-cluster",
+      "type": "resource",
+      "description": "A cluster of cyan crystal that grew where matter lost form in a breach.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreidwetda6zmovmtmpcjgnrmpa6wvzy5qxr62yoxln4k6mrz6ybwrhu",
+  "contentHash": "7624c60f658eab26c789266c58f07ad5ce3b0bc7dac3aeb6f15e6473ec06d13d",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:47.047Z",
+  "updatedAt": "2026-11-28T19:50:47.074Z",
+  "__v": 0
+}

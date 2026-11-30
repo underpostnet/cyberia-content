@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8a4660e7bc1a9298f0",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "hatchet",
+      "type": "weapon",
+      "description": "A frontier hatchet with a steel head and a timber handle, balanced for throwing.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 8,
+      "resistance": 2,
+      "agility": 5,
+      "range": 4,
+      "intelligence": 1,
+      "utility": 3
+    },
+    "render": {
+      "cid": "bafkreifttolp23gzq754edfga4xkrc6qqjzfzvmcha2mudbcmm4zt77hpy",
+      "metadataCid": "bafkreihqf3xmvmwdakufqbvl3ivyufwlumgu5j2h7mwjpym7ezqf7hjwty"
+    }
+  },
+  "cid": "bafkreieklvhhd5llhpc5gx52wwwn4udgagpjgmm4aeinuxnmxoipojaxei",
+  "contentHash": "8a5d4e71f56b3bc5d35fbab5acde5066019e93319c0110da5dacbb90f7241722",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:09.176Z",
+  "updatedAt": "2026-11-28T19:51:09.201Z",
+  "__v": 0
+}

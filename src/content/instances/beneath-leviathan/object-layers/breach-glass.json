@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d1a",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "breach-glass",
+      "type": "floor",
+      "description": "Ground that lost form and set as cyan crystal over a violet void.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreihlky7yljokzsbetyqxvh5jvyzxbm6ifjabwujx4dr2ty7sgdnr3u",
+  "contentHash": "eb563f85a5cacc8249e217a9fa9ae3370b3c82a401b5137e0e3a9e3f230db1dd",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.105Z",
+  "updatedAt": "2026-11-28T19:50:46.137Z",
+  "__v": 0
+}

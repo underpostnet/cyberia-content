@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d24",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "regolith",
+      "type": "floor",
+      "description": "Fine grey lunar dust packed into streets between the domes.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreihcz3essmujornnxtrcj6wzyhdgc6jcxhm7csrfpwpyhhdoftuebq",
+  "contentHash": "e2cec9293289745adbce224fad9c1c6617922b9d9f14a257d9f839c6e2ce840c",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.318Z",
+  "updatedAt": "2026-11-28T19:50:46.346Z",
+  "__v": 0
+}

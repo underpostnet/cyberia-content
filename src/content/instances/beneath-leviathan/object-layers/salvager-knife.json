@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8b4660e7bc1a9298f8",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "salvager-knife",
+      "type": "weapon",
+      "description": "A short black blade with a red-wrapped grip, used to cut cable and open crates.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 5,
+      "resistance": 0,
+      "agility": 5,
+      "range": 6,
+      "intelligence": 1,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreib4g56xwfode6nicodblf75gjxiv7o6hvnc2w2wwtfe2uy2pl4ppy",
+      "metadataCid": "bafkreidwjuarsn6iovsmqfvg6yxx43kffqor2lkhxoa7awyq65cluv4h6a"
+    }
+  },
+  "cid": "bafkreib3k7yxglpzzieklmejrmhvsx2evuwuukyaf4oerrj5tecgctabxu",
+  "contentHash": "3b57f1732df9ca08a5b0898b0f595f44ad2d4a2b002f1c48c53d9904614c01bd",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:35.477Z",
+  "updatedAt": "2026-11-28T19:51:35.501Z",
+  "__v": 0
+}

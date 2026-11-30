@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8d4660e7bc1a9298fe",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "thrown-knife",
+      "type": "skill",
+      "description": "A salvager knife in flight.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 2,
+      "resistance": 1,
+      "agility": 5,
+      "range": 5,
+      "intelligence": 1,
+      "utility": 4
+    },
+    "render": {
+      "cid": "bafkreifxipg7btxull2gxapcmzm2cweu3wb5ln6mfraqfngj5adz23yhyy",
+      "metadataCid": "bafkreigzqqznmtwy2n3fdsia6egd6asclqzn2ez62d5l7ncd74trmpbf5e"
+    }
+  },
+  "cid": "bafkreig2fvvj4rc7yia6w35pcgfxaikrbbbf3clebn7p5few3pjy6ohsxa",
+  "contentHash": "da2d6a9e445fc201eb6faf118b70215108425d89640b7efe9496dbd38f38f2b8",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:36.999Z",
+  "updatedAt": "2026-11-28T19:51:37.041Z",
+  "__v": 0
+}

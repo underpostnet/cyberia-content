@@ -1,0 +1,65 @@
+{
+  "sourceMapCode": "legion-checkpoint-road",
+  "sourceCellX": 40,
+  "sourceCellY": 54,
+  "code": "nomad-fence-grey-stock",
+  "label": "Grey Stock Buyback and Salvage",
+  "dialogCode": "default-void-nomad",
+  "questDialogueCodes": [
+    {
+      "questCode": "permit-without-a-name",
+      "dialogCode": "quest-talk-permit-without-a-name",
+      "_id": "6b0aef654660e7bc1a92a86e"
+    }
+  ],
+  "shopItems": [],
+  "craftRecipes": [
+    {
+      "outputItems": [
+        {
+          "itemId": "scrap-maul",
+          "qty": 1,
+          "_id": "6b0aef654660e7bc1a92a86b"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "scrap-alloy",
+          "qty": 2,
+          "_id": "6b0aef654660e7bc1a92a86c"
+        },
+        {
+          "itemId": "rustbark-log",
+          "qty": 1,
+          "_id": "6b0aef654660e7bc1a92a86d"
+        }
+      ],
+      "craftTimeMs": 4000,
+      "fee": 2,
+      "_id": "6b0aef654660e7bc1a92a86a"
+    }
+  ],
+  "storageSlots": 0,
+  "buybackItems": [
+    "scrap-alloy",
+    "rustbark-log",
+    "hatchet"
+  ],
+  "burnItems": [
+    "hatchet"
+  ],
+  "market": {
+    "marketCode": "",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d1310",
+  "createdAt": "2026-11-28T15:12:37.219Z",
+  "updatedAt": "2026-11-28T15:12:37.219Z",
+  "__v": 0
+}

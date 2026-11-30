@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1252",
+    "code": "default-lattice-emitter",
+    "order": 0,
+    "speaker": "Lattice Emitter",
+    "text": "A Nova hand device that projects a lattice of light shaped like its user.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.431Z",
+    "updatedAt": "2026-11-28T15:05:30.431Z",
+    "__v": 0
+  }
+]

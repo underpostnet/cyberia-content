@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d123f",
+    "code": "default-drift-merchant",
+    "order": 0,
+    "speaker": "Drift Merchant",
+    "text": "Walk with me a moment, friend. Every road out here ends at my stall sooner or later.",
+    "mood": "happy",
+    "createdAt": "2026-11-28T15:05:30.399Z",
+    "updatedAt": "2026-11-28T15:05:30.399Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aedbabed4f521905d1240",
+    "code": "default-drift-merchant",
+    "order": 1,
+    "speaker": "Drift Merchant",
+    "text": "Salve, rations, a good hatchet, and a rumor from before the portals if you buy enough.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.399Z",
+    "updatedAt": "2026-11-28T15:05:30.399Z",
+    "__v": 0
+  }
+]

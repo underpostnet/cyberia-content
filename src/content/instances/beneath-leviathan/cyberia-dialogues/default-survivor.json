@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d124b",
+    "code": "default-survivor",
+    "order": 0,
+    "speaker": "Survivor",
+    "text": "A plain figure in pale, worn clothes, anonymous on purpose.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.416Z",
+    "updatedAt": "2026-11-28T15:05:30.416Z",
+    "__v": 0
+  }
+]

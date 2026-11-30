@@ -1,0 +1,72 @@
+{
+  "sourceMapCode": "tax-rolls-desk",
+  "sourceCellX": 61,
+  "sourceCellY": 10,
+  "code": "drift-in-the-rolls",
+  "title": "Drift in the Rolls",
+  "description": "Serafin Quaye-Lind has found the printed stat boxes of cracked cards rewriting levies inside the tax-records Instance, and the debts they name move on the physical layer. She reads every balance back twice and wants the card that does it, at a price that climbs with each refusal. The errand runs through the assessment desk, the cracked card taken from the card halls, and the Synthetic that walked out of service with what its makers wanted erased.",
+  "prerequisiteCodes": [
+    "permit-without-a-name"
+  ],
+  "unlocksQuestCodes": [
+    "count-it-twice"
+  ],
+  "steps": [
+    {
+      "id": "step.hear-the-balance",
+      "description": "Stand at the assessment desk and let Serafin read your balance back to you, twice.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "nova-auditor",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a85a"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a859"
+    },
+    {
+      "id": "step.bring-the-cracked-card",
+      "description": "Take a cracked card from the card halls and carry it to the assessment desk, where its stat box will rewrite in front of the auditors.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "cracked-card",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a85c"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a85b"
+    },
+    {
+      "id": "step.ask-the-deleted-owner",
+      "description": "Find the Rogue Synthetic in the assessment hall and ask it what the archive forgot.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "rogue-synthetic",
+          "quantity": 1,
+          "_id": "6b0aef654660e7bc1a92a85e"
+        }
+      ],
+      "_id": "6b0aef654660e7bc1a92a85d"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "pre-cataclysm-drive",
+      "quantity": 1,
+      "_id": "6b0aef654660e7bc1a92a857"
+    },
+    {
+      "itemId": "coin",
+      "quantity": 80,
+      "_id": "6b0aef654660e7bc1a92a858"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d12fe",
+  "createdAt": "2026-11-28T15:12:37.198Z",
+  "updatedAt": "2026-11-28T15:12:37.198Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeea84660e7bc1a9299b4",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "card-table",
+      "type": "obstacle",
+      "description": "A long bazaar card table of scarred green felt with rows of stacked trading cards, a brass tally rail and one leg that tilts when shoved. The table is where the night's stakes go down and where the knives come out. Overturned, it spills the stacks across the grating.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreib4qqbjengcd6bqzlhp73b3nbqajujynwjyprhfsrmysxndeqwdpi",
+      "metadataCid": "bafkreigbs53dw7srxmzd6irsj7lg3hgpr6dca4c5i3fm42ijjc34k63qzi"
+    }
+  },
+  "cid": "bafkreif4hhnfbgqjtos4qmbraxyp3s2ornv2rb7xdm4lv4apojsj7oc6te",
+  "contentHash": "bc39da509a099ba5c8303105f0fdcb4e8b6ba887f71b38baf00f72649fb85e99",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:25.246Z",
+  "updatedAt": "2026-11-28T19:51:25.272Z",
+  "__v": 0
+}

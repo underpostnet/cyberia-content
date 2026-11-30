@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee9e4660e7bc1a929971",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "legion-sergeant",
+      "type": "skin",
+      "description": "An Iron Legion sergeant in a red-trimmed field uniform and a closed helmet.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 14,
+      "agility": -2,
+      "range": 0,
+      "intelligence": 1,
+      "utility": 2
+    },
+    "render": {
+      "cid": "bafkreigew2w5e35xgv5qqcwsfi7klkfyydqrubdi6j6u34zrskpof3e24y",
+      "metadataCid": "bafkreietpfwp3kujjxu56wc4cx6v53hf4qbppn7quo4vkgma7reom6frli"
+    }
+  },
+  "cid": "bafkreigjoedhbj4fdllordwi5fmwfibx54tylrtssjt7eufywfdovo2bdq",
+  "contentHash": "c9710670a7851ad6e88ec8e95962a037ef2785c6729267f250b8b146eabb411c",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:31.625Z",
+  "updatedAt": "2026-11-28T19:51:31.655Z",
+  "__v": 0
+}

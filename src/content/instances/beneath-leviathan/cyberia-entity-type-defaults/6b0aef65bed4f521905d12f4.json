@@ -1,0 +1,19 @@
+{
+  "_id": "6b0aef65bed4f521905d12f4",
+  "entityType": "bot",
+  "liveItemIds": [
+    "nova-auditor"
+  ],
+  "deadItemIds": [
+    "fragmentation"
+  ],
+  "dropItemIds": [],
+  "inventoryItemsIds": [
+    "predictive-core"
+  ],
+  "overrideItemsIdsState": [],
+  "behavior": "provider",
+  "createdAt": "2026-11-28T15:12:37.185Z",
+  "updatedAt": "2026-11-28T15:12:37.185Z",
+  "__v": 0
+}

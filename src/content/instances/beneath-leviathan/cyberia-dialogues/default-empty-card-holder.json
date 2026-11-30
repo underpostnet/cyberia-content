@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aef65bed4f521905d1305",
+    "code": "default-empty-card-holder",
+    "order": 0,
+    "speaker": "Empty Card Holder",
+    "text": "An empty card case or tin left on the felt once its stack has been taken or its lid opened, with the bare green felt showing beneath it.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:12:37.209Z",
+    "updatedAt": "2026-11-28T15:12:37.209Z",
+    "__v": 0
+  }
+]

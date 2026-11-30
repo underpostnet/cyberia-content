@@ -1,0 +1,62 @@
+{
+  "sourceMapCode": "night-table",
+  "sourceCellX": 31,
+  "sourceCellY": 2,
+  "code": "hana-table-stakes",
+  "label": "Table Stakes at the Oyelaran-Vidal Table",
+  "dialogCode": "default-hollow-dealer",
+  "questDialogueCodes": [
+    {
+      "questCode": "count-it-twice",
+      "dialogCode": "quest-talk-count-it-twice",
+      "_id": "6b0aef654660e7bc1a92a868"
+    },
+    {
+      "questCode": "count-the-stacks",
+      "dialogCode": "quest-talk-count-the-stacks",
+      "_id": "6b0aef654660e7bc1a92a869"
+    }
+  ],
+  "shopItems": [
+    {
+      "itemId": "hollow-dealer",
+      "priceItemId": "trading-card",
+      "priceQty": 1,
+      "_id": "6b0aef654660e7bc1a92a865"
+    },
+    {
+      "itemId": "scrap-alloy",
+      "priceItemId": "coin",
+      "priceQty": 20,
+      "_id": "6b0aef654660e7bc1a92a866"
+    },
+    {
+      "itemId": "rustbark-log",
+      "priceItemId": "coin",
+      "priceQty": 30,
+      "_id": "6b0aef654660e7bc1a92a867"
+    }
+  ],
+  "craftRecipes": [],
+  "storageSlots": 0,
+  "buybackItems": [],
+  "burnItems": [],
+  "market": {
+    "marketCode": "frontier-exchange",
+    "selection": "items",
+    "itemIds": [
+      "scrap-alloy",
+      "pre-cataclysm-drive",
+      "predictive-core"
+    ],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0aef65bed4f521905d130f",
+  "createdAt": "2026-11-28T15:12:37.217Z",
+  "updatedAt": "2026-11-28T15:12:37.217Z",
+  "__v": 0
+}

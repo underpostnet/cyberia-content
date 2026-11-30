@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee894660e7bc1a9298ea",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "atlas-pistol-mk2",
+      "type": "weapon",
+      "description": "A compact Atlas sidearm that fires cyan energy rounds.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 5,
+      "resistance": 2,
+      "agility": -3,
+      "range": 0,
+      "intelligence": 5,
+      "utility": 1
+    },
+    "render": {
+      "cid": "bafkreia24jnzejcc5prywzrqlrzrk72jotcqfcbgbuxe7oi7gpmitbgm3u",
+      "metadataCid": "bafkreiegeuorcf2l545rb3nr2xwpkcxxfxgnz63dsld2sds3l7pr7xa3my"
+    }
+  },
+  "cid": "bafkreiaheegzca7absxit2ssr7yxgmkpbc2db3kigorpnsmtmjsgmjnxm4",
+  "contentHash": "07210d9103e00cae89ea528ff173314f08b430ed4833a2f6c99362646625b767",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:04.424Z",
+  "updatedAt": "2026-11-28T19:51:04.450Z",
+  "__v": 0
+}

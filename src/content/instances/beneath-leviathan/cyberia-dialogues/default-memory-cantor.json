@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1248",
+    "code": "default-memory-cantor",
+    "order": 0,
+    "speaker": "Memory Cantor",
+    "text": "Every song I sing is a memory someone lost. Tonight, perhaps, one of yours.",
+    "mood": "happy",
+    "createdAt": "2026-11-28T15:05:30.412Z",
+    "updatedAt": "2026-11-28T15:05:30.412Z",
+    "__v": 0
+  }
+]

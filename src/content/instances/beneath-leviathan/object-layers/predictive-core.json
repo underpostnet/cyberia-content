@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8a4660e7bc1a9298f4",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "predictive-core",
+      "type": "resource",
+      "description": "A Nova forecasting module that models the choices of a crowd.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreifk3bay4tih5mnmrhcfh5iazik3dganlrwz2jvu3trsrz4bvhwena",
+      "metadataCid": "bafkreih4ajrdmkeaitiiwsq2mgpu3nfgpfkeu45tqfol4r6p2wuk4ouyja"
+    }
+  },
+  "cid": "bafkreie2kijglvtaxukf4q5c3xzhauojf7je63ceggrkbkqb2gly47lfrm",
+  "contentHash": "9a521265d660bd145e43a2ddf27051c92fd24f6c4431a2a0aa01d1978e7d658b",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:33.276Z",
+  "updatedAt": "2026-11-28T19:51:33.306Z",
+  "__v": 0
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1214",
+    "code": "default-market-grating",
+    "order": 0,
+    "speaker": "Market Grating",
+    "text": "Rusted grating laid over asteroid rock in the market tunnels.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.313Z",
+    "updatedAt": "2026-11-28T15:05:30.313Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee8b4660e7bc1a9298f5",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "pulse-round",
+      "type": "skill",
+      "description": "A cyan energy round that dissipates on impact.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 5,
+      "resistance": 3,
+      "agility": 5,
+      "range": 5,
+      "intelligence": 3,
+      "utility": 5
+    },
+    "render": {
+      "cid": "bafkreifwaic2ec24syuutanxsktmzegj3f32jmd6pq32uqwxpkt2gtqxom",
+      "metadataCid": "bafkreig6sc6rlq6x4bqjht46ua5dr2tvruapduauwwy5hk6fh2rlzyownq"
+    }
+  },
+  "cid": "bafkreihwtsn5slpzwid5vugk42u6lqo5fdkrdftqomm62ny34vjyntp4ni",
+  "contentHash": "f69c9bd92df9b207dad0cae6a9e5c1dd28d51196707319ed371be55386cdfc6a",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:11.533Z",
+  "updatedAt": "2026-11-28T19:51:11.562Z",
+  "__v": 0
+}

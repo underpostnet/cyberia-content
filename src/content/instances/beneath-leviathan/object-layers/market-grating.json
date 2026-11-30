@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee9e4660e7bc1a929975",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "market-grating",
+      "type": "floor",
+      "description": "Rusted grating laid over asteroid rock in the market tunnels.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreidtwigy4qbfrbeforin2oqnd3fe47sinna56xjdvn4mdycojkqecq",
+      "metadataCid": "bafkreie5hyaj3sdckcj6elmfrunhj5wlftppmzu5aqdh4dswowais7qvbu"
+    }
+  },
+  "cid": "bafkreidfn4diy542le2ibsuorcxvoxes6rbdgtv27vh7ncqs35h7x5dgbu",
+  "contentHash": "656f068c779a593480ca8e88af575c92f442334ebafd4ff68a12df4ffbf4660d",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:32.093Z",
+  "updatedAt": "2026-11-28T19:51:32.140Z",
+  "__v": 0
+}

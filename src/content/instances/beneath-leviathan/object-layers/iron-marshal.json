@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309bc8612a79411a4da0",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "iron-marshal",
+      "type": "skin",
+      "description": "The commander of the Iron Legion in heavy red-and-black armor with a tall crest.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 18,
+      "agility": -5,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 3
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreicrvv2zvriio2uowwnkvg3q4ryu34ph2pvappagfv4vmuaxqfpwom",
+  "contentHash": "51ad759ac50876a8eb59aaa9b70e4714df1e7d3ea07bc062d79565017815f673",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:51.461Z",
+  "updatedAt": "2026-11-28T19:50:51.549Z",
+  "__v": 0
+}

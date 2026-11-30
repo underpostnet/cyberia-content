@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeeaa4660e7bc1a9299c6",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "lamp-stall",
+      "type": "obstacle",
+      "description": "A market stall lit by a sodium lamp, stacked with salvaged goods.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreifo4zermvnd2ajfwbvyj7ftczg2h6owxuikd3vlzehu4zfo3o2374",
+      "metadataCid": "bafkreie2laqudbef5cmswy6mzxbultyxo2jbslj2yrmgx62xfq27y265vm"
+    }
+  },
+  "cid": "bafkreicpq77f4t2ejajigoiahttakv6iu6sqexv7w6mbrg5zddr4mib4i4",
+  "contentHash": "4f87fe5e4f4448128339003ce60557c8a7a5025ebfb798189bb918e3c6203c47",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:30.381Z",
+  "updatedAt": "2026-11-28T19:51:30.411Z",
+  "__v": 0
+}

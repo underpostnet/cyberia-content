@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aee984660e7bc1a92993e",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "nova-auditor",
+      "type": "skin",
+      "description": "A municipal auditor of a Nova tax-records Instance in a grey tailored coat with a high collar, a thin lattice of pale light along the collar line and a slate tablet clipped to the forearm. Auditors do not carry weapons. They carry the file, and the file decides who is in debt.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 2,
+      "agility": 2,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 4
+    },
+    "render": {
+      "cid": "bafkreig635daz4azexevizxg3yyulnm356p34uc7og5xon2mgko3fd2gly",
+      "metadataCid": "bafkreiglqj7pbjs2kqdjai4fjxfvgb2jkqyvgn2nkhqxc2kggc22wo3sjq"
+    }
+  },
+  "cid": "bafkreia6lnouoi4rqiwvo2kniprfm2vngnf74yln2svx5qcpspiukan23i",
+  "contentHash": "1e5b5d472391822d57694d43e2566aad334bfe616dd4ab7ec04f93d14501bada",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:32.498Z",
+  "updatedAt": "2026-11-28T19:51:32.524Z",
+  "__v": 0
+}

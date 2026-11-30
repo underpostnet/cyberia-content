@@ -1,0 +1,35 @@
+{
+  "_id": "6b0aeea24660e7bc1a92998a",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "hollow-dealer",
+      "type": "skin",
+      "description": "A card dealer of the Hollow Bazaar in a sodium-orange apron over a dark shirt, sleeves rolled to the elbow, a card case hung at the hip and a brass card-cutter on a cord. Dealers in the halls dress for hours at the table, and this look marks a family that has kept its table for three generations.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 2,
+      "agility": 3,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 3
+    },
+    "render": {
+      "cid": "bafkreiatl3rhrpwznxj3ylhwtumzy2khd53wtups23vxudakuakgtlrraa",
+      "metadataCid": "bafkreicuivholrjhnq6vayljxykl5cyswzcpta6ktflrtv2w7msgbnsuh4"
+    }
+  },
+  "cid": "bafkreib2hvksf2fi6oxifjekwva7rlrauyk456ncjd6sj7pezsqxcgp4pa",
+  "contentHash": "3a3d5522e8a8f3ae82a48ab541f8ae20a615cef9a248fd24fde4cca17119fc78",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:51:29.900Z",
+  "updatedAt": "2026-11-28T19:51:29.940Z",
+  "__v": 0
+}
