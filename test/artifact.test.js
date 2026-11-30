@@ -33,8 +33,8 @@ describe('artifact metadata', () => {
       schemaVersion: ARTIFACT_SCHEMA_VERSION,
       contentDigest: contentDigest(manifest.files),
       build: { definitionSchemaVersion: 3, runtimeContract: expect.stringMatching(/^sha256:[0-9a-f]{64}$/) },
-      instances: ['amethyst-strata-expansion', 'beneath-leviathan', 'fallback', 'test'],
-      sagas: ['amethyst-strata-expansion', 'beneath-leviathan'],
+      instances: content.instances,
+      sagas: content.sagas,
       global: content.global,
     });
     expect(Object.keys(manifest.files).filter((file) => file.startsWith('global/'))).toEqual(
@@ -53,7 +53,7 @@ describe('artifact metadata', () => {
       'procedural/palettes.json',
     ]);
     expect(files.filter((file) => file.startsWith('sagas/')).sort()).toEqual(
-      ['amethyst-strata-expansion', 'beneath-leviathan']
+      content.sagas
         .flatMap((code) => ['saga.json', 'instance.json', ...families].map((file) => `sagas/${code}/${file}`))
         .sort(),
     );

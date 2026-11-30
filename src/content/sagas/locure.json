@@ -1,0 +1,1368 @@
+{
+  "schemaVersion": 3,
+  "saga": {
+    "code": "locure",
+    "name": "locure",
+    "description": "In the hollowed markets of the belt, a noodle-stall cell of cash-strapped code-smiths sells neural-link bypass patches to enclave residents who only want their Instance soap operas without a Nova compliance ping. Their back room smells of broth and hot flux. When a Zenith Empire tax inspector and an Atlas Confederation customs clerk both wander in on the same slow afternoon, the cell has to hide its stock in absurd places: a gutter-drone that thinks it is a cleaner, a foil-wrapped patch tucked into a cousin's wedding livestream, and a stall sign that reads as a fine on a good day. Meanwhile the market floor and its Instance mirror keep glitching in small, silly ways. Doors open onto the previous room, chits take three seconds to land, and the soap operas buffer at the worst moments. The comedy is the paperwork, the stubbornness and the nerve of ordinary people trying to keep their noodles and their nights.",
+    "color": "#ffa348"
+  },
+  "references": [
+    "biome.archive-instance",
+    "biome.hollow-markets",
+    "character.aether-agent",
+    "character.drift-merchant",
+    "character.drifter",
+    "character.instance-diver",
+    "character.memory-cantor",
+    "currency.coin",
+    "faction.atlas-confederation",
+    "faction.nova-republic",
+    "faction.zenith-empire",
+    "floor.archive-grid",
+    "floor.market-grating",
+    "implant.neural-link",
+    "market.frontier-exchange",
+    "origin.baseline-human",
+    "origin.synthetic",
+    "portal.breach-gate",
+    "prop.lamp-stall",
+    "resource.rustbark-log",
+    "resource.scrap-alloy",
+    "structure.index-pillar",
+    "weapon.hatchet"
+  ],
+  "definitions": [
+    {
+      "id": "action.customs-gate-terminal",
+      "name": "Customs Gate Terminal",
+      "description": "A stamp pad, a clipboard tablet and a flat grey counter at the market gate, where Atlas customs clerk Pilar Ndiaye-Vos declares every chit and every patch. Confiscated goods are salvaged here, and the seized bypass patches are sent to the Frontier Exchange for auction, with the proceeds entered in a ledger that counts itself out loud.",
+      "role": "Burn and market terminal where customs salvages confiscated weapons and auctions seized bypass patches on the Frontier Exchange.",
+      "tags": [
+        "comedy",
+        "customs",
+        "burn",
+        "market",
+        "bureaucracy"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "character.ruhi-castellan-oduya"
+        },
+        {
+          "type": "trades-with",
+          "target": "market.frontier-exchange"
+        }
+      ],
+      "provider": "character.pilar-ndiaye-vos",
+      "recipes": [
+        {
+          "outputs": [
+            {
+              "item": "resource.rustbark-log",
+              "quantity": 1
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "resource.scrap-alloy",
+              "quantity": 1
+            }
+          ],
+          "timeMs": 3000,
+          "fee": 2
+        },
+        {
+          "outputs": [
+            {
+              "item": "resource.scrap-alloy",
+              "quantity": 1
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "weapon.hatchet",
+              "quantity": 1
+            }
+          ],
+          "timeMs": 3000,
+          "fee": 3
+        }
+      ],
+      "burn": [
+        "weapon.hatchet"
+      ],
+      "market": {
+        "market": "market.frontier-exchange",
+        "selection": "items",
+        "items": [
+          "resource.link-bypass-patch"
+        ],
+        "listingModes": [
+          "auction"
+        ]
+      }
+    },
+    {
+      "id": "action.levy-assessor-permit-desk",
+      "name": "Levy Permit Desk",
+      "description": "A folding desk at the edge of the stall row where Sayeed Kroll sells official duty chits at one coin apiece and stamps permits nobody asked for.",
+      "role": "Zenith levy desk where stall duty chits are sold and the assessor's permit checks are completed.",
+      "tags": [
+        "comedy",
+        "levy",
+        "market"
+      ],
+      "factions": [
+        "faction.zenith-empire"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "resource.duty-chit"
+        }
+      ],
+      "provider": "character.levy-assessor-sayeed-kroll",
+      "shop": [
+        {
+          "item": "resource.duty-chit",
+          "price": "currency.coin",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "action.noodle-stall-counter",
+      "name": "Noodle Stall Counter",
+      "description": "The back-room counter of Ruhi's noodle stall, where bypass patches are sold for chits, scrap is accepted in trade, and a hand-drawn ledger records every sale. The broth is cheap, the foil is printed with a crooked stamp, and the patches are stacked beside a gutter drone that believes it is only cleaning the drain.",
+      "role": "Shop, craft and buyback counter where the cell sells link bypass patches, assembles new ones from scrap and rustbark, and buys back salvage.",
+      "tags": [
+        "comedy",
+        "shop",
+        "craft",
+        "buyback",
+        "neural-link"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "allied-with",
+          "target": "prop.gutter-drone"
+        },
+        {
+          "type": "trades-with",
+          "target": "currency.coin"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.link-bypass-patch"
+        }
+      ],
+      "provider": "character.ruhi-castellan-oduya",
+      "shop": [
+        {
+          "item": "resource.link-bypass-patch",
+          "price": "currency.coin",
+          "quantity": 3
+        },
+        {
+          "item": "resource.link-bypass-patch",
+          "price": "resource.scrap-alloy",
+          "quantity": 2
+        },
+        {
+          "item": "implant.neural-link",
+          "price": "currency.coin",
+          "quantity": 25
+        }
+      ],
+      "recipes": [
+        {
+          "outputs": [
+            {
+              "item": "resource.link-bypass-patch",
+              "quantity": 2
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "resource.scrap-alloy",
+              "quantity": 1
+            },
+            {
+              "item": "resource.rustbark-log",
+              "quantity": 1
+            }
+          ],
+          "timeMs": 6000,
+          "fee": 1
+        }
+      ],
+      "storageSlots": 12,
+      "buyback": [
+        "resource.rustbark-log",
+        "resource.scrap-alloy"
+      ]
+    },
+    {
+      "id": "character.levy-assessor-sayeed-kroll",
+      "name": "Sayeed Kroll",
+      "description": "A Zenith levy assessor with a brass permit scanner that has never once been wrong about noodles, and a collar stiff with rank pins. Sayeed Kroll treats every stall as a restricted zone until its duty is paid in full, and then only briefly.",
+      "role": "Zenith levy assessor who audits the stall row, sells the duty chits that prove a stall has paid, and objects to the wedding livestream rig as a restricted noodle appliance.",
+      "tags": [
+        "comedy",
+        "zenith",
+        "levy",
+        "bureaucracy"
+      ],
+      "factions": [
+        "faction.zenith-empire"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "character.pilar-ndiaye-vos"
+        },
+        {
+          "type": "rival-of",
+          "target": "faction.atlas-confederation"
+        }
+      ],
+      "archetype": "supporting",
+      "voice": "Clipped, procedural and faintly wounded whenever a scanner disagrees with him.",
+      "loadout": [
+        "skin.levy-assessor"
+      ],
+      "carries": [
+        "currency.coin"
+      ],
+      "entity": {
+        "type": "bot",
+        "behavior": "passive",
+        "level": 2,
+        "maxLife": 70,
+        "lifeRegen": 1,
+        "aggroRange": 0,
+        "spawnRadius": 2
+      },
+      "greeting": [
+        {
+          "text": "State your stall, your levy class and your scanner reading. Do not say sacred.",
+          "mood": "neutral"
+        },
+        {
+          "text": "Duty is paid and the scanner has nothing to report. I find that suspicious, and I find it restful.",
+          "mood": "happy"
+        },
+        {
+          "text": "A restricted noodle appliance in a public lane. I am writing it down twice.",
+          "mood": "angry"
+        }
+      ]
+    },
+    {
+      "id": "character.pilar-ndiaye-vos",
+      "name": "Pilar Ndiaye-Vos",
+      "description": "An Atlas customs clerk and Synthetic of the old service line who kept her personhood papers in a drawer and never once misfiled a crate. Pilar inspects every chit and every patch with the same flat politeness, and she counts out loud when she is nervous, which happens less often than the cell would like.",
+      "role": "Atlas customs clerk who inspects the stall, stamps every chit and wants the bypass patches classified as contraband.",
+      "tags": [
+        "comedy",
+        "atlas",
+        "customs",
+        "synthetic"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.synthetic",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "character.aether-agent"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.ruhi-castellan-oduya"
+        }
+      ],
+      "archetype": "supporting",
+      "voice": "Precise, formal and relentlessly polite, with a habit of counting things out loud.",
+      "loadout": [
+        "skin.customs-clerk"
+      ],
+      "carries": [
+        "currency.coin"
+      ],
+      "entity": {
+        "type": "bot",
+        "behavior": "passive",
+        "level": 2,
+        "maxLife": 60,
+        "lifeRegen": 1,
+        "aggroRange": 0,
+        "spawnRadius": 2
+      },
+      "greeting": [
+        {
+          "text": "Declare every chit and every patch, please. Every patch.",
+          "mood": "neutral"
+        },
+        {
+          "text": "Your form has been stamped twice. That is a compliment in my office.",
+          "mood": "happy"
+        },
+        {
+          "text": "Please do not explain the noodles to me again.",
+          "mood": "angry"
+        }
+      ]
+    },
+    {
+      "id": "character.ruhi-castellan-oduya",
+      "name": "Ruhi Castellan-Oduya",
+      "description": "Lead of the noodle-stall cell. Ruhi was trained to repair ferry-route nav consoles and got bored of it. Now Ruhi runs a back room of patches, cheap broth and a hand-drawn ledger that Atlas customs has never once read. Ruhi believes the enclave's soap operas are a human right and says so every time a sale goes through.",
+      "role": "Cell lead and link patch seller who offers bypass patches for chits and runs the noodle-stall back room.",
+      "tags": [
+        "comedy",
+        "neural-link",
+        "cell-lead",
+        "market"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "origin": "origin.baseline-human",
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "implant.neural-link"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.link-bypass-patch"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.aether-agent"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.pilar-ndiaye-vos"
+        }
+      ],
+      "archetype": "recurring",
+      "voice": "Quick, dry and warm, with a habit of apologizing to machines before turning them off.",
+      "loadout": [
+        "skin.bypass-tinker"
+      ],
+      "carries": [
+        "resource.link-bypass-patch",
+        "implant.neural-link",
+        "currency.coin"
+      ],
+      "entity": {
+        "type": "bot",
+        "behavior": "provider",
+        "level": 3,
+        "maxLife": 120,
+        "lifeRegen": 1,
+        "aggroRange": 0,
+        "spawnRadius": 3
+      },
+      "greeting": [
+        {
+          "text": "Shut the curtain, the gutter drone is listening again.",
+          "mood": "neutral"
+        },
+        {
+          "text": "Your soap opera buffers because the market is cheap. The patch is not.",
+          "mood": "happy"
+        },
+        {
+          "text": "Yes, I know the noodles are a legal category now. Sit down.",
+          "mood": "sad"
+        }
+      ]
+    },
+    {
+      "id": "map.noodle-stall-back-room",
+      "name": "Noodle Stall Back Room",
+      "description": "The cell's workroom behind the broth counter, where patches are soldered, foil-wrapped and handed over to customers who pretend not to hear the soap opera through the wall.",
+      "role": "Sales and workshop room where the cell hides and hands over bypass patches.",
+      "tags": [
+        "comedy",
+        "cell",
+        "interior"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "implant.neural-link"
+        },
+        {
+          "type": "found-with",
+          "target": "map.stall-row-gutters"
+        }
+      ],
+      "biome": "biome.hollow-markets",
+      "composition": [
+        {
+          "entity": "floor.market-grating",
+          "count": 1
+        },
+        {
+          "entity": "structure.noodle-stall-back-room",
+          "count": 1
+        },
+        {
+          "entity": "prop.soap-opera-screen",
+          "count": 1
+        },
+        {
+          "entity": "character.ruhi-castellan-oduya",
+          "count": 1
+        },
+        {
+          "entity": "portal.breach-gate",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "map.soap-mirror-lobby",
+      "name": "Soap Mirror Lobby",
+      "description": "An archive Instance mirror of the stall row, where the enclave's soap operas are filed, re-buffered and sometimes forgotten. Doors open onto the room you just left, index pillars hum in the wrong key, and a memory cantor repeats the same confession for the whole afternoon.",
+      "role": "Instance mirror of the market floor, where doors loop back and episodes stall at the worst moment.",
+      "tags": [
+        "comedy",
+        "instance",
+        "glitch"
+      ],
+      "factions": [
+        "faction.nova-republic"
+      ],
+      "locations": [
+        "biome.archive-instance"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "implant.neural-link"
+        },
+        {
+          "type": "rival-of",
+          "target": "map.stall-row-gutters"
+        }
+      ],
+      "biome": "biome.archive-instance",
+      "composition": [
+        {
+          "entity": "floor.archive-grid",
+          "count": 1
+        },
+        {
+          "entity": "structure.index-pillar",
+          "count": 3
+        },
+        {
+          "entity": "portal.breach-gate",
+          "count": 2
+        },
+        {
+          "entity": "character.memory-cantor",
+          "count": 1
+        },
+        {
+          "entity": "character.instance-diver",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "map.stall-row-gutters",
+      "name": "Stall Row Gutters",
+      "description": "The sodium-lit lane outside the noodle stall, where lamp stalls crowd the gutters, an off-key cleaner drone hums along the drains, and a Zenith levy assessor and an Atlas customs clerk both try to reach the same counter first.",
+      "role": "Market floor where inspections, levy checks and credit chit trades happen in front of the stall.",
+      "tags": [
+        "comedy",
+        "market",
+        "inspection"
+      ],
+      "factions": [
+        "faction.atlas-confederation",
+        "faction.zenith-empire"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "faction.zenith-empire"
+        },
+        {
+          "type": "allied-with",
+          "target": "map.noodle-stall-back-room"
+        }
+      ],
+      "biome": "biome.hollow-markets",
+      "composition": [
+        {
+          "entity": "floor.market-grating",
+          "count": 1
+        },
+        {
+          "entity": "prop.lamp-stall",
+          "count": 6
+        },
+        {
+          "entity": "prop.noodle-stall-sign",
+          "count": 1
+        },
+        {
+          "entity": "prop.wedding-livestream-rig",
+          "count": 1
+        },
+        {
+          "entity": "prop.gutter-drone",
+          "count": 1
+        },
+        {
+          "entity": "portal.breach-gate",
+          "count": 1
+        },
+        {
+          "entity": "character.pilar-ndiaye-vos",
+          "count": 1
+        },
+        {
+          "entity": "character.levy-assessor-sayeed-kroll",
+          "count": 1
+        },
+        {
+          "entity": "character.drift-merchant",
+          "count": 1
+        },
+        {
+          "entity": "character.drifter",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "prop.gutter-drone",
+      "name": "Gutter Drone",
+      "description": "A round, hovering cleaner the size of a serving tray, with four drooping brush arms and a fogged lens that always tilts toward the noodle stall. The cell hides spare patches in its under-belly hatch, and the drone believes it is doing gutter maintenance. Its hum is slightly off-key.",
+      "role": "Hovering cleaner prop that patrols the stall gutters and doubles as a hidden stash for bypass patches.",
+      "tags": [
+        "comedy",
+        "drone",
+        "stash",
+        "market"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "allied-with",
+          "target": "character.ruhi-castellan-oduya"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Round hovering drone the size of a serving tray, with four drooping brush arms beneath.",
+        "detail": "Dented grey housing, a fogged lens, a small brush-arm for clearing gutter sludge, and a hatch under the belly that never quite closes.",
+        "distinctiveFeatures": [
+          "fogged lens that tilts toward the stall",
+          "under-belly hatch that does not close",
+          "drooping brush arms"
+        ],
+        "visualMotifs": [
+          "slow drift bob",
+          "faint dust trail",
+          "flickering orange maintenance stripe"
+        ],
+        "paletteDirection": "Dull grey housing with a faded orange maintenance stripe and a teal glow from the lens.",
+        "spriteScale": "Hovers just above floor height, about the width of a lamp stall's counter.",
+        "readability": "The drooping brush arms and the fogged lens read clearly as a hovering cleaner."
+      },
+      "objectLayer": {
+        "itemType": "static",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "prop.noodle-stall-sign",
+      "name": "Noodle Stall Sign",
+      "description": "A hand-painted sign with a cartoon noodle bowl and a crooked stall name, hung above the counter and lit by a single sodium bulb.",
+      "role": "Static sign that marks the noodle stall on the stall row.",
+      "tags": [
+        "comedy",
+        "sign",
+        "prop"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "map.stall-row-gutters"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Wide hanging board with a bowl-shaped emblem and two chain hooks.",
+        "detail": "Chipped red paint, a hand-lettered stall name, and one flickering bulb in a wire cage.",
+        "distinctiveFeatures": [
+          "cartoon noodle bowl emblem",
+          "crooked hand-lettered name",
+          "bulb in a wire cage"
+        ],
+        "visualMotifs": [
+          "steam curl",
+          "rust drip"
+        ],
+        "paletteDirection": "Red paint with cream lettering under sodium amber light.",
+        "spriteScale": "Hangs at roughly counter height, about the width of two lamp stalls.",
+        "readability": "The red bowl emblem reads clearly against the lane's sodium light."
+      },
+      "objectLayer": {
+        "itemType": "static",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "prop.soap-opera-screen",
+      "name": "Soap Opera Screen",
+      "description": "A cracked wall-mounted screen in the back room that plays the enclave's soap operas through a bypass feed, buffering at the worst moments and humming through the wall into the stall row.",
+      "role": "Static prop that broadcasts the buffering soap opera in the noodle-stall back room.",
+      "tags": [
+        "comedy",
+        "screen",
+        "prop"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "allied-with",
+          "target": "character.ruhi-castellan-oduya"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Chunky wall-mounted screen in a tin frame, glowing with a soap-opera title card.",
+        "detail": "Cracked corner glass, a tape-patched bezel, and a buffering spinner icon that never finishes.",
+        "distinctiveFeatures": [
+          "cracked corner glass",
+          "tape-patched bezel",
+          "buffering spinner icon"
+        ],
+        "visualMotifs": [
+          "flicker frame",
+          "steam haze"
+        ],
+        "paletteDirection": "Warm amber tin with a cool blue screen glow.",
+        "spriteScale": "Wall-height prop, about the width of a lamp stall's sign.",
+        "readability": "The tin frame and blue glow read clearly against the back-room wall."
+      },
+      "objectLayer": {
+        "itemType": "static",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "prop.wedding-livestream-rig",
+      "name": "Wedding Livestream Rig",
+      "description": "A tripod-mounted camera rig with a dish antenna, a battery crate and a banner for the cousin's wedding, parked on the stall row and streaming to the whole enclave.",
+      "role": "Static broadcast rig parked on the stall row, carrying the wedding feed that hides the soap episode.",
+      "tags": [
+        "comedy",
+        "broadcast",
+        "prop"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "map.stall-row-gutters"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Tall tripod camera with a dish antenna and a battery crate at its base.",
+        "detail": "Hand-painted banner with pastel ribbons, a cracked lens hood, and cable bundles taped to the legs.",
+        "distinctiveFeatures": [
+          "dish antenna",
+          "pastel wedding banner",
+          "taped cable bundles"
+        ],
+        "visualMotifs": [
+          "red record blink",
+          "confetti scrap"
+        ],
+        "paletteDirection": "Pastel pink ribbons against dull grey metal and sodium amber.",
+        "spriteScale": "Tripod height, about two lamp stalls tall.",
+        "readability": "The dish antenna and the pastel banner read clearly at a distance."
+      },
+      "objectLayer": {
+        "itemType": "static",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "quest.curtain-stays-shut",
+      "name": "The Curtain Stays Shut",
+      "description": "Ruhi's soap opera is buffering through the back-room wall again, and a customer on the stall row is about to start a fight over the last episode. Fetch the foil-wrapped stock from the back room, then carry it out to the gutters and get Pilar to stamp the tabs as something other than what they are.",
+      "role": "Opening errand. Introduces the noodle-stall cell, the bypass patch trade and the customs clerk who counts everything out loud.",
+      "tags": [
+        "comedy",
+        "neural-link",
+        "introduction",
+        "market"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "allied-with",
+          "target": "character.ruhi-castellan-oduya"
+        },
+        {
+          "type": "found-with",
+          "target": "map.noodle-stall-back-room"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.link-bypass-patch"
+        }
+      ],
+      "provider": "character.ruhi-castellan-oduya",
+      "unlocks": [
+        "quest.every-patch-declared"
+      ],
+      "steps": [
+        {
+          "id": "fetch-foil-stock",
+          "description": "Take two foil-wrapped patches from the back-room shelf before the broth goes cold and the neighbours start humming the theme tune.",
+          "objectives": [
+            {
+              "type": "collect",
+              "target": "resource.link-bypass-patch",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "id": "declare-the-tabs-to-pilar",
+          "description": "Walk the tabs out to the stall row and hand them to Pilar Ndiaye-Vos, who will inspect each one twice and count them aloud in the wrong order.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.pilar-ndiaye-vos",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "currency.coin",
+          "quantity": 25
+        }
+      ],
+      "talk": [
+        {
+          "text": "Two foil tabs, both declared, both suspicious. I am stamping them as regional broth samples. Do not ask me which region. I have counted you as one customer and the broth as two.",
+          "mood": "neutral"
+        },
+        {
+          "text": "Report received. The soap has stopped buffering through the wall, and the man on the stall row has put down his spoon. That is the most orderly thing I have seen today.",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "id": "quest.every-patch-declared",
+      "name": "Every Patch, Please",
+      "description": "Pilar will stop counting out loud once the stamp duty is paid in full, but the Zenith levy assessor has noticed the foil wrappers and is circling the counter with a permit scanner. Buy duty chits at the levy desk, pay the duty in full, then talk Sayeed Kroll out of the idea that a noodle stall is a restricted zone.",
+      "role": "Bureaucratic detour on the stall row. Puts the Atlas clerk and the Zenith assessor in the same lane and escalates the cell's exposure.",
+      "tags": [
+        "comedy",
+        "customs",
+        "inspection",
+        "bureaucracy"
+      ],
+      "factions": [
+        "faction.atlas-confederation",
+        "faction.zenith-empire"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "character.aether-agent"
+        },
+        {
+          "type": "rival-of",
+          "target": "faction.zenith-empire"
+        },
+        {
+          "type": "found-with",
+          "target": "map.stall-row-gutters"
+        }
+      ],
+      "provider": "character.pilar-ndiaye-vos",
+      "prerequisites": [
+        "quest.curtain-stays-shut"
+      ],
+      "unlocks": [
+        "quest.instance-diver-loop"
+      ],
+      "steps": [
+        {
+          "id": "pay-the-stamp-duty",
+          "description": "Buy thirty duty chits at the levy permit desk and place them on the customs counter. Pilar will count each one aloud, slowly, and then count them again.",
+          "objectives": [
+            {
+              "type": "collect",
+              "target": "resource.duty-chit",
+              "quantity": 30
+            }
+          ]
+        },
+        {
+          "id": "explain-the-noodles-to-the-assessor",
+          "description": "Sayeed Kroll is convinced the stall row is a restricted zone. Tell him the wedding livestream rig is a sacred broth ceremony and see whether his permit scanner believes you.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.levy-assessor-sayeed-kroll",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "resource.link-bypass-patch",
+          "quantity": 2
+        }
+      ],
+      "talk": [
+        {
+          "text": "A wedding feed rig is a sacred broth ceremony? My scanner says the rig is a restricted noodle appliance, and the scanner has never once been wrong about noodles.",
+          "mood": "angry"
+        },
+        {
+          "text": "Very well. I will record the stall row as a broth ceremony, provided nobody says sacred to my face again. The duty is paid, the chits are counted, and my scanner is, regrettably, convinced.",
+          "mood": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "quest.instance-diver-loop",
+      "name": "Doors That Open Onto Your Own Kitchen",
+      "description": "A soap episode got stuck in the Soap Mirror Lobby again, and two Instance divers have started following customers around the index pillars looking for the rest of the plot. Ruhi needs them thinned out before the cell's paying customers start buffering in circles. Come back and report that the doors have stopped leading to the room you just left.",
+      "role": "Mid-chain mirror excursion. Introduces the looping Instance mirror, the hostile divers and the glitchy geometry of the soap archive.",
+      "tags": [
+        "comedy",
+        "instance",
+        "glitch",
+        "combat"
+      ],
+      "factions": [
+        "faction.nova-republic"
+      ],
+      "locations": [
+        "biome.archive-instance",
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "rival-of",
+          "target": "map.stall-row-gutters"
+        },
+        {
+          "type": "depends-on",
+          "target": "implant.neural-link"
+        },
+        {
+          "type": "found-with",
+          "target": "map.soap-mirror-lobby"
+        }
+      ],
+      "provider": "character.ruhi-castellan-oduya",
+      "prerequisites": [
+        "quest.every-patch-declared"
+      ],
+      "unlocks": [
+        "quest.wedding-livestream-cover"
+      ],
+      "steps": [
+        {
+          "id": "clear-the-index-pillars",
+          "description": "Enter the Soap Mirror Lobby and deal with the two Instance divers who keep grabbing customers by the buffer. They are not villains, merely very keen fans of an episode that ended in 2041.",
+          "objectives": [
+            {
+              "type": "kill",
+              "target": "character.instance-diver",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "id": "report-the-looping-doors",
+          "description": "Return to the back room and tell Ruhi that the door you came through opened onto the same stall twice, and that the memory cantor is still on its third hour of the same confession.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.ruhi-castellan-oduya",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "currency.coin",
+          "quantity": 40
+        }
+      ],
+      "talk": [
+        {
+          "text": "You came back through the same door you went in by, and it opened onto the stall again. Good. That means the Soap Mirror Lobby has stopped being a kitchen and started being a lobby. The memory cantor is still on hour three of the confession, so the rest of the plot will have to wait its turn.",
+          "mood": "neutral"
+        },
+        {
+          "text": "Thank you for thinning the divers. They were not villains, only fans of an episode that ended in 2041 and never recovered. Tell them the finale was fine. Nobody believes it, but it helps.",
+          "mood": "sad"
+        }
+      ]
+    },
+    {
+      "id": "quest.wedding-livestream-cover",
+      "name": "The Cousin's Wedding Is Being Streamed",
+      "description": "Ruhi's cousin is getting married and the livestream rig is already parked on the stall row. The cell needs spare patches hidden in the gutter drone's under-belly hatch, so the wedding feed can carry the soap episode through without a Nova compliance ping. Pilar has to sign off on the broadcast as a regional broth recipe, and the drone must keep believing it is only cleaning gutters.",
+      "role": "Finale of the opening chain. Brings the cell's hiding places together, from the drone to the wedding feed, and makes the clerk and the cell cooperate.",
+      "tags": [
+        "comedy",
+        "neural-link",
+        "finale",
+        "absurd"
+      ],
+      "factions": [
+        "faction.atlas-confederation",
+        "faction.nova-republic"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "relations": [
+        {
+          "type": "allied-with",
+          "target": "prop.gutter-drone"
+        },
+        {
+          "type": "found-with",
+          "target": "prop.wedding-livestream-rig"
+        },
+        {
+          "type": "depends-on",
+          "target": "resource.link-bypass-patch"
+        },
+        {
+          "type": "rival-of",
+          "target": "character.aether-agent"
+        }
+      ],
+      "provider": "character.ruhi-castellan-oduya",
+      "prerequisites": [
+        "quest.instance-diver-loop"
+      ],
+      "steps": [
+        {
+          "id": "hide-spares-in-the-drone",
+          "description": "Load four foil-wrapped patches into the gutter drone's under-belly hatch. The drone will hum off-key, tilt its fogged lens toward the noodle stall, and assume it is doing maintenance.",
+          "objectives": [
+            {
+              "type": "collect",
+              "target": "resource.link-bypass-patch",
+              "quantity": 4
+            }
+          ]
+        },
+        {
+          "id": "sign-the-broadcast-as-broth",
+          "description": "Bring the wedding feed's import papers to Pilar and ask her to certify the livestream as a regional broth recipe. She will read every line aloud before stamping it twice.",
+          "objectives": [
+            {
+              "type": "talk",
+              "target": "character.pilar-ndiaye-vos",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "item": "skin.bypass-tinker",
+          "quantity": 1
+        },
+        {
+          "item": "currency.coin",
+          "quantity": 60
+        }
+      ],
+      "talk": [
+        {
+          "text": "The wedding feed is certified as a regional broth recipe. I read every line aloud, including the cousin's vows, which were mostly about noodles. I stamped it twice, which is what the feed deserves.",
+          "mood": "happy"
+        },
+        {
+          "text": "The gutter drone has been told it is only cleaning gutters, and it hummed agreement. In twelve years of stamping crates I have never been hummed at before. I have decided to find it charming, which is not in my job description.",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "id": "resource.duty-chit",
+      "name": "Duty Chit",
+      "description": "A stiff, foil-edged paper token printed with the Zenith levy seal. Stalls pin them to their awnings to show the stamp duty is paid. Locals call them chits, which confuses everyone who also means coins.",
+      "role": "Local stamp-duty token sold at the levy desk and counted by customs; an ordinary item that the stall row treats as money.",
+      "tags": [
+        "comedy",
+        "levy",
+        "market"
+      ],
+      "factions": [
+        "faction.zenith-empire"
+      ],
+      "artBrief": {
+        "silhouette": "Small rectangular paper token with a foil edge, about the size of a ration sticker.",
+        "detail": "Red Zenith levy seal, a ruled box for a stall name, and a faint wax smear in one corner.",
+        "distinctiveFeatures": [
+          "red levy seal",
+          "foil-edged border",
+          "blank stall-name box"
+        ],
+        "visualMotifs": [
+          "crooked ink stamp"
+        ],
+        "paletteDirection": "Cream paper with a red seal and a thin foil edge.",
+        "spriteScale": "Inventory scale, smaller than a ration brick.",
+        "readability": "The red seal reads clearly at inventory scale."
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "resource.link-bypass-patch",
+      "name": "Link Bypass Patch",
+      "description": "A thin foil-wrapped tab that tells a neural link to skip its compliance ping, so an Instance soap opera plays through without a Nova check. The foil is printed with a cartoon noodle bowl and a price written by hand. The cell's trademark is a slightly crooked stamp.",
+      "role": "Tradeable bypass patch sold by the noodle-stall cell, a consumable-like stock item that is carried in the back room and hidden in absurd places.",
+      "tags": [
+        "comedy",
+        "neural-link",
+        "bypass",
+        "cell-stock"
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "implant.neural-link"
+        }
+      ],
+      "artBrief": {
+        "silhouette": "Small flat tab, a foil-wrapped rectangle about the size of a ration sticker.",
+        "detail": "Silver foil with a red noodle-bowl print, a hand-written price, and a thin cyan trace visible through a small window.",
+        "distinctiveFeatures": [
+          "hand-written price on the foil",
+          "cartoon noodle-bowl print",
+          "cyan trace visible through the foil window"
+        ],
+        "visualMotifs": [
+          "crooked stamp",
+          "flux smudge"
+        ],
+        "paletteDirection": "Silver foil with a red noodle print and a cyan trace.",
+        "spriteScale": "Inventory scale, smaller than a ration brick.",
+        "readability": "The red noodle print and the cyan trace are visible at a glance."
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "skin.bypass-tinker",
+      "name": "Bypass Tinker",
+      "description": "A stocky code-smith in a noodle-stained apron over a grey work vest, with a loose cable spool slung at the hip and goggles pushed up on the forehead. A small exposed port sits at the left temple, its lead trailing into the collar.",
+      "role": "Skin for the cell lead and bypass tinkerers of the noodle-stall back room, a worker who looks busy even when standing still.",
+      "tags": [
+        "comedy",
+        "neural-link",
+        "market",
+        "cell"
+      ],
+      "artBrief": {
+        "silhouette": "Broad, slightly hunched worker with a wide apron over a work vest and a cable spool hanging at one hip.",
+        "detail": "Goggles pushed up on the forehead, flux burns on the forearms, sleeves rolled to the elbow, a thin cable running from a temple port into the collar.",
+        "distinctiveFeatures": [
+          "goggles pushed up on the forehead",
+          "exposed temple port with a loose cable",
+          "noodle-stained apron over a work vest",
+          "cable spool at the hip"
+        ],
+        "visualMotifs": [
+          "teal solder flux",
+          "steam from a noodle pot"
+        ],
+        "paletteDirection": "Warm sodium amber with teal flux accents and muted grey work-vest tones.",
+        "spriteScale": "Matches the standard player body scale.",
+        "readability": "The apron, goggles and temple port read clearly against stall lamp light.",
+        "matches": [
+          "prop.lamp-stall"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "skin",
+        "activable": true,
+        "stats": {
+          "effect": 1,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "skin.customs-clerk",
+      "name": "Customs Clerk",
+      "description": "A narrow, upright clerk in a grey Atlas customs smock with a gold sash and a stamp pad clipped at the belt. A clipboard tablet is tucked under one arm, and sleeve garters keep the cuffs spotless.",
+      "role": "Skin for the Atlas customs clerk who inspects every crate and chit at the market gates.",
+      "tags": [
+        "comedy",
+        "atlas",
+        "customs",
+        "bureaucracy"
+      ],
+      "artBrief": {
+        "silhouette": "Tall, thin figure in a boxy grey smock with a sash and a stamp pad at the hip.",
+        "detail": "Brass name bar on the chest, sleeve garters on both arms, a clipboard tablet clamped under one elbow, a neat parting in the hair.",
+        "distinctiveFeatures": [
+          "grey customs smock with a gold Atlas sash",
+          "stamp pad clipped at the belt",
+          "sleeve garters",
+          "clipboard tablet under one arm"
+        ],
+        "visualMotifs": [
+          "blue ink stamp mark",
+          "tidy paper stacks"
+        ],
+        "paletteDirection": "Neutral greys with a gold Atlas sash and a single blue stamp accent.",
+        "spriteScale": "Matches the standard player body scale.",
+        "readability": "The gold sash and grey smock stand out against the amber market lamps.",
+        "matches": [
+          "prop.lamp-stall"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "skin",
+        "activable": true,
+        "stats": {
+          "effect": 1,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "skin.levy-assessor",
+      "name": "Levy Assessor",
+      "description": "A broad-shouldered Zenith assessor in a pressed red tunic, a brass permit scanner on a lanyard and a collar stiff with rank pins. White gloves are always on and the sleeves are always pressed.",
+      "role": "Skin for the Zenith levy assessor who audits the stall row and sells the duty chits that prove a stall has paid.",
+      "tags": [
+        "comedy",
+        "zenith",
+        "levy",
+        "bureaucracy"
+      ],
+      "factions": [
+        "faction.zenith-empire"
+      ],
+      "artBrief": {
+        "silhouette": "Squared-off, upright assessor in a long red tunic with a permit scanner swinging from one hip.",
+        "detail": "Brass collar pins, white gloves, a scanner with a cracked lens, and a satchel of pressed duty chits.",
+        "distinctiveFeatures": [
+          "brass permit scanner on a lanyard",
+          "stiff red collar with rank pins",
+          "white gloves always on"
+        ],
+        "visualMotifs": [
+          "scanner beep glow",
+          "stray paper duty chit"
+        ],
+        "paletteDirection": "Zenith red tunic with brass and cream accents against dark grey.",
+        "spriteScale": "Matches the standard player body scale.",
+        "readability": "The red tunic and brass scanner read clearly at a distance.",
+        "matches": [
+          "prop.lamp-stall"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "skin",
+        "activable": true,
+        "stats": {
+          "effect": 1,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "structure.noodle-stall-back-room",
+      "name": "Noodle Stall Back Room",
+      "description": "The walled-in back of the noodle stall: a steamed-up cubby with a soldering bench, foil-wrapped shelves and a ledger no customs clerk has ever opened.",
+      "role": "Structure housing the cell's workroom behind the broth counter.",
+      "tags": [
+        "comedy",
+        "structure",
+        "cell"
+      ],
+      "factions": [
+        "faction.atlas-confederation"
+      ],
+      "locations": [
+        "biome.hollow-markets"
+      ],
+      "artBrief": {
+        "silhouette": "Squat metal cube with a fabric-covered doorway and a steam vent on top.",
+        "detail": "Dented panels, foil-wrapped shelves visible through a gap, and a soldering bench lamp glowing behind the curtain.",
+        "distinctiveFeatures": [
+          "fabric curtain doorway",
+          "steam vent with a dripping pipe",
+          "foil-wrapped shelves"
+        ],
+        "visualMotifs": [
+          "steam drift",
+          "flux smudge"
+        ],
+        "paletteDirection": "Dented rust-brown panels with amber lamp glow through the curtain.",
+        "spriteScale": "Building scale, roughly three lamp stalls wide.",
+        "readability": "The curtain doorway and steam vent read clearly from above.",
+        "matches": [
+          "prop.noodle-stall-sign",
+          "prop.lamp-stall"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "obstacle",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 0,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    }
+  ]
+}

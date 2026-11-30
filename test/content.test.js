@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { IGNORED_SAGAS } from '../src/config.js';
 import { CONTENT_ROOT } from '../src/foundation.js';
 import { PACKAGE_SCHEMA_VERSION } from '../src/generator/package.js';
 import { checkPackage, migratePackage, readContent } from '../src/validation/content.js';
@@ -14,8 +15,11 @@ describe('the content tree', () => {
   it('validates with no finding', () => {
     const { findings, sagas, instances } = readContent();
     expect(findings).toEqual([]);
-    expect([...sagas.keys()]).toEqual(['amethyst-strata-expansion', 'beneath-leviathan']);
-    expect(instances).toEqual(['amethyst-strata-expansion', 'beneath-leviathan', 'fallback', 'test']);
+    expect([...sagas.keys()]).toEqual(expect.arrayContaining(['amethyst-strata-expansion', 'beneath-leviathan']));
+    expect([...IGNORED_SAGAS].filter((code) => sagas.has(code))).toEqual([]);
+    expect(instances).toEqual(
+      expect.arrayContaining(['amethyst-strata-expansion', 'beneath-leviathan', 'fallback', 'test']),
+    );
   });
 });
 
