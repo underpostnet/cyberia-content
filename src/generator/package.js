@@ -168,6 +168,25 @@ export const stageDefinitions = (answer, { kinds, existing }) =>
     return existing.has(id) || kinds.includes(kindOf(id));
   });
 
+/** The fields of an action that list what it offers. */
+const OFFER_LISTS = Object.entries(KINDS.action.fields)
+  .filter(([, { type }]) => type === 'list' || type === 'refs')
+  .map(([field]) => field);
+
+/**
+ * A saga id a later stage names again: the earlier definition keeps every field it has and takes the
+ * fields it lacks, and an action also takes each new entry of what it offers.
+ */
+function mergeDefinitions(earlier, later) {
+  const merged = normalizeDefinition({ ...later, ...earlier });
+  if (kindOf(earlier.id) !== 'action') return merged;
+  for (const field of OFFER_LISTS.filter((key) => earlier[key] && later[key])) {
+    const held = new Set(earlier[field].map((entry) => JSON.stringify(entry)));
+    merged[field] = [...earlier[field], ...later[field].filter((entry) => !held.has(JSON.stringify(entry)))];
+  }
+  return merged;
+}
+
 /** A location that names a map names the biome of that map: a map is a place of one biome. */
 function locateMapsByBiome(definitions, registry) {
   const biomeOf = (id) => kindOf(id) === 'map' && (definitions.get(id) ?? registry.definitions.get(id))?.biome;
@@ -230,10 +249,10 @@ function completeInteractions(definitions, { registry, saga }) {
  *
  * Deterministic and idempotent. Only declared fields survive, so no spatial or render key can. A
  * definition that repeats an id or an item label of the registry is a reference to that registry
- * definition, not a new definition, and so is each id that names it. A repeated saga id adds only the
- * fields the earlier definition lacks. `references` is the set of registry ids the
- * definitions name; `places` the map ids of other sources the saga plays on, absent when none. A
- * package keeps the foundation version it was composed against.
+ * definition, not a new definition, and so is each id that names it. A repeated saga id adds the
+ * fields the earlier definition lacks, and the new offers of an action ({@link mergeDefinitions}).
+ * `references` is the set of registry ids the definitions name; `places` the map ids of other sources
+ * the saga plays on, absent when none. A package keeps the foundation version it was composed against.
  *
  * @param {Object} raw - `{ saga, places, definitions }`.
  * @param {Object} params
@@ -255,7 +274,7 @@ export function normalizePackage(raw, { registry, theme = '' }) {
     const definition = normalizeDefinition(entry, labels);
     if (!definition || registry.definitions.has(definition.id)) continue;
     const earlier = definitions.get(definition.id);
-    definitions.set(definition.id, earlier ? normalizeDefinition({ ...definition, ...earlier }) : definition);
+    definitions.set(definition.id, earlier ? mergeDefinitions(earlier, definition) : definition);
   }
   locateMapsByBiome(definitions, registry);
   completeInteractions(definitions, { registry, saga });

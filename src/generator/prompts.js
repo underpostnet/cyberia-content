@@ -1256,7 +1256,8 @@ const COMPLETION_PROMPTS = {
       '  define a new action for a provider of context.providers;',
       '- each item id of context.obtain: a shop entry or a recipe output that gives it;',
       '- an action for each provider of context.providers that has none.',
-      'A field an action already fills stays as it is: never repeat it.',
+      'An existing action keeps what it offers: return it by its id with only the shop, recipes, buyback or burn',
+      'entries you add to it, and only the other fields it lacks.',
     ].join('\n'),
 };
 

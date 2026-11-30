@@ -267,8 +267,9 @@ it may reuse (`sagas`).
 A completion is a state with a `base` package and a request `coverage`: `objectives` (quest objective
 types), `capabilities` (action capabilities of the runtime contract) and `obtain` (definition ids that
 need a shop entry or a recipe output). The base is the composition; each later stage runs only for a
-gap, and a definition of the base keeps every field it has. A completion may also name `repair`: each
-finding as `{ target, problem }`, with the id of the saga definition it names. The repair step sends
+gap, and a definition of the base keeps every field it has. An action of the base also takes each new
+entry a stage adds to its `shop`, `recipes`, `buyback` and `burn`. A completion may also name
+`repair`: each finding as `{ target, problem }`, with the id of the saga definition it names. The repair step sends
 those definitions whole, the definitions they name, for each kind only the foundation defines that
 they name with no definition the foundation definitions of that kind (`foundation`), the target world
 read only when the request holds it, and the dialogue moods; it replaces each target with its

@@ -10,7 +10,7 @@
  *
  * A completion runs the same stages over an existing package, its `base`: the composition is the
  * base, and a stage runs only for a gap of the base or of the request `coverage`. A definition of the
- * base keeps every field it has; a stage only adds the fields it lacks. The repair step then replaces
+ * base keeps every field it has; a stage only adds the fields it lacks, and the new offers of an action. The repair step then replaces
  * the definitions of its scope ({@link repairScope}) it corrects, and adds the definitions a
  * correction needs; it changes no other definition.
  *

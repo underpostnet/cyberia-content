@@ -521,7 +521,7 @@ describe('saga completion', () => {
     expect(state.package).toEqual(base);
   });
 
-  it('adds quests for a missing objective type and capabilities to an existing action, and keeps every field', async () => {
+  it('adds quests for a missing objective type, and capabilities and offers to an action that keeps what it holds', async () => {
     const base = await basePackage();
     const { state, stages, prompts } = await complete(
       base,
@@ -547,7 +547,10 @@ describe('saga completion', () => {
         answers.actions.definitions = [
           {
             id: 'action.relay-stall',
-            shop: [{ item: 'weapon.hatchet', price: 'currency.coin', quantity: 1 }],
+            shop: [
+              { item: 'weapon.relay-rifle', price: 'currency.coin', quantity: 30 },
+              { item: 'weapon.hatchet', price: 'currency.coin', quantity: 1 },
+            ],
             recipes: [
               {
                 outputs: [{ item: 'weapon.relay-rifle', quantity: 1 }],
@@ -566,12 +569,16 @@ describe('saga completion', () => {
     const actions = prompts.find(({ system }) => system.includes('STAGE: actions.'));
     expect(actions.user).toContain('"missingCapabilities":["craft","storage"]');
     expect(actions.user).toContain('"capabilities":["shop"]');
+    expect(actions.system).toContain('An existing action keeps what it offers');
     expect(state.findings).toEqual([]);
     const definition = (id) => state.package.definitions.find((entry) => entry.id === id);
     expect(definition('quest.raider-sweep').prerequisites).toEqual(['quest.relay-first']);
     expect(definition('quest.relay-first').unlocks).toEqual(['quest.raider-sweep']);
     const stall = definition('action.relay-stall');
-    expect(stall.shop).toEqual(base.definitions.find(({ id }) => id === 'action.relay-stall').shop);
+    expect(stall.shop).toEqual([
+      ...base.definitions.find(({ id }) => id === 'action.relay-stall').shop,
+      { item: 'weapon.hatchet', price: 'currency.coin', quantity: 1 },
+    ]);
     expect(stall.recipes[0].outputs).toEqual([{ item: 'weapon.relay-rifle', quantity: 1 }]);
     expect(stall.storageSlots).toBe(12);
     for (const before of base.definitions.filter(({ id }) => id !== 'action.relay-stall' && id !== 'quest.relay-first'))
