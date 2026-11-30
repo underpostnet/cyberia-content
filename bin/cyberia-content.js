@@ -2,14 +2,22 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { Command, InvalidArgumentError } from 'commander';
+import { Command } from 'commander';
 import dotenv from 'dotenv';
+import { ignoredSagas } from '../src/config.js';
 import { CONTENT_ROOT } from '../src/foundation.js';
-import { GeminiClient } from '../src/generator/gemini-client.js';
-import { generateSaga, generationRegistry, nextStep, runStep } from '../src/generator/index.js';
-import { PACKAGE_ROOT, artifactContent, artifactManifest, sourceRevision, writeArtifact } from '../src/packaging/build.js';
+import { AnthropicClient } from '../src/generator/anthropic-client.js';
+import { generateSaga, generationRegistry, generationState, nextStep, runStep } from '../src/generator/index.js';
+import { generatorOptions, requestProblems } from '../src/generator/options.js';
+import {
+  PACKAGE_ROOT,
+  artifactContent,
+  artifactManifest,
+  sourceRevision,
+  writeArtifact,
+} from '../src/packaging/build.js';
 import { sagaInstanceBackup, writeInstanceBackup } from '../src/saga-instance.js';
-import { checkPackage, readContent } from '../src/validation/content.js';
+import { checkPackage, migratePackage, readContent } from '../src/validation/content.js';
 import { canonicalJson, formatContent } from '../src/validation/format.js';
 
 const { version } = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
@@ -21,19 +29,13 @@ program
   .option('--env-file <path>', 'read environment variables from this file instead of ./.env');
 program.addHelpCommand(false);
 
-// ./.env is where GEMINI_API_KEY lives. A variable already in the environment wins.
+// ./.env is where ANTHROPIC_API_KEY lives. A variable already in the environment wins.
 program.hook('preAction', () => {
   const { envFile } = program.opts();
   const file = path.resolve(envFile ?? '.env');
   if (fs.existsSync(file)) dotenv.config({ path: file, override: false, quiet: true });
   else if (envFile) throw new Error(`Environment file not found: ${file}`);
 });
-
-const number = (value) => {
-  if (value.trim() === '' || !Number.isFinite(Number(value)))
-    throw new InvalidArgumentError('Expected a finite number.');
-  return Number(value);
-};
 
 const fail = (findings) => {
   for (const { id, message } of findings) console.error(`${id}: ${message}`);
@@ -53,7 +55,18 @@ program
         `${instances.length} instance(s), ${procedural.templates.length} genesis template(s), ` +
         `${procedural.palettes.length} palette(s)`,
     );
+    for (const { code, file, present } of ignoredSagas(CONTENT_ROOT))
+      console.log(
+        present
+          ? `Ignored saga ${code}: ${file} parses; it is not checked, built or imported`
+          : `Ignored saga ${code}: no ${file}`,
+      );
   });
+
+program
+  .command('config')
+  .description('Print the configuration of this checkout as JSON: each ignored saga and the status of its package')
+  .action(() => console.log(JSON.stringify({ ignoreSagas: ignoredSagas(CONTENT_ROOT) })));
 
 const saga = program.command('saga').description('Saga generation over the foundation');
 saga.addHelpCommand(false);
@@ -61,10 +74,11 @@ saga.addHelpCommand(false);
 saga
   .command('generate')
   .option('--prompt <theme>', 'theme seed; a distinct theme is synthesized from the lore when omitted')
-  .option('--model <model>', 'Gemini model id (default: gemma-4-26b-a4b-it)')
-  .option('--timeout <ms>', 'per-request timeout in ms', number)
-  .option('--thinking-level <level>', 'Gemini thinking level: low | medium | high (default: high)')
-  .option('--lore-path <path>', 'lore document for theme synthesis (default: the world foundation)')
+  .option(
+    '--lore-source <id>',
+    'lore document of src/content/lore/ for theme synthesis (default: the world foundation)',
+  )
+  .option('--lore-path <path>', 'lore document file for theme synthesis, instead of --lore-source')
   .option('--space-context <context>', 'spatial layer: physical | mixed | hyperspace (default: random)')
   .option('--tone <tone>', 'narrative type: adventure | politics | tragic | comedy (default: random)')
   .option('--faction-context <keys>', "comma-separated confederations that drive the saga, e.g. 'nova,zenith'")
@@ -75,10 +89,9 @@ saga
       'classic_western_scifi | mutagen_clans (default: a random subset)',
   )
   .option('--cultural-exposure <mode>', 'naming diversity: cosmopolitan | local (default: random)')
-  .option('--temperature <value>', 'sampling temperature, 0.0 to 2.0 (default: 1.3 for theme synthesis)', number)
   .option('--out <file>', 'package file (default: src/content/sagas/<saga-code>.json)')
   .option('--dry-run', 'generate, normalize and validate without writing')
-  .description('Compose a saga over the foundation with Google Gemini and write its package')
+  .description('Compose a saga over the foundation with the LLM and write its package')
   .action(async (options) => {
     try {
       await generateSaga({ ...options, dryRun: !!options.dryRun });
@@ -89,21 +102,57 @@ saga
   });
 
 saga
+  .command('options')
+  .option('--request <file>', 'also check this generation request and resolve its defaults')
+  .description(
+    'Print JSON: the defaults and the accepted values of each generation option, the lore documents and the ' +
+      'digest of the runtime contract; with --request, the problems of that request (empty when it runs), ' +
+      'the request with its defaults and the steps it runs',
+  )
+  .action(({ request: file }) => {
+    const registry = generationRegistry();
+    const state = file ? generationState(JSON.parse(fs.readFileSync(file, 'utf8'))) : null;
+    process.stdout.write(
+      JSON.stringify({
+        ...generatorOptions(registry),
+        problems: state ? requestProblems(state.request, registry) : [],
+        ...(state && { effective: state.request, steps: state.steps }),
+      }),
+    );
+  });
+
+saga
+  .command('migrate')
+  .requiredOption('--file <file>', 'saga package file, or a file with only { saga: { code, name, description } }')
+  .description(
+    'Print JSON: the package in the current schema and canonical form, as a generation writes it. A package in ' +
+      'canonical form comes back as it is; a saga identity alone becomes its empty package',
+  )
+  .action(({ file }) => {
+    process.stdout.write(JSON.stringify({ package: migratePackage(JSON.parse(fs.readFileSync(file, 'utf8'))) }));
+  });
+
+saga
   .command('step')
   .requiredOption('--state <file>', 'generation state file: each run advances it by one step')
   .description(
-    'Run the next step of a stored generation: the theme, one stage or the package. A failed step leaves the ' +
-      'state as it was; exit code 2 means the request cannot run',
+    'Run the next step of a stored generation: the theme, one stage, the repair or the package. Each LLM call ' +
+      'prints one line when it is sent and one when it ends: "saga-call " and the call as JSON, the second with ' +
+      'its attempts, token usage and estimated cost. A failed step leaves the state as it was; exit code 2 means ' +
+      'the request cannot run',
   )
   .action(async ({ state: file }) => {
     const state = JSON.parse(fs.readFileSync(file, 'utf8'));
     const step = nextStep(state);
     if (!step) return console.log('Every step is done');
     let client;
-    const { model, timeout } = state.request;
-    const lazyClient = { chatJson: (params) => (client ??= new GeminiClient({ model, timeout })).chatJson(params) };
+    const lazyClient = { chatJson: (params) => (client ??= new AnthropicClient()).chatJson(params) };
     try {
-      const next = await runStep(state, { registry: generationRegistry(state.request.sagas), client: lazyClient });
+      const next = await runStep(state, {
+        registry: generationRegistry(state.request.sagas),
+        client: lazyClient,
+        onCall: (call) => console.log(`saga-call ${JSON.stringify(call)}`),
+      });
       fs.writeFileSync(`${file}.next`, JSON.stringify(next));
       fs.renameSync(`${file}.next`, file);
       console.log(`Step ${step} done`);

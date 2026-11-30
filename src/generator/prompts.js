@@ -5,7 +5,7 @@
  * @module src/generator/prompts.js
  */
 import { CONTRACT } from '../schema/contract.js';
-import { COMMON_FIELDS, FOUNDATION_KINDS, KINDS, MOODS, kindOf, slugOf } from '../schema/definitions.js';
+import { COMMON_FIELDS, FOUNDATION_KINDS, KINDS, MOODS, SYSTEM_KINDS, kindOf, slugOf } from '../schema/definitions.js';
 import { definitionsOfKind } from '../foundation.js';
 
 /**
@@ -708,7 +708,7 @@ export const SPACE_CONTEXTS = {
  * consistent the generated character names feel.
  * @type {Object<string, string>}
  */
-const CULTURAL_EXPOSURES = {
+export const CULTURAL_EXPOSURES = {
   cosmopolitan:
     "COSMOPOLITAN (high exposure) — a melting-pot setting with heavy mixing of Earth's historical " +
     'populations: diverse linguistic influences, hybrid surnames, intermarriage across diasporas, ' +
@@ -744,63 +744,39 @@ function shuffle(arr) {
 }
 
 /**
- * Resolve the spatial context for theme synthesis. An explicit, valid override
- * wins; otherwise one of the three contexts is chosen uniformly at random.
+ * The spatial context of a saga: the one the request names, else one of the three at random.
  * @param {string} [override] - 'physical' | 'mixed' | 'hyperspace'.
- * @returns {string} A valid context key.
+ * @returns {string}
  */
-export function resolveSpaceContext(override) {
-  if (override) {
-    const key = String(override).toLowerCase();
-    if (SPACE_CONTEXTS[key]) return key;
-    console.warn(
-      `Unknown --space-context "${override}"; choosing at random. Valid: ${Object.keys(SPACE_CONTEXTS).join(', ')}`,
-    );
-  }
-  return pickRandom(Object.keys(SPACE_CONTEXTS));
-}
+export const resolveSpaceContext = (override) => override || pickRandom(Object.keys(SPACE_CONTEXTS));
 
 /**
- * Resolve the narrative tone for theme synthesis. An explicit, valid override
- * wins; otherwise one of the four tones is chosen uniformly at random.
+ * The narrative tone of a saga: the one the request names, else one of the four at random.
  * @param {string} [override] - 'adventure' | 'politics' | 'tragic' | 'comedy'.
- * @returns {string} A valid tone key.
+ * @returns {string}
  */
-export function resolveTone(override) {
-  if (override) {
-    const key = String(override).toLowerCase();
-    if (TONES[key]) return key;
-    console.warn(`Unknown --tone "${override}"; choosing at random. Valid: ${Object.keys(TONES).join(', ')}`);
-  }
-  return pickRandom(Object.keys(TONES));
-}
+export const resolveTone = (override) => override || pickRandom(Object.keys(TONES));
 
 /**
- * Resolve `--faction-context` into the foundation confederations that drive the saga. Accepts a
- * comma-separated list of faction slugs or their first word (`zenith`, `nova-republic`);
- * unknown keys warn and are skipped. When unset the confederations stay in the background.
+ * The foundation confederations that drive the saga: each comma-separated faction slug, or its first
+ * word (`zenith`, `nova-republic`). When unset the confederations stay in the background.
  * @param {string} [override] - e.g. 'nova,zenith'.
  * @param {Object} registry - Foundation registry.
  * @returns {Object[]} Faction definitions (empty = background).
  */
 export function resolveFactionContext(override, registry) {
-  if (!override) return [];
   const factions = definitionsOfKind(registry, 'faction').filter((faction) => !faction.parent);
-  const resolved = [];
-  for (const raw of String(override).split(',')) {
-    const key = raw
-      .trim()
-      .toLowerCase()
-      .replace(/^faction\./, '');
-    if (!key) continue;
-    const faction = factions.find(({ id }) => slugOf(id) === key || slugOf(id).startsWith(`${key}-`));
-    if (!faction) {
-      console.warn(
-        `Unknown --faction-context "${key}"; ignoring. Valid: ${factions.map(({ id }) => slugOf(id)).join(', ')}`,
-      );
-    } else if (!resolved.includes(faction)) resolved.push(faction);
-  }
-  return resolved;
+  const keys = String(override ?? '')
+    .split(',')
+    .map((raw) => raw.trim())
+    .filter(Boolean);
+  return [
+    ...new Set(
+      keys
+        .map((key) => factions.find(({ id }) => slugOf(id) === key || slugOf(id).startsWith(`${key}-`)))
+        .filter(Boolean),
+    ),
+  ];
 }
 
 /** How a prompt names a faction: `the Zenith Empire (red)`. */
@@ -836,49 +812,31 @@ export function factionGuidance(factions, registry) {
 }
 
 /**
- * Resolve `--character-context` into a list of {@link CHARACTER_NAMES_POOL} keys
- * to draw naming inspiration from. Accepts a comma-separated list; unknown keys
- * warn and are skipped. When unset (or none resolve) a random non-empty subset
- * is chosen so each saga leans into a different cultural mix.
+ * The naming pools of a saga: each comma-separated {@link CHARACTER_NAMES_POOL} key the request
+ * names, else a random non-empty subset, so each saga leans into a different cultural mix.
  * @param {string} [override] - e.g. 'global_latin_diaspora,mutagen_clans'.
- * @returns {string[]} Distinct valid pool keys (always non-empty).
+ * @returns {string[]}
  */
-function resolveCharacterContext(override) {
-  const validKeys = Object.keys(CHARACTER_NAMES_POOL);
-  if (override) {
-    const resolved = [];
-    for (const raw of String(override).split(',')) {
-      const key = raw.trim().toLowerCase();
-      if (!key) continue;
-      if (CHARACTER_NAMES_POOL[key]) {
-        if (!resolved.includes(key)) resolved.push(key);
-      } else {
-        console.warn(`Unknown --character-context "${key}"; ignoring. Valid: ${validKeys.join(', ')}`);
-      }
-    }
-    if (resolved.length) return resolved;
-    console.warn('No valid --character-context keys; choosing a random subset of naming pools.');
-  }
-  // Random non-empty subset (size 1..N) so runs vary the cultural emphasis.
-  return shuffle(validKeys).slice(0, 1 + Math.floor(Math.random() * validKeys.length));
+export function resolveCharacterContext(override) {
+  const keys = [
+    ...new Set(
+      String(override ?? '')
+        .split(',')
+        .map((raw) => raw.trim())
+        .filter(Boolean),
+    ),
+  ];
+  if (keys.length > 0) return keys;
+  const pools = Object.keys(CHARACTER_NAMES_POOL);
+  return shuffle(pools).slice(0, 1 + Math.floor(Math.random() * pools.length));
 }
 
 /**
- * Resolve the cultural-exposure mode. An explicit, valid override wins; otherwise
- * one mode is chosen uniformly at random.
+ * The cultural exposure of a saga: the one the request names, else one of the two at random.
  * @param {string} [override] - 'cosmopolitan' | 'local'.
- * @returns {string} A valid exposure key.
+ * @returns {string}
  */
-function resolveCulturalExposure(override) {
-  if (override) {
-    const key = String(override).toLowerCase();
-    if (CULTURAL_EXPOSURES[key]) return key;
-    console.warn(
-      `Unknown --cultural-exposure "${override}"; choosing at random. Valid: ${Object.keys(CULTURAL_EXPOSURES).join(', ')}`,
-    );
-  }
-  return pickRandom(Object.keys(CULTURAL_EXPOSURES));
-}
+export const resolveCulturalExposure = (override) => override || pickRandom(Object.keys(CULTURAL_EXPOSURES));
 
 /**
  * Build the shared NAMING & CHARACTER CULTURE guidance block injected into every
@@ -940,8 +898,10 @@ export function buildCustomizationGuidance({ spaceContextKey, toneKey, factions 
   return lines.join('\n');
 }
 
-/** Kinds a saga may define; the foundation owns the world: regions, biomes, factions, origins and materials. */
-export const GENERATED_KINDS = Object.freeze(Object.keys(KINDS).filter((kind) => !FOUNDATION_KINDS.includes(kind)));
+/** Kinds a saga may define: the foundation owns the world, and the system owns the currency. */
+export const GENERATED_KINDS = Object.freeze(
+  Object.keys(KINDS).filter((kind) => !FOUNDATION_KINDS.includes(kind) && !SYSTEM_KINDS.includes(kind)),
+);
 
 /**
  * The kinds each stage creates, in stage order. Any other definition a stage returns only adds
@@ -959,7 +919,81 @@ export const STAGE_KINDS = Object.freeze({
 /** The stages that compose a saga, in order. */
 export const STAGES = Object.freeze(Object.keys(STAGE_KINDS));
 
+/**
+ * The field of an action definition that offers each capability of the runtime contract. `talk` and
+ * `quest-talk` have no field: the greeting of the provider and the quests it offers give them.
+ */
+export const ACTION_CAPABILITY_FIELDS = Object.freeze({
+  shop: 'shop',
+  craft: 'recipes',
+  storage: 'storageSlots',
+  market: 'market',
+  buyback: 'buyback',
+  burn: 'burn',
+});
+const FIELDLESS_CAPABILITIES = Object.freeze(['talk', 'quest-talk']);
+const uncovered = CONTRACT.actionCapabilities.filter(
+  (id) => !ACTION_CAPABILITY_FIELDS[id] && !FIELDLESS_CAPABILITIES.includes(id),
+);
+if (uncovered.length > 0) throw new Error(`No action field offers the runtime capability ${uncovered.join(', ')}`);
+
+/**
+ * The capabilities an action definition offers through its fields.
+ * @param {Object} action
+ * @returns {string[]}
+ */
+export const actionCapabilitiesOf = (action) =>
+  Object.entries(ACTION_CAPABILITY_FIELDS)
+    .filter(([, field]) => (Array.isArray(action[field]) ? action[field].length > 0 : Boolean(action[field])))
+    .map(([id]) => id);
+
 const logicHandlers = () => CONTRACT.skillLogic.map(({ id }) => id).join(' | ');
+
+/**
+ * What a player holds, from the runtime contract: the only items a drop, a reward, a trade or a collect
+ * names, and the wallet coin, which no saga defines.
+ */
+const carriedRule = () => {
+  const coin = `currency.${CONTRACT.wallet.itemId}`;
+  return [
+    `A collect target, a shop item and a recipe line name an item a player holds as a stack: an objectLayer.itemType of ${CONTRACT.carriedItemTypes.join(', ')}.`,
+    `A drop, a carried item and a quest reward name such an item or ${coin}, the wallet coin: a reward of ${coin} credits the wallet.`,
+    `A shop line sells one unit of "item" for "quantity" of "price": ${coin} for coins, or an item a player holds for a barter.`,
+    `World content (${CONTRACT.itemTypes.filter((type) => !CONTRACT.heldItemTypes.includes(type)).join(', ')}) never drops and is never carried: when a node yields something, define the yield as its own item.`,
+    `${coin} is the only currency and the only ${CONTRACT.wallet.itemType}: a saga names it and never defines a currency. An item the story uses as local money, such as cards, chits or shells, is an ordinary item (resource.<slug>): its story may call it money, and its itemType stays ordinary.`,
+  ].join('\n');
+};
+
+/** How an AI operation changes the documents of the world a saga runs in: the market, the economy and the conf. */
+const worldRule = () =>
+  [
+    'WORLD DOCUMENTS: a "world" entry is { "domain": "market"|"economy"|"conf", "code", "data", "reason" }. data is',
+    'the whole document in the shape context.world shows: a market profile, an economy with its "items" rows, or',
+    '{ "economyCode" } for the conf of the target world, whose code is the world code. Configure the world before',
+    'you change an action. Create a missing market profile with the code the action names (an action names',
+    'market.<code>), from its foundation document when there is one; update an existing document under its own',
+    'code, never under another code. Each item a market, buyback or burn names needs an economy row that allows',
+    'it. Never change an economy in context.world.shared: create an economy for the target world, coded as the',
+    'world, from the economy it runs now, and set it in the conf of the world. Keep every value inside',
+    'context.contract.',
+  ].join('\n');
+
+/**
+ * How the definitions of a saga become the entity-type default of each entity a map composes: what it
+ * shows alive and dead, what it drops and holds, and the behavior it runs. From the runtime contract.
+ */
+const entityDefaultRule = () => {
+  const behaviors = (entityType) => (CONTRACT.entityBehaviors[entityType] ?? []).join(' | ');
+  return [
+    'WORLD ENTITIES: each entity a map composes runs the entity-type default the compiler makes of it:',
+    `- a character shows its loadout alive (liveItemIds), turns into the baseline Fragmentation when it dies (deadItemIds), scatters entity.drops (dropItemIds; the chance and quantity of a drop are its overrides), holds carries (inventoryItemsIds) and runs entity.behavior (${behaviors('bot')});`,
+    '- an environment definition shows its own item alive. With harvest it is a node: once harvested it shows harvest.depleted (deadItemIds) and scatters harvest.yields (dropItemIds);',
+    '- a resource stands in the world only as a node: give it harvest, and a map composes it. A node and its depleted state are resource items: a container a player empties is the node, its empty form the depleted state, and its content the yield (the node itself when the player takes it whole);',
+    `- an environment definition runs behavior by its itemType: obstacle ${behaviors('obstacle')} (a harvest then gives its depleted state and its drops), foreground ${behaviors('foreground')} (a roof);`,
+    `- a consumable with loot is world loot a player picks up, and loot is its pickup behavior (${behaviors('loot')}).`,
+    'A definition only a depleted state, a yield, a drop or a carried item needs has its use there: name it in that field, and never leave it unused.',
+  ].join('\n');
+};
 
 /** A field spec as a compact type a model can follow. */
 function describeSpec(spec) {
@@ -987,7 +1021,7 @@ function describeSpec(spec) {
     case 'list':
       return `[${describeSpec(spec.of)}]`;
     case 'objectLayer':
-      return `{ itemType, activable: true|false, stats: { ${CONTRACT.stats.types.join(', ')} } }`;
+      return `{ itemType, stats: { ${CONTRACT.stats.types.join(', ')} } }`;
     default:
       return '';
   }
@@ -1047,28 +1081,38 @@ const STAGE_PROMPTS = {
       'the bounds of its item type. An environment definition names at least one biome in locations.',
       'A character wears exactly one skin in loadout. Its entity is what the world spawns: a bot NPC',
       'has behavior provider or provider-static when it offers quests or trade, hostile when it',
-      'attacks, passive otherwise. A new character with a new look needs a new skin.',
+      'attacks, passive otherwise. A new character with a new look needs a new skin. A hostile bot also',
+      'wears a weapon in loadout, and the weapon has an ability that fires a projectile.',
+      carriedRule(),
+      entityDefaultRule(),
     ].join('\n'),
   maps: () =>
     [
       'STAGE: maps. Return ONE JSON object: { "definitions": [...] } with 1-4 map definitions:',
       definitionGuide(STAGE_KINDS.maps),
       'A map is a place of one biome. Its composition is what stands there and how many of each: a',
-      'floor, the environment, the resources and the characters. Compose only entities located in the',
-      'biome or its region: the context lists them per biome. Place every character the saga needs.',
+      'floor, the environment, the resource nodes and the characters. Compose only entities located in the',
+      'biome or its region: the context lists them per biome. Place every character the saga needs, and',
+      'every node that gives an item the saga asks for.',
+      entityDefaultRule(),
     ].join('\n'),
   quests: () =>
     [
       'STAGE: quests. Return ONE JSON object: { "definitions": [...] } with 2-5 quest definitions:',
       definitionGuide(STAGE_KINDS.quests),
-      'Objective targets: collect → an item id; kill → a character id; talk → the character to speak to.',
-      'The quests form a small unlock chain, and at least one has a talk objective. A provider and every',
-      'talk target stand on a map of the saga. Leave talk out: the next stage writes it.',
+      `Objective types: ${CONTRACT.questStepTypes.join(' | ')}. Use each type at least once across the quests.`,
+      'Objective targets: collect → an item id the saga can give (a drop, the yield of a node a map composes,',
+      'a shop, a recipe or a quest reward); kill → a character id whose entity is a hostile bot; talk → the',
+      'character to speak to.',
+      carriedRule(),
+      'The quests form a small unlock chain: a first quest with no prerequisites, then each quest unlocks',
+      'the next. A provider and every talk target stand on a map of the saga. Leave talk out: the next',
+      'stage writes it.',
     ].join('\n'),
   dialogues: () =>
     [
       'STAGE: dialogues. Return ONE JSON object: { "definitions": [...] } with:',
-      `- { id: <new character id>, greeting: [ { text, mood?: ${MOODS.join('|')} } ] } for every new character;`,
+      `- { id: <character id>, greeting: [ { text, mood?: ${MOODS.join('|')} } ] } for every provided character;`,
       '- { id: <quest id>, talk: [ { text, mood? } ] } for every quest with a talk objective: what the',
       '  talk target says when you reach it.',
       "Speak in each character's voice.",
@@ -1079,14 +1123,21 @@ const STAGE_PROMPTS = {
       definitionGuide(STAGE_KINDS.actions),
       'An action is what a character offers where it stands. It has no type: its capabilities are the',
       'fields it fills, and it may combine several. Choose them from the role of the provider:',
-      '- shop: items for sale, each priced in a provided currency;',
-      '- recipes: what it assembles from ingredients, with an optional fee;',
-      '- storageSlots: the vault it opens;',
-      '- buyback: the items it buys back;',
-      '- burn: the items it salvages;',
-      '- market: a terminal of one provided market id, what sellers list there and in which of its modes.',
-      'Buy back, burn or list only items the provided economy allows for that operation.',
-      'A provider of quests only offers its quests: leave every capability out. Use ONLY the provided ids.',
+      '- shop (capability shop): items for sale, each one unit for "quantity" of "price";',
+      '- recipes (capability craft): what it assembles from ingredients, with an optional fee;',
+      '- storageSlots (capability storage): the vault it opens, 1 to 64 slots;',
+      '- buyback (capability buyback): the items it buys back;',
+      '- burn (capability burn): the items it salvages;',
+      '- market (capability market): a terminal of one provided market id, what sellers list there and in',
+      '  which of its modes.',
+      'Give the saga each capability once where a provider role fits it: a merchant sells and buys back,',
+      'a fabricator crafts, a keeper stores, a terminal opens the market or burns. A provider whose role',
+      'fits none only offers its quests.',
+      'Make every collect target of the quests obtainable: a shop sells it or a recipe makes it, unless a',
+      'drop or a quest reward gives it. A recipe takes ingredients a player can obtain, never its output.',
+      carriedRule(),
+      'Buy back, burn or list only items the provided economy allows for that operation. Use ONLY the',
+      'provided ids.',
     ].join('\n'),
   abilities: () =>
     [
@@ -1095,29 +1146,147 @@ const STAGE_PROMPTS = {
       '- new ability definitions, only when no provided ability fits:',
       definitionGuide(STAGE_KINDS.abilities),
       `logicEventId is EXACTLY one of ${logicHandlers()}; projectile summons a projectile id,`,
-      'coin_drop_or_transaction summons a currency id, doppelganger summons nothing. An ability without',
+      `coin_drop_or_transaction summons currency.${CONTRACT.wallet.itemId}, doppelganger summons nothing. An ability without`,
       'logicEventId is narrative only.',
+    ].join('\n'),
+  repair: () =>
+    [
+      'STAGE: repair. The saga exists, and checks found problems in its definitions. context.findings lists each',
+      'problem with the saga definition it names ("definition"). context.definitions holds those saga definitions',
+      'whole, and context.dependencies the definitions they name. A finding may hold "evidence": documents of a',
+      'world that run its definition now, such as an entity default that shows it as a dead state and the maps',
+      'that place that entity. Express what the evidence runs in the package, as WORLD ENTITIES says: a harvest',
+      'of the resource the default shows alive, and a composition entry of the map that places it.',
+      `Only the foundation defines a ${FOUNDATION_KINDS.join(', ')}: a reference of one of these kinds names a`,
+      'definition the foundation holds, never a new code. context.foundation lists them for each such kind a',
+      'definition names but no source holds: name the one that fits the definition best.',
+      'context.world, when present, is the target world as it runs now: the economy it runs, its documents as the',
+      'store holds them ("stored") and as the foundation defines them ("foundation"), and the economies other worlds',
+      'run ("shared"). A finding with "document" names the world document that may clear it instead of the',
+      'definition: correct the side that keeps the saga as it is written.',
+      'Return ONE JSON object: { "definitions": [...], "world": [...], "unresolved": [...] } with:',
+      '- each saga definition a finding names, whole and corrected, with the same id;',
+      '- each new definition a correction needs, of a kind a saga defines;',
+      '- in "world", each world document a correction needs, as WORLD DOCUMENTS says;',
+      '- in "unresolved", each finding you cannot clear: { "definition", "reason" }, with what stops it, such as',
+      '  a foundation definition only its own editor changes or a value outside context.contract. Never return a',
+      '  definition unchanged to look like a correction.',
+      'Remove a capability only when no valid configuration can support it. context.definitions also holds the',
+      'definitions linked to a finding and the maps of their biomes: change one only when a correction needs it,',
+      'and return it whole. Never return another existing definition. A dialogue mood is one of context.moods.',
+      'An unused definition gets the gameplay use its role, its description and the definitions linked to it',
+      'name, such as the depleted state or the yield of a node a map composes; never remove it.',
+      'Make the smallest change that clears each finding: keep the names, the story, the characters and the',
+      'relationships of the saga, and never redesign what works.',
+      carriedRule(),
+      worldRule(),
+      entityDefaultRule(),
+      definitionGuide(GENERATED_KINDS),
+    ].join('\n'),
+  addition: () =>
+    [
+      'STAGE: addition. context.package is the saga: its identity, its story and every definition it holds.',
+      'context.instruction is what the moderator asks to add; context.findings lists the recommendations of the',
+      'checks the addition must meet, each with what it asks for. Return ONE JSON object:',
+      '{ "definitions": [...], "world": [...], "conflicts": [...] } with:',
+      '- each new definition the addition needs, of a kind a saga defines, with every definition it depends on, so',
+      '  each one works as the runtime contract says;',
+      '- each existing definition the addition extends, whole and with its id: change only what connects the new',
+      '  content, such as a new field of an action, a composition entry of a map or a prerequisite of a quest;',
+      '- in "world", each world document to create or update, as WORLD DOCUMENTS says;',
+      '- in "conflicts", each existing definition you cannot extend without changing what it already does:',
+      '  { "definition", "conflict", "resolution" }, and keep that definition as it is.',
+      'Never return saga, never rename an id, never remove a definition, and never rewrite what works: each',
+      'definition you leave out stays as it is. Keep the saga as it is written: take its tone, factions, naming,',
+      'biomes and style from context.package, and name each new definition as the package names its own. Prefer',
+      'to extend an existing provider over a new one.',
+      'A new map names a biome of the foundation and composes a floor, the environment, the resource nodes and the',
+      'characters located in that biome, enough for the Procedural Engine to populate it; it holds no cell, portal',
+      'or placement. A new hostile character wears a skin and a weapon whose ability fires a projectile. A new',
+      'quest has a provider that stands on a map of the saga behind an action, and each objective has a source.',
+      'An action market names a market of the foundation: never invent a market code.',
+      worldRule(),
+      carriedRule(),
+      entityDefaultRule(),
+      `A dialogue mood is one of context.moods. logicEventId is EXACTLY one of ${logicHandlers()}.`,
+      definitionGuide(GENERATED_KINDS),
+    ].join('\n'),
+  rework: () =>
+    [
+      'STAGE: rework. context.package is the saga package the moderator works on; without it, context.source is',
+      'the text of a package that does not parse. context.instruction is what the moderator asks for: a repair, a',
+      'change or a whole redesign. context.world, when present, is the target world as it runs now. Return ONE JSON',
+      'object: { "saga": {...}, "places": [...], "definitions": [...], "world": [...] }: the WHOLE package after the',
+      'rework. This stage overrides the rule on existing saga ids: each definition you return replaces the',
+      'definition of its id, and each saga definition you leave out is removed.',
+      '- saga: { code, name, description }; keep context.saga.code.',
+      '- places: the map ids of other sources the saga plays on; leave it out when there is none.',
+      '- definitions: every definition the saga defines after the rework. Keep what the instruction does not ask to',
+      '  change and that follows the rules; correct or remove what cannot follow them.',
+      '- world: each world document the rework needs, as WORLD DOCUMENTS says; leave it out when there is none.',
+      'A character wears exactly one skin in loadout. A hostile bot wears a weapon whose ability fires a',
+      'projectile. A provider and every talk target stand on a map of the saga, behind an action of the saga.',
+      `Objective types: ${CONTRACT.questStepTypes.join(' | ')}. A collect target is an item the saga can give; a kill`,
+      'target is a character whose entity is a hostile bot. The quests form an unlock chain with no loop.',
+      worldRule(),
+      carriedRule(),
+      entityDefaultRule(),
+      `A dialogue mood is one of context.moods. logicEventId is EXACTLY one of ${logicHandlers()}.`,
+      definitionGuide(GENERATED_KINDS),
+    ].join('\n'),
+};
+
+/** The stages that keep the saga as it is written: they take no originality or setting guidance. */
+const PRESERVING_STAGES = Object.freeze(['repair', 'addition']);
+
+/** What a stage of a completion adds to an existing saga: the gaps its context names, nothing else. */
+const COMPLETION_PROMPTS = {
+  quests: () =>
+    [
+      'COMPLETION: the saga exists, and context.quests lists its quests. Return ONLY 1-3 new quests: together',
+      'they use every objective type of context.missingObjectives. A new quest names an existing quest in',
+      'prerequisites, unless the saga has no quest. Never return an existing quest.',
+    ].join('\n'),
+  dialogues: () => 'COMPLETION: the saga exists. Write only what the context lists: it holds no line yet.',
+  actions: () =>
+    [
+      'COMPLETION: the saga exists, and context.actions lists its actions with the capabilities each offers.',
+      'Return only what is missing:',
+      '- each capability of context.missingCapabilities: add its field to an existing action by its id, or',
+      '  define a new action for a provider of context.providers;',
+      '- each item id of context.obtain: a shop entry or a recipe output that gives it;',
+      '- an action for each provider of context.providers that has none.',
+      'A field an action already fills stays as it is: never repeat it.',
     ].join('\n'),
 };
 
 /**
- * Compose a stage system prompt from the shared preamble, the stage fragment, and the shared
- * naming, customization, originality and temporal guidance.
+ * Compose a stage system prompt from the shared preamble, the stage fragment, the completion fragment
+ * of a completion, and the shared naming, customization, originality and temporal guidance; a stage
+ * that keeps the saga as it is written takes no originality or temporal guidance.
  * @param {keyof typeof STAGE_PROMPTS} stage
  * @param {Object} guidance
  * @param {string} [guidance.naming]
  * @param {string} [guidance.customization]
  * @param {string} [guidance.spaceContextKey]
+ * @param {Object} [params]
+ * @param {boolean} [params.completion] - Whether the stage completes an existing saga.
  * @returns {string}
  */
-export function buildStagePrompt(stage, { naming = '', customization = '', spaceContextKey = '' } = {}) {
+export function buildStagePrompt(
+  stage,
+  { naming = '', customization = '', spaceContextKey = '' } = {},
+  { completion = false } = {},
+) {
   return [
     ROLE_PREAMBLE,
     STAGE_PROMPTS[stage](),
+    completion ? COMPLETION_PROMPTS[stage]?.() : '',
     naming,
     customization,
-    buildOriginalityGuidance(),
-    buildTemporalDistortionGuidance(spaceContextKey),
+    ...(PRESERVING_STAGES.includes(stage)
+      ? []
+      : [buildOriginalityGuidance(), buildTemporalDistortionGuidance(spaceContextKey)]),
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -1164,7 +1333,7 @@ export function buildStageUser({ theme, lore = '', catalog = '', context }) {
   const lines = [];
   if (lore) lines.push('BASE LORE CONTEXT (ground the saga in this world):', lore, '');
   if (catalog) lines.push('CYBERIA FOUNDATION (reuse these ids):', catalog, '');
-  lines.push(`Theme seed: ${theme}`);
+  if (theme) lines.push(`Theme seed: ${theme}`);
   if (context && Object.keys(context).length > 0)
     lines.push('', 'Use ONLY these canonical references where required:', JSON.stringify(context));
   return lines.join('\n');

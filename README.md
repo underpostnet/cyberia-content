@@ -34,7 +34,7 @@ cyberia-content ──validate──► build ──► dist/ (the content artif
 | `src/validation/`         | Content rules and the canonical JSON form                                              |
 | `src/procedural.js`       | Reads the procedural templates and checks them against the foundation                  |
 | `src/compiler.js`         | Definitions to runtime documents: one list per document family                         |
-| `src/generator/`          | Semantic generation: prompts, stages, the saga package, the Gemini client              |
+| `src/generator/`          | Semantic generation: prompts, stages, the saga package, the LLM client                 |
 | `src/packaging/`          | The artifact: build, manifest and digests                                              |
 
 ## CLI
@@ -47,7 +47,8 @@ node bin/cyberia-content.js <command>
 | Command                                           | Does                                                                            |
 | ------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `validate [--fix]`                                | Validate canonical form, foundation, sagas and instances; `--fix` rewrites form |
-| `saga generate`                                   | Compose a saga with Google Gemini and write its package                         |
+| `config`                                          | Print JSON: each ignored saga, its package file and whether it is there         |
+| `saga generate`                                   | Compose a saga with the LLM and write its package                               |
 | `saga step --state <file>`                        | Run the next step of a stored generation and write the state back               |
 | `saga check --file <file> [--write]`              | Print JSON: the findings of a package, its runtime documents and its context    |
 | `saga instance <saga-code> [--force] [--dry-run]` | Write the instance backup of a saga                                             |
@@ -64,7 +65,11 @@ node bin/cyberia-content.js <command>
 | ------------- | -------------------------------------------------------------------------------------- |
 | `ignoreSagas` | Saga codes every process skips, as if their package does not exist. `dist/` omits them |
 
-Remove a saga code from `ignoreSagas` when its package is valid.
+An ignored package stays in the checkout while it is not ready: it may name definitions no source
+defines yet. `validate` checks only that it parses, and reports each ignored saga with its status;
+it checks no content rule on it and never rewrites it. The artifact holds no ignored saga, so no
+import, release or publication reads it, and the engine refuses every operation on it. Remove a saga
+code from `ignoreSagas` when its package is valid: that makes it eligible, and imports nothing.
 
 ## The foundation
 
@@ -78,7 +83,7 @@ definition, at `<category>/<id>.json`. Every definition has a `name`, a `descrip
 | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `region`, `biome`, `faction`, `origin`, `material`                                                                      | The world. Only the foundation defines them                             |
 | `floor`, `tree`, `vegetation`, `rock`, `prop`, `structure`, `ruin`, `portal`                                            | Environment: each one is an Object Layer item and an entity             |
-| `weapon`, `armor`, `skin`, `projectile`, `currency`, `resource`, `consumable`, `relic`, `technology`, `implant`, `tool` | Carried items                                                           |
+| `weapon`, `armor`, `skin`, `projectile`, `currency`, `resource`, `consumable`, `relic`, `technology`, `implant`, `tool` | Carried items; a resource with a `harvest` is also a node in the world  |
 | `character`                                                                                                             | Loadout, carried items, the spawned `entity` and a `greeting`           |
 | `ability`, `effect`                                                                                                     | What items do: a runtime skill handler and its effects                  |
 | `map`                                                                                                                   | A place of one `biome`, and its `composition`: each entity and how many |
@@ -89,12 +94,47 @@ An item or environment definition carries an `objectLayer` block: the item type,
 flag and the stats. Its item label is its slug. Its `artBrief` tells an artist what to draw. It holds
 no pixels, frames, atlases or CIDs.
 
+The runtime contract decides two item roles by item type. `activable` is true only for a type an
+entity wears (`wearableItemTypes`: skin, breastplate, weapon); the generator sets it, and validation
+refuses any other value. A collect target, a shop item, a recipe line, a buyback, a burn and a market
+item name a type a player holds as a bag stack (`carriedItemTypes`). A drop, a carried item, a quest
+reward and a shop price may also name the wallet coin (`heldItemTypes`): a shop line priced in another
+item is a barter. World content and a skill never drop: a node that yields something names its yield as
+its own item.
+
+The wallet coin `currency.coin` is the only currency and the only item of type `coin` (`wallet` of the
+runtime contract). A saga never defines a currency: an item it uses as local money, such as a card, is
+an ordinary item (`resource.<slug>`). Validation refuses another currency, and a snapshot object layer
+of type `coin` under another id.
+A manual ability runs only from an item an entity wears. A hostile bot wears a weapon, and an item
+of its loadout has a manual ability that aims at a direction: that is the only way a bot deals
+damage.
+
 A consumable heals its `resistance` stat as life and carries no other stat. An ability with the
 `zero-waste-auto-consume-heal` logic lets its holder consume one unit by itself, once the missing
 life takes the whole heal. The ability names no `summons`: it summons the consumable that carries
 it, and only a consumable may carry it. Its optional `loot` names the pickup behavior of the item as
 world loot (`consume-on-pickup-heal`); the compiler writes it as a `loot` entity-type default.
 Without it, a world pickup of the item grants it.
+
+Each entity a map composes runs the entity-type default the compiler makes of its definition:
+
+| Default field           | A character                              | A world entity: environment, or a resource node                          |
+| ----------------------- | ---------------------------------------- | ------------------------------------------------------------------------ |
+| `liveItemIds`           | Its `loadout`                            | Its own item                                                             |
+| `deadItemIds`           | The baseline Fragmentation               | `harvest.depleted`                                                       |
+| `dropItemIds`           | Each item of `entity.drops`              | `harvest.yields`                                                         |
+| `inventoryItemsIds`     | Its `carries`                            | None                                                                     |
+| `overrideItemsIdsState` | The `chance` and `quantity` of each drop | None                                                                     |
+| `behavior`              | `entity.behavior`                        | `behavior`: `destructible` (obstacle), `overhead-occlusion` (foreground) |
+
+A `harvest` names the state an entity shows once harvested and the item it yields. A tree, a
+vegetation or a rock that materializes as a resource takes one. A resource stands in the world only
+with a harvest: it is a node a map composes, such as a vial whose empty form is its depleted state and
+whose yield is the vial itself. An obstacle with behavior `destructible` takes a harvest too: its
+depleted state is an obstacle, and its yield drops. The depleted state has the item type of the entity
+it depletes. A consumable with `loot` is a `loot` default instead. The behaviors of each entity type come
+from the runtime contract (`entityBehaviors`).
 
 A biome carries a `palette`: `#rrggbb` colors by role (`base`, `shadow`, `highlight`, `outline`,
 and optionally `accent` and `special`). The Studio paints with it; it is guidance, never render.
@@ -157,15 +197,15 @@ its colors from a palette. A human then finishes it in the Object Layer Studio.
 
 `src/compiler.js` turns definitions into runtime documents, one list per family, in import order:
 
-| Family                 | Documents                                                                 |
-| ---------------------- | ------------------------------------------------------------------------- |
-| `object-layers`        | One Object Layer item per labeled definition, without render              |
-| `entity-type-defaults` | One per entity definition: live, dead, drop and inventory items, behavior |
-| `skills`               | One per item whose abilities name a runtime handler                       |
-| `maps`                 | One per map: code, name, description and biome tags; no entities          |
-| `quests`               | Steps, objectives and rewards by item label; source map and cell null     |
-| `dialogues`            | Item flavor text, character greetings and quest talk                      |
-| `actions`              | Shop, recipes, storage and quest talk codes; source map and cell null     |
+| Family                 | Documents                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `object-layers`        | One Object Layer item per labeled definition, without render                     |
+| `entity-type-defaults` | One per entity a map may compose: live, dead, drop and inventory items, behavior |
+| `skills`               | One per item whose abilities name a runtime handler                              |
+| `maps`                 | One per map: code, name, description and biome tags; no entities                 |
+| `quests`               | Steps, objectives and rewards by item label; source map and cell null            |
+| `dialogues`            | Item flavor text, character greetings and quest talk                             |
+| `actions`              | Shop, recipes, storage and quest talk codes; source map and cell null            |
 
 The same compiler compiles the foundation and each saga. It also derives the context index the
 Studio reads: every definition of the foundation and the sagas, its source, the item label and the
@@ -173,14 +213,16 @@ map entity it answers to, and every reference in both directions with the field 
 
 ## Semantic generation
 
-The generator composes a saga over the foundation. Gemini reuses foundation definitions and adds
-only what the saga lacks, in the definition model of the foundation.
+The generator composes a saga over the foundation. The LLM reuses foundation definitions and adds
+only what the saga lacks, in the definition model of the foundation. The LLM is the Anthropic Messages
+API on a model fixed in `src/generator/anthropic-client.js`: a request never chooses the model or its
+settings.
 
 ```
 theme  (from --prompt, or synthesized from the lore)
    │
    ▼
-Google Gemini, six bounded stages, each one returning definitions
+the LLM, six bounded stages, each one returning definitions
    │   1 composition → saga identity, the foundation ids it uses, new definitions
    │   2 maps        → maps of foundation biomes, and what each one composes
    │   3 quests      → quests over characters and items
@@ -201,14 +243,73 @@ definitions of what the saga uses. The model follows these rules, and normalizat
 
 An invalid package is written for a human to fix. The command then fails with its findings.
 
-A generation is a JSON state that each step advances: the theme, each stage, then the package.
-`saga step --state <file>` runs the next step and writes the state back; a step that fails leaves
-the state as it was, and exit code 2 means the request cannot run. A step retries a timeout or a
-quota answer, after the delay the answer names; a request the model refuses fails at once with exit
-code 2. The engine stores the state after
-each step, so a generation resumes where it stopped. The request of a state may fix the saga
+A generation is a JSON state that each step advances: the theme, each stage, the repair, then the
+package. `saga step --state <file>` runs the next step and writes the state back; a step that fails
+leaves the state as it was, and exit code 2 means the request cannot run. A call tries a 408, 409,
+429 or 5xx answer, a lost connection or an answer that is not JSON two more times, after the wait a
+`retry-after` header asks for or else a doubling backoff. A refused request (another 4xx answer) and
+a missing `ANTHROPIC_API_KEY` fail at once with exit code 2. A timeout, a declined request and an
+answer cut at the output limit fail the step with exit code 1: its caller decides on another try.
+Theme synthesis answers as structured output; each stage answers one JSON object that the content
+rules then check. Before each model call the step prints one line, `saga-call ` and the call as JSON:
+its prompt `template`, `purpose`, `targets`, `promptDigest` (the first 12 hex digits of the SHA-256 of
+its system prompt) and `sentAt`. The next state holds the same record as `call`, with `respondedAt`,
+the `attempts`, the `usage` and estimated `cost` the API reports, the `provider` and the `model` that
+answered, the `stopReason`, and the definition ids the step `added` and `changed`, or null when the
+step called no model. A call the API did not answer has `failedAt` instead of `respondedAt`. No line
+and no state field holds the prompt or the answer. The
+engine stores the state after each step, so a generation resumes where it stopped. The request of a state may fix the saga
 identity (`saga`), name definitions the saga must use (`reuse`) and name the sagas whose definitions
 it may reuse (`sagas`).
+
+A completion is a state with a `base` package and a request `coverage`: `objectives` (quest objective
+types), `capabilities` (action capabilities of the runtime contract) and `obtain` (definition ids that
+need a shop entry or a recipe output). The base is the composition; each later stage runs only for a
+gap, and a definition of the base keeps every field it has. A completion may also name `repair`: each
+finding as `{ target, problem }`, with the id of the saga definition it names. The repair step sends
+those definitions whole, the definitions they name, for each kind only the foundation defines that
+they name with no definition the foundation definitions of that kind (`foundation`), the target world
+read only when the request holds it, and the dialogue moods; it replaces each target with its
+corrected definition and adds the definitions a correction needs. It changes no other definition
+and no world document. A finding of an unknown reference holds `reference`: `{ id, kind,
+foundationOnly }`, where `foundationOnly` says that only the foundation defines that kind.
+
+A repair is a state with a `base` package and a request `repair` without `coverage`. Its steps are the
+repair and the package: no theme and no stage run. The base keeps its identity and every definition no
+finding names; the repair asks for the smallest change that clears each finding. A finding may hold
+`evidence`: how a world runs the definition it names, such as an entity default of an instance
+snapshot. The state keeps each finding the model could not clear in `unresolved`, as
+`{ definition, reason }`.
+
+An addition is a state with a `base` package and a request `addition`: `{ instruction, findings }`, what
+the moderator asks to add and the findings of the checks it must meet. Its steps are the addition and
+the package: no theme runs. The addition reads the whole base and takes its narrative from it. It adds
+definitions and replaces each existing definition it extends; it keeps the saga identity and every
+definition it leaves out. Its call names the definitions it `added` and `changed`; the state keeps each
+`conflict` it names and its world documents as `drafts`. Repair and addition take no originality or
+setting guidance.
+
+A rework is a state with a request `rework`: what the moderator asks the whole package to become, a
+change or a redesign; an empty text asks for a package in line with the rules. Its steps are
+the theme, the rework and the package. The base is the package it reworks; without a base, the request
+`source` holds the text of a package that does not parse. The rework returns the whole package: it may
+add, change or remove any definition of the saga, and the saga keeps its code. Its call names the
+definitions it `added`, `changed` and `removed`.
+
+`saga options [--request <file>]` prints JSON: the default and the accepted values of each option,
+the confederations, the naming pools, the lore documents and `contract`, the SHA-256 of
+`src/schema/runtime-contract.json`. With `--request` it also prints the `problems` of that request
+`steps`, the steps it runs in order, and `effective`, the request with the lore source when it names
+none and it runs the theme step. A request takes only the
+narrative fields: a model, a temperature or a thinking level is a problem. A generation freezes the
+effective request, and the theme step refuses a request with problems (exit 2). A lore
+document is a Markdown file of `src/content/lore/`; `--lore-source <id>` names one, and the world
+foundation is the lore by default.
+
+`saga migrate --file <file>` prints JSON: `package`, the package in the current schema and canonical
+form, normalized as a generation writes it against the foundation and every other saga. It is
+deterministic and idempotent: a package in canonical form comes back as it is, and a file with only
+`{ "saga": { "code", "name", "description" } }` becomes the empty package of that saga.
 
 `saga check --file <file>` checks a package as `validate` would after it is written, against the
 foundation and every other saga. It prints JSON: `findings`, and for a valid package `compiled` (the
@@ -216,28 +317,28 @@ runtime documents of the saga) and `context` (the context index entries of its d
 they name and of what names them). `--write` writes a valid package to its file in canonical form.
 
 ```bash
-# A lore-grounded saga. The world foundation is the lore unless --lore-path names a document.
+# A lore-grounded saga. The world foundation is the lore unless --lore-source or --lore-path names a document.
 node bin/cyberia-content.js saga generate
 
 # A given theme, validated but not written
 node bin/cyberia-content.js saga generate --prompt "A relay keeper in the ash wastes" --dry-run
 ```
 
-`GEMINI_API_KEY` must be in the environment. Steer a synthesized theme with `--space-context`
+`ANTHROPIC_API_KEY` must be in the environment: a key of the Anthropic Console, never a login of
+another tool. Steer a synthesized theme with `--space-context`
 (`physical`, `mixed`, `hyperspace`), `--tone` (`adventure`, `politics`, `tragic`, `comedy`),
 `--faction-context` (foundation confederations that drive the saga, for example `nova,zenith`),
 `--character-context` (name pools) and `--cultural-exposure` (`cosmopolitan`, `local`).
 
 ### The saga package
 
-| Field               | Holds                                                                  |
-| ------------------- | ---------------------------------------------------------------------- |
-| `schemaVersion`     | Version of the package format                                          |
-| `foundationVersion` | The content version the saga was composed against                      |
-| `saga`              | `code`, `name`, `description`                                          |
-| `references`        | Every id of the foundation or of another saga the definitions name     |
-| `places`            | Optional: the maps of the foundation or of another saga it plays on    |
-| `definitions`       | The new definitions, maps, quests and actions, in the foundation model |
+| Field           | Holds                                                                  |
+| --------------- | ---------------------------------------------------------------------- |
+| `schemaVersion` | Version of the package format                                          |
+| `saga`          | `code`, `name`, `description`                                          |
+| `references`    | Every id of the foundation or of another saga the definitions name     |
+| `places`        | Optional: the maps of the foundation or of another saga it plays on    |
+| `definitions`   | The new definitions, maps, quests and actions, in the foundation model |
 
 The build compiles a package with the compiler of the foundation. The saga adds its own documents
 of every family, its `CyberiaSaga` record and the shell of its instance.
@@ -289,11 +390,11 @@ Never edit it.
 an import, an item binding no world carries, or stacks players own keep it. The engine writes these
 files with `cyberia content source export-live`; never author them by hand. Each file holds:
 
-| Field          | Holds                                                                            |
-| -------------- | -------------------------------------------------------------------------------- |
-| `definition`   | The canonical payload `{ schemaVersion, profile, data }`; its bytes hash to the CID |
-| `render`       | `null`, or the `layout` and the `primary` render (base64) the definition names   |
-| `itemIds`      | The item ids the catalog bound to it at export, sorted                           |
+| Field          | Holds                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------- |
+| `definition`   | The canonical payload `{ schemaVersion, profile, data }`; its bytes hash to the CID   |
+| `render`       | `null`, or the `layout` and the `primary` render (base64) the definition names        |
+| `itemIds`      | The item ids the catalog bound to it at export, sorted                                |
 | `registration` | Why it stays (`import`, `catalog` or `owned`), who registered it, when and from where |
 
 A global definition needs no entity-type default, map, saga or instance. Validation checks the
@@ -329,13 +430,18 @@ later without a change to the artifact.
 
 ## Release
 
+The identity of an artifact is its source revision and its content digest. The `version` of
+`package.json` names the packed tarball only: a content release needs no version change.
+
 1. Change content, run `validate`, and commit. The build refuses uncommitted content.
-2. Increment `version` in `package.json` and commit. A released version never changes.
-3. Run `build`. The engine reads the new artifact from this checkout.
-4. In the engine, `cyberia release lock` pins this revision and the artifact in
-   `underpost.lock.json` of the deployment: repository, revision, version and digest.
-5. A deploy fetches that exact revision, builds it again with `npm ci`, `npm test` and `npm pack`,
-   and fails unless the result matches the lock.
+2. Run `build`. The engine reads the new artifact from this checkout.
+3. In the engine, `cyberia release lock` pins this revision and the artifact digest in
+   `underpost.lock.json` of the deployment.
+4. A deploy fetches that exact revision, builds it again, and fails unless the result has the
+   locked digest.
+
+A package format changes only with its `schemaVersion`: the saga package, the definition format of
+`foundation.json` and the artifact layout. An ordinary content change keeps every schema version.
 
 A source channel selects only the repository a deploy fetches the revision from: this repository,
 or `cyberia-content-private`. A release from either channel is a production release. A deploy
