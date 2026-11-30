@@ -340,16 +340,20 @@ another tool. Steer a synthesized theme with `--space-context`
 
 ### The saga package
 
-| Field           | Holds                                                                  |
-| --------------- | ---------------------------------------------------------------------- |
-| `schemaVersion` | Version of the package format                                          |
-| `saga`          | `code`, `name`, `description`                                          |
-| `references`    | Every id of the foundation or of another saga the definitions name     |
-| `places`        | Optional: the maps of the foundation or of another saga it plays on    |
-| `definitions`   | The new definitions, maps, quests and actions, in the foundation model |
+| Field           | Holds                                                                    |
+| --------------- | ------------------------------------------------------------------------ |
+| `schemaVersion` | Version of the package format                                            |
+| `saga`          | `code`, `name`, `description`, and an optional badge `color` (`#rrggbb`) |
+| `references`    | Every id of the foundation or of another saga the definitions name       |
+| `places`        | Optional: the maps of the foundation or of another saga it plays on      |
+| `definitions`   | The new definitions, maps, quests and actions, in the foundation model   |
 
 The build compiles a package with the compiler of the foundation. The saga adds its own documents
 of every family, its `CyberiaSaga` record and the shell of its instance.
+
+The `color` of the saga is the color the Studio shows its badge in; without it the Studio takes a hue
+from the code. Only the moderator sets it: a generation keeps the color of the package it starts
+from, and never takes a color from the LLM.
 
 A saga may use a definition of another saga by its id, as it uses a foundation one. It never
 defines it again: the saga that defines it compiles its documents. An id or an item label belongs to

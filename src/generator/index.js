@@ -295,7 +295,8 @@ function modelOf(client, onCall) {
  * @param {Object} request
  * @param {string} [request.prompt] - Theme seed; synthesized from the lore when omitted.
  * @param {string} [request.loreSource] - The lore document of theme synthesis; the world foundation by default.
- * @param {{code?:string, name?:string, description?:string}} [request.saga] - The identity the saga keeps.
+ * @param {{code?:string, name?:string, description?:string, color?:string}} [request.saga] - The identity the
+ *   saga keeps.
  * @param {string[]} [request.reuse] - Ids of the foundation or of `sagas` the saga must use.
  * @param {string[]} [request.sagas] - Codes of the sagas whose definitions the saga may reuse.
  * @param {string} [request.spaceContext]
@@ -358,6 +359,9 @@ export function generationRegistry(codes = [], root = CONTENT_ROOT) {
   if (unknown.length > 0) throw new RangeError(`No saga ${unknown.join(', ')} in the content`);
   return sagaBase(registry, new Map(codes.map((code) => [code, sagas.get(code)])));
 }
+
+/** The saga identity of an answer: never a color, which only the moderator sets. */
+const answeredIdentity = ({ color, ...identity } = {}) => identity;
 
 const nonEmpty = (identity = {}) =>
   Object.fromEntries(Object.entries(identity).filter(([, value]) => typeof value === 'string' && value.trim()));
@@ -612,7 +616,7 @@ async function stageStep(stage, state, { registry, model, log }) {
       definitions: stageDefinitions(answer, { kinds: STAGE_KINDS.composition, existing: new Set() }),
     };
     const pkg = normalizePackage(raw, { registry, theme });
-    raw.saga = { ...pkg.saga, ...identity };
+    raw.saga = { ...answeredIdentity(pkg.saga), ...identity };
     const references = [
       ...(Array.isArray(answer?.references) ? answer.references : []),
       ...(request.reuse ?? []),
@@ -667,7 +671,7 @@ async function repairStep(state, context) {
 /**
  * The rework: the model answers the whole package the moderator asks for, from the package it
  * reworks, or from the text of a package that does not parse. Each definition it leaves out is
- * removed, and each world document of the answer becomes a draft. The saga keeps its code.
+ * removed, and each world document of the answer becomes a draft. The saga keeps its code and color.
  */
 async function reworkStep(state, { registry, model, log }) {
   const { request, theme, guidance, lore, base } = state;
@@ -697,7 +701,11 @@ async function reworkStep(state, { registry, model, log }) {
   const after = new Set(definitions.map(({ id }) => String(id).trim()));
   return {
     raw: {
-      saga: { ...answer?.saga, ...(identity.code && { code: identity.code }) },
+      saga: {
+        ...answeredIdentity(answer?.saga ?? {}),
+        ...(identity.code && { code: identity.code }),
+        ...(identity.color && { color: identity.color }),
+      },
       places: answer?.places,
       definitions,
     },

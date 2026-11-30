@@ -190,6 +190,14 @@ describe('saga generation', () => {
     expect(state.package).toEqual(pkg);
   });
 
+  it('keeps the badge color of the request, and never a color of the model', async () => {
+    const painted = () => stubClient((stages) => Object.assign(stages.composition.saga, { color: '#ffffff' }));
+    const request = { prompt: 'A relay keeper', dryRun: true, log };
+    const { pkg } = await generateSaga({ ...request, saga: { color: '#1A2B3C' }, client: painted() });
+    expect(pkg.saga.color).toBe('#1a2b3c');
+    expect((await generateSaga({ ...request, client: painted() })).pkg.saga).not.toHaveProperty('color');
+  });
+
   it('announces each model call before it is sent and records its answer and the definitions it added', async () => {
     const registry = generationRegistry();
     const client = stubClient();
@@ -262,13 +270,19 @@ describe('saga generation', () => {
     ]);
   });
 
-  it('reworks the whole package as the moderator asks: it may add, change and remove definitions, and keeps the code', async () => {
+  it('reworks the whole package as the moderator asks: it may add, change and remove definitions, and keeps the code and color', async () => {
     const base = (await generateSaga({ prompt: 'A relay keeper', dryRun: true, client: stubClient(), log })).pkg;
+    base.saga.color = '#1a2b3c';
     const kept = base.definitions.filter(({ id }) => id !== 'quest.relay-first');
     const rifle = kept.find(({ id }) => id === 'weapon.relay-rifle');
     const client = stubClient((stages) => {
       stages.rework = {
-        saga: { code: 'renamed', name: 'Relay Watch Reworked', description: 'The relay speaks again.' },
+        saga: {
+          code: 'renamed',
+          name: 'Relay Watch Reworked',
+          description: 'The relay speaks again.',
+          color: '#ffffff',
+        },
         definitions: kept.map((definition) =>
           definition.id === rifle.id ? { ...definition, description: 'A rifle tuned to the relay.' } : definition,
         ),
@@ -290,6 +304,7 @@ describe('saga generation', () => {
       code: 'relay-watch',
       name: 'Relay Watch Reworked',
       description: 'The relay speaks again.',
+      color: '#1a2b3c',
     });
     expect(state.package.definitions.map(({ id }) => id)).not.toContain('quest.relay-first');
     expect(state.package.definitions.find(({ id }) => id === rifle.id).description).toBe('A rifle tuned to the relay.');

@@ -24,7 +24,7 @@ import { unknownReference, validateDefinitions } from '../validation/definitions
 export const PACKAGE_SCHEMA_VERSION = 3;
 
 const PACKAGE_KEYS = Object.freeze(['schemaVersion', 'saga', 'references', 'places', 'definitions']);
-const SAGA_KEYS = Object.freeze(['code', 'name', 'description']);
+const SAGA_KEYS = Object.freeze(['code', 'name', 'description', 'color']);
 
 /**
  * Slugify a free-text string into a stable kebab-case code.
@@ -261,10 +261,12 @@ function completeInteractions(definitions, { registry, saga }) {
  * @returns {Object} The package.
  */
 export function normalizePackage(raw, { registry, theme = '' }) {
+  const color = text(raw?.saga?.color).toLowerCase();
   const saga = {
     code: slugify(raw?.saga?.code) || slugify(raw?.saga?.name) || slugify(theme),
     name: text(raw?.saga?.name) || text(theme),
     description: text(raw?.saga?.description),
+    ...(COLOR_PATTERN.test(color) && { color }),
   };
   saga.name ||= saga.code;
 
@@ -339,6 +341,8 @@ export function validatePackage(pkg, registry) {
   if (pkg.schemaVersion !== PACKAGE_SCHEMA_VERSION) report(`schemaVersion must be ${PACKAGE_SCHEMA_VERSION}`);
   if (!SLUG_PATTERN.test(pkg.saga?.code ?? '')) report('saga.code must be a lowercase kebab-case slug');
   if (!text(pkg.saga?.name)) report('saga.name is required');
+  if (pkg.saga?.color !== undefined && !COLOR_PATTERN.test(pkg.saga.color))
+    report('saga.color must be a #rrggbb color in lowercase');
   if (!Array.isArray(pkg.definitions) || !Array.isArray(pkg.references)) {
     report('definitions and references must be lists');
     return findings;

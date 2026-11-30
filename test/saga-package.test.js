@@ -216,6 +216,19 @@ describe('saga package normalization', () => {
     expect(normalized.locations).toEqual(['ash-wastes']);
   });
 
+  it('keeps the badge color of the saga in lowercase, and reports one that is not a color', () => {
+    const raw = rawPackage();
+    raw.saga.color = '#1A2B3C';
+    expect(normalizePackage(raw, { registry }).saga.color).toBe('#1a2b3c');
+    raw.saga.color = 'teal';
+    const pkg = normalizePackage(raw, { registry });
+    expect(pkg.saga).not.toHaveProperty('color');
+    expect(validatePackage({ ...pkg, saga: { ...pkg.saga, color: 'teal' } }, registry)).toContainEqual({
+      id: 'package',
+      message: 'saga.color must be a #rrggbb color in lowercase',
+    });
+  });
+
   it('names the registry definition whose item label a new definition repeats', () => {
     const raw = rawPackage();
     const node = { name: 'Ash Planter', description: 'A potted tree.', role: 'A timber node.', artBrief: brief };
