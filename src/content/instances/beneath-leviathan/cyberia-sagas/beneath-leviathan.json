@@ -1495,18 +1495,18 @@
     }
   ],
   "stable": {
-    "revision": 2,
+    "revision": 1,
     "digest": "sha256:021094d9671f9453016da85bdd32d61adeac6252c5cbe0081bd6a20130a48328",
     "schemaVersion": 3,
-    "publicationId": "bc2f122f-cc27-462f-ad74-1ca533c182fb",
-    "workflowId": "6b0aee424660e7bc1a9298e7",
+    "publicationId": "0d7cd6dd-14fc-4462-b6a9-6a91652bf128",
+    "workflowId": "6b0de5c583b31455460ba124",
     "publishedBy": "6b02c048bff0eff11c27351e",
-    "publishedAt": "2026-11-28T15:13:21.407Z",
+    "publishedAt": "2026-11-30T21:11:22.354Z",
     "source": "sha256:021094d9671f9453016da85bdd32d61adeac6252c5cbe0081bd6a20130a48328"
   },
   "pending": null,
   "status": "unlisted",
   "createdAt": "2026-11-28T15:12:37.269Z",
-  "updatedAt": "2026-11-28T15:12:37.269Z",
+  "updatedAt": "2026-11-30T21:11:22.366Z",
   "__v": 0
 }

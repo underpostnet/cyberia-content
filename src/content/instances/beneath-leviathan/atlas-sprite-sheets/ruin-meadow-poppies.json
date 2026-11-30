@@ -1,0 +1,62 @@
+{
+  "_id": "6b0de99752107f012397e13c",
+  "objectLayerCid": "bafkreiad6lxkqxxz3o77fsvlnsoldbvle2ov3gzg7cjhz223ne4wrxf3ey",
+  "__v": 0,
+  "createdAt": "2026-11-30T21:24:39.779Z",
+  "fileId": "ca098e037a08e51f5a7d85ff",
+  "idlePreviewFileId": "f44f37203f3d67f27c91ddce",
+  "metadata": {
+    "itemKey": "ruin-meadow-poppies",
+    "atlasWidth": 48,
+    "atlasHeight": 48,
+    "cellPixelDim": 1,
+    "upscaleFactor": 20,
+    "frame_duration": 1000,
+    "frames": {
+      "up_idle": [],
+      "down_idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "right_idle": [],
+      "left_idle": [],
+      "up_right_idle": [],
+      "down_right_idle": [],
+      "up_left_idle": [],
+      "down_left_idle": [],
+      "default_idle": [
+        {
+          "x": 24,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "up_walking": [],
+      "down_walking": [],
+      "right_walking": [],
+      "left_walking": [],
+      "up_right_walking": [],
+      "down_right_walking": [],
+      "up_left_walking": [],
+      "down_left_walking": [],
+      "none_idle": [
+        {
+          "x": 0,
+          "y": 24,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-30T21:24:39.779Z",
+  "upscaleFileId": "f01de8232d8a6d7fc42d7204"
+}

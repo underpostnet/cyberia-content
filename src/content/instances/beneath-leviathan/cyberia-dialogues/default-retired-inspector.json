@@ -1,0 +1,35 @@
+[
+  {
+    "_id": "6b0dea1752107f012397e16e",
+    "order": 0,
+    "code": "default-retired-inspector",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.022Z",
+    "mood": "neutral",
+    "speaker": "Teodoro Adeyemi-Kowal",
+    "text": "You are parked in a loading zone. I am not going to write you up. I am going to ask you about my street.",
+    "updatedAt": "2026-11-30T21:26:47.022Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e16f",
+    "code": "default-retired-inspector",
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.022Z",
+    "mood": "angry",
+    "speaker": "Teodoro Adeyemi-Kowal",
+    "text": "Every anecdote needs a receipt. Yes, even the one about the flood. Especially the flood.",
+    "updatedAt": "2026-11-30T21:26:47.022Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e170",
+    "order": 2,
+    "code": "default-retired-inspector",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.022Z",
+    "mood": "sad",
+    "speaker": "Teodoro Adeyemi-Kowal",
+    "text": "Nobody has asked me about the old lot on Fenner Avenue in forty years. Sit down before I change my mind.",
+    "updatedAt": "2026-11-30T21:26:47.022Z"
+  }
+]

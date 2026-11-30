@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0dea1752107f012397e175",
+    "code": "quest-talk-form-house-annex",
+    "order": 0,
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.026Z",
+    "mood": "neutral",
+    "speaker": "Directive Architect",
+    "text": "Your claim has been filed in the correct calendar. Unfortunately, the correct calendar is last Thursday, and last Thursday has already closed for the week.",
+    "updatedAt": "2026-11-30T21:26:47.026Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e176",
+    "order": 1,
+    "code": "quest-talk-form-house-annex",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.026Z",
+    "mood": "neutral",
+    "speaker": "Directive Architect",
+    "text": "Release confirmed for the parking-fine file. It is open on Thursdays only. Please return on Thursday. It is Thursday now, so please return on the next one.",
+    "updatedAt": "2026-11-30T21:26:47.026Z"
+  }
+]

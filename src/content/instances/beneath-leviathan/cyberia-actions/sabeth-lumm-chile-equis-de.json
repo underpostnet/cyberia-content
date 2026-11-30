@@ -1,0 +1,68 @@
+{
+  "sourceMapCode": "hollow-bazaar-lending-desk",
+  "sourceCellX": 40,
+  "sourceCellY": 24,
+  "code": "sabeth-lumm-chile-equis-de",
+  "label": "Sabeth Lumm of Chile equis de",
+  "dialogCode": "default-lamp-clerk",
+  "questDialogueCodes": [
+    {
+      "questCode": "overdue-recorder",
+      "dialogCode": "quest-talk-overdue-recorder",
+      "_id": "6b0dea1783b31455460bb27d"
+    },
+    {
+      "questCode": "recorder-returned",
+      "dialogCode": "quest-talk-recorder-returned",
+      "_id": "6b0dea1783b31455460bb27e"
+    }
+  ],
+  "shopItems": [
+    {
+      "itemId": "anecdote-receipt",
+      "priceItemId": "coin",
+      "priceQty": 3,
+      "_id": "6b0dea1783b31455460bb279"
+    },
+    {
+      "itemId": "anecdote-receipt",
+      "priceItemId": "rustbark-log",
+      "priceQty": 2,
+      "_id": "6b0dea1783b31455460bb27a"
+    },
+    {
+      "itemId": "lamp-clerk",
+      "priceItemId": "coin",
+      "priceQty": 40,
+      "_id": "6b0dea1783b31455460bb27b"
+    },
+    {
+      "itemId": "hatchet",
+      "priceItemId": "coin",
+      "priceQty": 12,
+      "_id": "6b0dea1783b31455460bb27c"
+    }
+  ],
+  "craftRecipes": [],
+  "storageSlots": 0,
+  "buybackItems": [
+    "rustbark-log",
+    "scrap-alloy",
+    "hatchet"
+  ],
+  "burnItems": [],
+  "market": {
+    "marketCode": "",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e17e",
+  "createdAt": "2026-11-30T21:26:47.033Z",
+  "updatedAt": "2026-11-30T21:27:10.431Z",
+  "__v": 0
+}

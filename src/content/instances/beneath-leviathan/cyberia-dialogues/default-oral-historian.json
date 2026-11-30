@@ -1,0 +1,35 @@
+[
+  {
+    "_id": "6b0dea1752107f012397e16b",
+    "order": 0,
+    "code": "default-oral-historian",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.021Z",
+    "mood": "neutral",
+    "speaker": "Ilse Marrow",
+    "text": "Sit down, please. You don't have to be interesting. You only have to remember.",
+    "updatedAt": "2026-11-30T21:26:47.021Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e16c",
+    "code": "default-oral-historian",
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.021Z",
+    "mood": "angry",
+    "speaker": "Ilse Marrow",
+    "text": "No, the recorder is not overdue. I have asked the clerks four times and they keep sending me the same notice.",
+    "updatedAt": "2026-11-30T21:26:47.021Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e16d",
+    "order": 2,
+    "code": "default-oral-historian",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.021Z",
+    "mood": "happy",
+    "speaker": "Ilse Marrow",
+    "text": "Tell me about the day the towers came down. Take your time. I have already paid for the coffee.",
+    "updatedAt": "2026-11-30T21:26:47.021Z"
+  }
+]

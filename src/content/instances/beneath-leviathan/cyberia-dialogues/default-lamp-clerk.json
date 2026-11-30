@@ -1,0 +1,35 @@
+[
+  {
+    "_id": "6b0dea1752107f012397e168",
+    "order": 0,
+    "code": "default-lamp-clerk",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.020Z",
+    "mood": "angry",
+    "speaker": "Sabeth Lumm",
+    "text": "That recorder is three weeks overdue. Return it or pay the late fee, and I will not discuss the matter further.",
+    "updatedAt": "2026-11-30T21:26:47.020Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e169",
+    "code": "default-lamp-clerk",
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.020Z",
+    "mood": "neutral",
+    "speaker": "Sabeth Lumm",
+    "text": "Welcome to the lending desk. Everything here is borrowed from someone who is not coming back for it.",
+    "updatedAt": "2026-11-30T21:26:47.020Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e16a",
+    "order": 2,
+    "code": "default-lamp-clerk",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.020Z",
+    "mood": "sad",
+    "speaker": "Sabeth Lumm",
+    "text": "Oh, it is not overdue? Then why does the stamp say so? Well. I suppose the stamp could be wrong.",
+    "updatedAt": "2026-11-30T21:26:47.020Z"
+  }
+]

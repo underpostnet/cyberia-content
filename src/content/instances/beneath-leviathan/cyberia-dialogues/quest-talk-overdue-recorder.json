@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0dea1752107f012397e177",
+    "order": 0,
+    "code": "quest-talk-overdue-recorder",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.026Z",
+    "mood": "angry",
+    "speaker": "Sabeth Lumm",
+    "text": "Three weeks, four days and a half. The notice says OVERDUE in red. The red is not my decision, and I would thank you not to look at me like that.",
+    "updatedAt": "2026-11-30T21:26:47.026Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e178",
+    "code": "quest-talk-overdue-recorder",
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.026Z",
+    "mood": "sad",
+    "speaker": "Sabeth Lumm",
+    "text": "Stamped once for the ledger and once for my doubt. Both stamps are perfectly legal. Do not ask me which one is wrong, because I have decided not to know.",
+    "updatedAt": "2026-11-30T21:26:47.026Z"
+  }
+]

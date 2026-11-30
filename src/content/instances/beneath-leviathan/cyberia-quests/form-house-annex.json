@@ -1,0 +1,72 @@
+{
+  "sourceMapCode": "fenner-avenue-lot",
+  "sourceCellX": 57,
+  "sourceCellY": 5,
+  "code": "form-house-annex",
+  "title": "The Annex Is Open Thursdays",
+  "description": "Teodoro's life story is filed in the parking-fine annex of a municipal tax-form Instance that still believes it is open for business. Its automated clerks will release the file only after every receipt has been stamped in the proper order, and its index pillars hum about deductions that expired before the towers came down. The directive architect insists the annex is open Thursdays. It is Thursday everywhere in the tax-form office, and that is the whole problem.",
+  "prerequisiteCodes": [
+    "fenner-avenue-receipts"
+  ],
+  "unlocksQuestCodes": [
+    "recorder-returned"
+  ],
+  "steps": [
+    {
+      "id": "form-house-annex-1-file-claim",
+      "description": "Present the claim at the desk and be informed, politely and at length, that the claim is in the wrong calendar.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "directive-architect",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb258"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb257"
+    },
+    {
+      "id": "form-house-annex-2-stamp-receipts",
+      "description": "Feed four anecdote receipts into the stamping slot, in the order the annex insists upon.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "anecdote-receipt",
+          "quantity": 4,
+          "_id": "6b0dea1783b31455460bb25a"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb259"
+    },
+    {
+      "id": "form-house-annex-3-release-file",
+      "description": "Ask the directive prime to confirm the release of the parking-fine file before the office closes for a Thursday that has not ended.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "directive-prime",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb25c"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb25b"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "coin",
+      "quantity": 80,
+      "_id": "6b0dea1783b31455460bb255"
+    },
+    {
+      "itemId": "retired-inspector",
+      "quantity": 1,
+      "_id": "6b0dea1783b31455460bb256"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e164",
+  "createdAt": "2026-11-30T21:26:47.015Z",
+  "updatedAt": "2026-11-30T21:27:10.417Z",
+  "__v": 0
+}

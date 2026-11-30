@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0dea1752107f012397e179",
+    "code": "quest-talk-recorder-returned",
+    "order": 0,
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.027Z",
+    "mood": "happy",
+    "speaker": "Teodoro Adeyemi-Kowal",
+    "text": "Returned in good condition, the inspector says, which is more than can be said for my knees or this cart. Every receipt is in order, so the story is yours to keep, and the bonnet is still warm.",
+    "updatedAt": "2026-11-30T21:26:47.027Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e17a",
+    "order": 1,
+    "code": "quest-talk-recorder-returned",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.027Z",
+    "mood": "neutral",
+    "speaker": "Teodoro Adeyemi-Kowal",
+    "text": "Stamped returned. I have never stamped anything returned that never left the desk. I find I do not mind, which is a feeling I will be writing down later.",
+    "updatedAt": "2026-11-30T21:26:47.027Z"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0de98683b31455460ba139",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "anecdote-receipt",
+      "type": "resource",
+      "description": "A stamped paper receipt issued by a defunct municipal tax-form Instance for every anecdote it accepts. The stamp is dated in a calendar that no longer exists, and the receipt is worth nothing outside the form.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreie2g6db6dy2avt5piif4ti2rlchr7ifdtlai4fb2727s2f3vk22ne",
+      "metadataCid": "bafkreifvtnwn6hmu6r5qb3p4a7kvudntgm5km7ps3f342uywniqiz7h5le"
+    }
+  },
+  "cid": "bafkreidvmrz25q62b5oytybrwrvocdol7zxq622actrcouf4e5bc4tovri",
+  "contentHash": "756473aec3da0f5d89e031b46ae10dcbfe6f0f6b4014e22750bc27422e4dd58a",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T21:24:22.683Z",
+  "updatedAt": "2026-11-30T21:26:49.659Z",
+  "__v": 0
+}

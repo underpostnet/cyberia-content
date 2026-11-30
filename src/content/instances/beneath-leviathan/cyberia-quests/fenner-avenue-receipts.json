@@ -1,0 +1,85 @@
+{
+  "sourceMapCode": "fenner-avenue-lot",
+  "sourceCellX": 28,
+  "sourceCellY": 36,
+  "code": "fenner-avenue-receipts",
+  "title": "Every Anecdote Has a Receipt",
+  "description": "On the flattened lot off Fenner Avenue, retired parking inspector Teodoro Adeyemi-Kowal will not tell a single story until each one is backed by a stamped receipt. He wants the flood, the fine that was never paid and the year the relay dish went up, all receipted in order. Ash raiders have started parking their carts in his painted bays, which he takes as a personal insult, and Ilse suspects he would sooner be written up than be forgotten.",
+  "prerequisiteCodes": [
+    "overdue-recorder"
+  ],
+  "unlocksQuestCodes": [
+    "form-house-annex"
+  ],
+  "steps": [
+    {
+      "id": "fenner-receipts-1-first-anecdote",
+      "description": "Sit in the ticket hut's shadow and hear the inspector's first anecdote, which he insists is not really an anecdote.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "retired-inspector",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb24b"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb24a"
+    },
+    {
+      "id": "fenner-receipts-2-stamp-anecdotes",
+      "description": "Bring three anecdote receipts to the lot so each story can be matched to its paper, flood included.",
+      "objectives": [
+        {
+          "type": "collect",
+          "itemId": "anecdote-receipt",
+          "quantity": 3,
+          "_id": "6b0dea1783b31455460bb24d"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb24c"
+    },
+    {
+      "id": "fenner-receipts-3-clear-bays",
+      "description": "Drive two ash raiders out of the painted bays so the inspector can finish his walk without being interrupted.",
+      "objectives": [
+        {
+          "type": "kill",
+          "itemId": "ash-raider",
+          "quantity": 2,
+          "_id": "6b0dea1783b31455460bb24f"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb24e"
+    },
+    {
+      "id": "fenner-receipts-4-return-to-lot",
+      "description": "Return to the lot and let Teodoro confirm that the receipts are in order, which takes longer than the anecdotes did.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "retired-inspector",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb251"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb250"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "anecdote-receipt",
+      "quantity": 2,
+      "_id": "6b0dea1783b31455460bb248"
+    },
+    {
+      "itemId": "coin",
+      "quantity": 60,
+      "_id": "6b0dea1783b31455460bb249"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e162",
+  "createdAt": "2026-11-30T21:26:47.011Z",
+  "updatedAt": "2026-11-30T21:27:10.412Z",
+  "__v": 0
+}

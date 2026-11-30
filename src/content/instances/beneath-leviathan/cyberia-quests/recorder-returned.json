@@ -1,0 +1,57 @@
+{
+  "sourceMapCode": "fenner-avenue-lot",
+  "sourceCellX": 57,
+  "sourceCellY": 5,
+  "code": "recorder-returned",
+  "title": "Returned in Good Condition",
+  "description": "With Teodoro's life story finally released, Ilse returns to the lending desk to settle the recorder's file once and for all. Sabeth Lumm wants the cracked recorder stamped as returned, a claim Ilse is not entirely sure she can honour, and the ferry crews have already collected their bets on the result. The inspector's story is safe for now. What remains to be seen is whether the notices stop.",
+  "prerequisiteCodes": [
+    "form-house-annex"
+  ],
+  "unlocksQuestCodes": [],
+  "steps": [
+    {
+      "id": "recorder-returned-1-read-story-back",
+      "description": "Hear the inspector read his own life story back, one anecdote at a time, with the receipts laid out on the bonnet of a tired cart.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "retired-inspector",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb269"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb268"
+    },
+    {
+      "id": "recorder-returned-2-return-recorder",
+      "description": "Carry the cracked recorder back to the lending desk and ask Sabeth to stamp it returned, even though it never left the historian's coat.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "lamp-clerk",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb26b"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb26a"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "coin",
+      "quantity": 150,
+      "_id": "6b0dea1783b31455460bb266"
+    },
+    {
+      "itemId": "oral-historian",
+      "quantity": 1,
+      "_id": "6b0dea1783b31455460bb267"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e166",
+  "createdAt": "2026-11-30T21:26:47.017Z",
+  "updatedAt": "2026-11-30T21:27:10.422Z",
+  "__v": 0
+}

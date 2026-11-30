@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0dea1752107f012397e172",
+    "order": 0,
+    "code": "quest-talk-fenner-avenue-receipts",
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.024Z",
+    "mood": "neutral",
+    "speaker": "Teodoro Adeyemi-Kowal",
+    "text": "That was not an anecdote. That was a preamble. Sit back down, the flood is next, and it has a receipt. I have it in the glovebox, which is where receipts belong.",
+    "updatedAt": "2026-11-30T21:26:47.024Z"
+  },
+  {
+    "_id": "6b0dea1752107f012397e173",
+    "code": "quest-talk-fenner-avenue-receipts",
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-11-30T21:26:47.024Z",
+    "mood": "happy",
+    "speaker": "Teodoro Adeyemi-Kowal",
+    "text": "Three anecdotes, three stamps, one dented cart in the bay where it should not be. Write that down properly, Ilse. Not in the margin. Properly.",
+    "updatedAt": "2026-11-30T21:26:47.024Z"
+  }
+]

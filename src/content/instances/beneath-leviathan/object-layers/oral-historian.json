@@ -1,0 +1,35 @@
+{
+  "_id": "6b0de98783b31455460ba13f",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "oral-historian",
+      "type": "skin",
+      "description": "A Mutagen oral historian in a patched dun field coat, a satchel over one shoulder and a pencil behind the ear. She has interviewed half the frontier and has the coffee stains to prove it.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 1,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreidn6xvxi7wpranbm6ptkxjws7yk3p6q247r6f636ewhcz5jki3gte",
+      "metadataCid": "bafkreibrmmu2zpgbcghopdpfovngd5zbfio6cy3wnhnddsez6hafj72wqq"
+    }
+  },
+  "cid": "bafkreig3qwfspwfk6xv2cybw3fpymscdv6r3kg67wpchh4q77wpanikqoq",
+  "contentHash": "db858b27d8aaf5eba16036d95f864843afa3b51bdfb3c473f21ffd9e06a15074",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T21:24:23.940Z",
+  "updatedAt": "2026-11-30T21:26:49.501Z",
+  "__v": 0
+}

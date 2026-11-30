@@ -1,0 +1,75 @@
+{
+  "sourceMapCode": "hollow-bazaar-lending-desk",
+  "sourceCellX": 40,
+  "sourceCellY": 24,
+  "code": "overdue-recorder",
+  "title": "Three Weeks Overdue",
+  "description": "Sabeth Lumm is certain the cracked recorder is a library book three weeks past due, and the bazaar's lending ledger agrees with her in a handwriting that is not hers. The missing volume was supposedly carried off by ash raiders who keep wandering into the ruins past the Overgrown City. Ilse needs the ledger back before the clerks stop sending notices, and the ferry crews have already placed bets on whether the raiders or the recorder will come home first.",
+  "prerequisiteCodes": [],
+  "unlocksQuestCodes": [
+    "fenner-avenue-receipts"
+  ],
+  "steps": [
+    {
+      "id": "overdue-recorder-1-accept-notice",
+      "description": "Accept the late notice at the lending desk and hear exactly how many weeks the recorder has been gone.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "lamp-clerk",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb261"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb260"
+    },
+    {
+      "id": "overdue-recorder-2-fetch-ledger",
+      "description": "Go into the Overgrown City and take back the ledger volume from the ash raiders who carried it off.",
+      "objectives": [
+        {
+          "type": "kill",
+          "itemId": "ash-raider",
+          "quantity": 3,
+          "_id": "6b0dea1783b31455460bb263"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb262"
+    },
+    {
+      "id": "overdue-recorder-3-return-ledger",
+      "description": "Return the recovered ledger to the lending desk and wait while Sabeth stamps it twice, once for each of her doubts.",
+      "objectives": [
+        {
+          "type": "talk",
+          "itemId": "lamp-clerk",
+          "quantity": 1,
+          "_id": "6b0dea1783b31455460bb265"
+        }
+      ],
+      "_id": "6b0dea1783b31455460bb264"
+    }
+  ],
+  "rewards": [
+    {
+      "itemId": "anecdote-receipt",
+      "quantity": 3,
+      "_id": "6b0dea1783b31455460bb25d"
+    },
+    {
+      "itemId": "coin",
+      "quantity": 40,
+      "_id": "6b0dea1783b31455460bb25e"
+    },
+    {
+      "itemId": "lamp-clerk",
+      "quantity": 1,
+      "_id": "6b0dea1783b31455460bb25f"
+    }
+  ],
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e165",
+  "createdAt": "2026-11-30T21:26:47.016Z",
+  "updatedAt": "2026-11-30T21:27:10.419Z",
+  "__v": 0
+}

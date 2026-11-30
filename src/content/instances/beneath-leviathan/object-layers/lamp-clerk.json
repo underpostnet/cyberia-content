@@ -1,0 +1,35 @@
+{
+  "_id": "6b0de99f83b31455460ba214",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "lamp-clerk",
+      "type": "skin",
+      "description": "A clerk of the Hollow Bazaar in a grey tabard over a rust-brown shirt, with a sodium lamp clipped to the belt and an index of overdue notices in one hand.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 1,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreigl7ad2dwb4d6tdyzgsyxab2e4actwwdhei32kqs72d7omxhlpdru",
+      "metadataCid": "bafkreie5rgx2ybc4tvkahb3zxmnkmahjt7uw5x46kvzsagqbfbdanvqi54"
+    }
+  },
+  "cid": "bafkreigqmlhwx5jsdgw2p6j3os35tk2hun5ealerkyuse2yk4a5ulzyi34",
+  "contentHash": "d062cf6bf53219ada7f93b74b7d9ab47a37a402c915629226b0ae03b45e708df",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T21:24:47.970Z",
+  "updatedAt": "2026-11-30T21:26:56.095Z",
+  "__v": 0
+}

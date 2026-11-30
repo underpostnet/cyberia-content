@@ -1,0 +1,102 @@
+{
+  "sourceMapCode": "tax-form-instance",
+  "sourceCellX": 54,
+  "sourceCellY": 11,
+  "code": "directive-architect-chile-equis-de",
+  "label": "Directive Architect of Chile equis de",
+  "dialogCode": "default-directive-architect",
+  "questDialogueCodes": [
+    {
+      "questCode": "form-house-annex",
+      "dialogCode": "quest-talk-form-house-annex",
+      "_id": "6b0dea1783b31455460bb277"
+    }
+  ],
+  "shopItems": [],
+  "craftRecipes": [
+    {
+      "outputItems": [
+        {
+          "itemId": "anecdote-receipt",
+          "qty": 2,
+          "_id": "6b0dea1783b31455460bb26d"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "rustbark-log",
+          "qty": 3,
+          "_id": "6b0dea1783b31455460bb26e"
+        }
+      ],
+      "craftTimeMs": 4000,
+      "fee": 1,
+      "_id": "6b0dea1783b31455460bb26c"
+    },
+    {
+      "outputItems": [
+        {
+          "itemId": "anecdote-receipt",
+          "qty": 5,
+          "_id": "6b0dea1783b31455460bb270"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "rustbark-log",
+          "qty": 6,
+          "_id": "6b0dea1783b31455460bb271"
+        },
+        {
+          "itemId": "scrap-alloy",
+          "qty": 1,
+          "_id": "6b0dea1783b31455460bb272"
+        }
+      ],
+      "craftTimeMs": 9000,
+      "fee": 2,
+      "_id": "6b0dea1783b31455460bb26f"
+    },
+    {
+      "outputItems": [
+        {
+          "itemId": "hatchet",
+          "qty": 1,
+          "_id": "6b0dea1783b31455460bb274"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "rustbark-log",
+          "qty": 2,
+          "_id": "6b0dea1783b31455460bb275"
+        },
+        {
+          "itemId": "scrap-alloy",
+          "qty": 1,
+          "_id": "6b0dea1783b31455460bb276"
+        }
+      ],
+      "craftTimeMs": 6000,
+      "fee": 2,
+      "_id": "6b0dea1783b31455460bb273"
+    }
+  ],
+  "storageSlots": 0,
+  "buybackItems": [],
+  "burnItems": [],
+  "market": {
+    "marketCode": "frontier-exchange",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e17b",
+  "createdAt": "2026-11-30T21:26:47.028Z",
+  "updatedAt": "2026-11-30T21:27:10.424Z",
+  "__v": 0
+}

@@ -1,0 +1,34 @@
+{
+  "sourceMapCode": "tax-form-instance",
+  "sourceCellX": 20,
+  "sourceCellY": 33,
+  "code": "directive-prime-chile-equis-de",
+  "label": "Directive Prime of Chile equis de",
+  "dialogCode": "default-directive-prime",
+  "questDialogueCodes": [
+    {
+      "questCode": "form-house-annex",
+      "dialogCode": "quest-talk-form-house-annex",
+      "_id": "6b0dea1783b31455460bb278"
+    }
+  ],
+  "shopItems": [],
+  "craftRecipes": [],
+  "storageSlots": 0,
+  "buybackItems": [],
+  "burnItems": [],
+  "market": {
+    "marketCode": "",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e17c",
+  "createdAt": "2026-11-30T21:26:47.031Z",
+  "updatedAt": "2026-11-30T21:27:10.427Z",
+  "__v": 0
+}

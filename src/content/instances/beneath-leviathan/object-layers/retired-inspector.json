@@ -1,0 +1,35 @@
+{
+  "_id": "6b0de99d83b31455460ba1f9",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "retired-inspector",
+      "type": "skin",
+      "description": "A retired municipal parking inspector in a grey uniform gone soft at the elbows, with a cap worn at a stubborn angle and a ticket book still tucked into the breast pocket.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreigxpxqrsbze3yigbqvfhu5ou64jq3gz2k2maakmvuxurx7zpq5buy",
+      "metadataCid": "bafkreieosiqsk2vjzmfpzt3h6ijxrhlbvfpqcjrbajj6wr7atdchdudidi"
+    }
+  },
+  "cid": "bafkreifsnbuh2ed7hac5bc3m5bebqfgxzyexpoik7j5feykxdfxd5ojrae",
+  "contentHash": "b268687d107f3805d08b6ce8481814d7ce0977b90afa7a526157196e3eb93101",
+  "createdBy": "system:map-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-30T21:24:45.967Z",
+  "updatedAt": "2026-11-30T21:26:54.359Z",
+  "__v": 0
+}

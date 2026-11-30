@@ -1,0 +1,46 @@
+{
+  "sourceMapCode": "fenner-avenue-lot",
+  "sourceCellX": 28,
+  "sourceCellY": 36,
+  "code": "teodoro-adeyemi-kowal-chile-equis-de",
+  "label": "Teodoro Adeyemi-Kowal of Chile equis de",
+  "dialogCode": "default-retired-inspector",
+  "questDialogueCodes": [
+    {
+      "questCode": "fenner-avenue-receipts",
+      "dialogCode": "quest-talk-fenner-avenue-receipts",
+      "_id": "6b0dea1783b31455460bb27f"
+    },
+    {
+      "questCode": "flood-receipt-run",
+      "dialogCode": "quest-talk-flood-receipt-run",
+      "_id": "6b0dea1783b31455460bb280"
+    },
+    {
+      "questCode": "recorder-returned",
+      "dialogCode": "quest-talk-recorder-returned",
+      "_id": "6b0dea1783b31455460bb281"
+    }
+  ],
+  "shopItems": [],
+  "craftRecipes": [],
+  "storageSlots": 0,
+  "buybackItems": [],
+  "burnItems": [
+    "hatchet"
+  ],
+  "market": {
+    "marketCode": "",
+    "selection": "policy",
+    "itemIds": [],
+    "listingModes": [
+      "fixed",
+      "auction"
+    ]
+  },
+  "revision": 2,
+  "_id": "6b0dea1752107f012397e17f",
+  "createdAt": "2026-11-30T21:26:47.034Z",
+  "updatedAt": "2026-11-30T21:27:10.433Z",
+  "__v": 0
+}
