@@ -236,10 +236,12 @@ normalize → validate → src/content/sagas/<saga-code>.json
 The composition stage reads a compact index of the foundation. Each later stage reads the full
 definitions of what the saga uses. The model follows these rules, and normalization enforces them:
 
-- Reuse a foundation definition by its exact id. Never define a duplicate.
+- Reuse a foundation definition by its exact id. Never define a duplicate. An id without a kind takes the
+  kind of its field when the field takes one kind.
 - Never define a region, biome, faction, origin or material.
 - Use only the skill handlers of the runtime contract.
 - Write no coordinates, cells, grids, portal endpoints, pixels, frames, atlases or CIDs.
+- Locate a definition in a region or a biome. A location that names a map becomes the biome of that map.
 
 An invalid package is written for a human to fix. The command then fails with its findings.
 
@@ -345,7 +347,8 @@ of every family, its `CyberiaSaga` record and the shell of its instance.
 
 A saga may use a definition of another saga by its id, as it uses a foundation one. It never
 defines it again: the saga that defines it compiles its documents. An id or an item label belongs to
-one source only.
+one source only: a new definition that repeats the item label of another source is that
+definition.
 
 A place is a map the saga uses and another source defines. The `CyberiaSaga` record names its own
 maps in `mapCodes` and its places in `placeCodes`. The source that defines a place stays its owner:

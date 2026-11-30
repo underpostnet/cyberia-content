@@ -191,6 +191,49 @@ describe('saga package normalization', () => {
     expect(byId.get('quest.third-watch').prerequisites).toEqual(['quest.second-watch', 'quest.raider-toll']);
   });
 
+  it('names the biome of each map a location names', () => {
+    const raw = rawPackage();
+    raw.definitions.find(({ id }) => id === 'quest.last-signal').locations = [
+      'biome.ash-wastes',
+      'map.relay-camp',
+      'map.frontier-outpost',
+    ];
+    const pkg = normalizePackage(raw, { registry });
+    expect(pkg.definitions.find(({ id }) => id === 'quest.last-signal').locations).toEqual([
+      'biome.ash-wastes',
+      registry.definitions.get('map.frontier-outpost').biome,
+    ]);
+    expect(validatePackage(pkg, registry)).toEqual([]);
+  });
+
+  it('gives an id without a kind the one kind its field takes', () => {
+    const raw = rawPackage();
+    const quest = raw.definitions.find(({ id }) => id === 'quest.last-signal');
+    quest.factions = ['atlas-confederation'];
+    quest.locations = ['ash-wastes'];
+    const normalized = normalizePackage(raw, { registry }).definitions.find(({ id }) => id === 'quest.last-signal');
+    expect(normalized.factions).toEqual(['faction.atlas-confederation']);
+    expect(normalized.locations).toEqual(['ash-wastes']);
+  });
+
+  it('names the registry definition whose item label a new definition repeats', () => {
+    const raw = rawPackage();
+    const node = { name: 'Ash Planter', description: 'A potted tree.', role: 'A timber node.', artBrief: brief };
+    raw.definitions.push(
+      {
+        ...node,
+        id: 'tree.ash-planter',
+        harvest: { depleted: 'vegetation.rustbark-stump', yields: 'resource.rustbark-log' },
+      },
+      { ...node, id: 'vegetation.rustbark-stump', name: 'Rustbark Stump' },
+    );
+    const pkg = normalizePackage(raw, { registry });
+    expect(pkg.definitions.map(({ id }) => id)).not.toContain('vegetation.rustbark-stump');
+    expect(pkg.definitions.find(({ id }) => id === 'tree.ash-planter').harvest.depleted).toBe('tree.rustbark-stump');
+    expect(pkg.references).toContain('tree.rustbark-stump');
+    expect(validatePackage(pkg, registry).filter(({ message }) => message.includes('item label'))).toEqual([]);
+  });
+
   it('drops a reference that names a kind alone', () => {
     const raw = rawPackage();
     raw.definitions[0].artBrief = { ...brief, matches: ['relic', 'Weapon.Ash Repeater'] };

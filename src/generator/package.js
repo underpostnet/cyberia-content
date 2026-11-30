@@ -47,13 +47,22 @@ const text = (value) => (typeof value === 'string' ? value.trim() : '');
 const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonEmpty = (list) => (list.length > 0 ? list : undefined);
 
-/** A definition id as `<kind>.<slug>`, whatever case or spacing the model used; a kind alone names nothing. */
-const normalizeRef = (value) => {
+/**
+ * A definition id as `<kind>.<slug>`, whatever case or spacing the model used; a kind alone names nothing,
+ * a slug alone takes the kind of a field that takes one kind, and an item label of `labels` names the
+ * definition that holds it: one label is one item.
+ */
+const normalizeRef = (value, { kinds = [], labels } = {}) => {
   const raw = text(value).toLowerCase();
   const kind = kindOf(raw);
-  if (!KINDS[kind]) return raw || undefined;
+  if (!KINDS[kind])
+    return kinds.length === 1 && raw && !raw.includes('.')
+      ? normalizeRef(`${kinds[0]}.${raw}`, { labels })
+      : raw || undefined;
   const slug = slugify(slugOf(raw));
-  return slug ? `${kind}.${slug}` : undefined;
+  if (!slug) return undefined;
+  const id = `${kind}.${slug}`;
+  return (isLabeled(id) && labels?.get(slug)) || id;
 };
 
 const normalizeObjectLayer = (layer, kind) => {
@@ -66,8 +75,8 @@ const normalizeObjectLayer = (layer, kind) => {
   };
 };
 
-/** A value repaired to its field spec, or undefined when nothing of it survives. */
-function normalizeValue(spec, value, kind) {
+/** A value repaired to its field spec, or undefined when nothing of it survives. `scope`: `{ kind, labels }`. */
+function normalizeValue(spec, value, scope) {
   if (value === undefined || value === null) return undefined;
   switch (spec.type) {
     case 'string':
@@ -89,29 +98,35 @@ function normalizeValue(spec, value, kind) {
       return Number.isFinite(number) ? Math.min(spec.max, Math.max(spec.min, number)) : undefined;
     }
     case 'ref':
-      return normalizeRef(value);
+      return normalizeRef(value, { kinds: spec.kinds, labels: scope.labels });
     case 'refs':
-      return nonEmpty([...new Set(asArray(value).map(normalizeRef).filter(Boolean))]);
+      return nonEmpty([
+        ...new Set(
+          asArray(value)
+            .map((id) => normalizeRef(id, { kinds: spec.kinds, labels: scope.labels }))
+            .filter(Boolean),
+        ),
+      ]);
     case 'object':
-      return normalizeFields(spec.fields, value, kind);
+      return normalizeFields(spec.fields, value, scope);
     case 'list':
       return nonEmpty(
         asArray(value)
-          .map((entry) => normalizeValue(spec.of, entry, kind))
+          .map((entry) => normalizeValue(spec.of, entry, scope))
           .filter((entry) => entry !== undefined),
       );
     case 'objectLayer':
-      return normalizeObjectLayer(value, kind);
+      return normalizeObjectLayer(value, scope.kind);
     default:
       return undefined;
   }
 }
 
 /** The declared fields of an object, each one repaired; undefined when none survives. */
-function normalizeFields(fields, value, kind) {
+function normalizeFields(fields, value, scope) {
   if (!isPlainObject(value)) return undefined;
   const entries = Object.entries(fields)
-    .map(([key, spec]) => [key, normalizeValue(spec, value[key], kind)])
+    .map(([key, spec]) => [key, normalizeValue(spec, value[key], scope)])
     .filter(([, entry]) => entry !== undefined);
   return entries.length > 0 ? Object.fromEntries(entries) : undefined;
 }
@@ -119,13 +134,14 @@ function normalizeFields(fields, value, kind) {
 /**
  * One generated definition with only the fields its kind declares, each one repaired to its spec.
  * @param {Object} raw
+ * @param {Map<string,string>} [labels] - The item labels of the registry, each with the id that holds it.
  * @returns {Object|null} Null for an unknown kind, or a kind only the foundation defines.
  */
-function normalizeDefinition(raw) {
-  const id = normalizeRef(raw?.id);
+function normalizeDefinition(raw, labels) {
+  const id = normalizeRef(raw?.id, { labels });
   const kind = kindOf(id);
   if (!KINDS[kind] || FOUNDATION_KINDS.includes(kind)) return null;
-  const definition = { ...normalizeFields({ ...COMMON_FIELDS, ...KINDS[kind].fields }, raw, kind), id };
+  const definition = { ...normalizeFields({ ...COMMON_FIELDS, ...KINDS[kind].fields }, raw, { kind, labels }), id };
   if (isLabeled(id)) definition.objectLayer ??= normalizeObjectLayer({}, kind);
   return definition;
 }
@@ -151,6 +167,13 @@ export const stageDefinitions = (answer, { kinds, existing }) =>
     const id = normalizeRef(entry?.id);
     return existing.has(id) || kinds.includes(kindOf(id));
   });
+
+/** A location that names a map names the biome of that map: a map is a place of one biome. */
+function locateMapsByBiome(definitions, registry) {
+  const biomeOf = (id) => kindOf(id) === 'map' && (definitions.get(id) ?? registry.definitions.get(id))?.biome;
+  for (const definition of definitions.values())
+    if (definition.locations) definition.locations = [...new Set(definition.locations.map((id) => biomeOf(id) || id))];
+}
 
 /**
  * Makes each interaction of a saga complete: a map places an entity once, a greeting speaks for a
@@ -206,8 +229,9 @@ function completeInteractions(definitions, { registry, saga }) {
  * Normalize raw stage output, or a package file, into a package.
  *
  * Deterministic and idempotent. Only declared fields survive, so no spatial or render key can. A
- * definition that repeats an id of the registry is a reference, not a new definition. A repeated saga
- * id adds only the fields the earlier definition lacks. `references` is the set of registry ids the
+ * definition that repeats an id or an item label of the registry is a reference to that registry
+ * definition, not a new definition, and so is each id that names it. A repeated saga id adds only the
+ * fields the earlier definition lacks. `references` is the set of registry ids the
  * definitions name; `places` the map ids of other sources the saga plays on, absent when none. A
  * package keeps the foundation version it was composed against.
  *
@@ -225,13 +249,15 @@ export function normalizePackage(raw, { registry, theme = '' }) {
   };
   saga.name ||= saga.code;
 
+  const labels = new Map([...registry.definitions.keys()].filter(isLabeled).map((id) => [slugOf(id), id]));
   const definitions = new Map();
   for (const entry of asArray(raw?.definitions)) {
-    const definition = normalizeDefinition(entry);
+    const definition = normalizeDefinition(entry, labels);
     if (!definition || registry.definitions.has(definition.id)) continue;
     const earlier = definitions.get(definition.id);
     definitions.set(definition.id, earlier ? normalizeDefinition({ ...definition, ...earlier }) : definition);
   }
+  locateMapsByBiome(definitions, registry);
   completeInteractions(definitions, { registry, saga });
 
   const sorted = [...definitions.values()].sort((a, b) => a.id.localeCompare(b.id));
@@ -239,7 +265,15 @@ export function normalizePackage(raw, { registry, theme = '' }) {
     schemaVersion: PACKAGE_SCHEMA_VERSION,
     saga,
     references: [...referencesOf(sorted)].filter((id) => registry.definitions.has(id)).sort(),
-    places: nonEmpty([...new Set(asArray(raw?.places).map(normalizeRef).filter(Boolean))].sort()),
+    places: nonEmpty(
+      [
+        ...new Set(
+          asArray(raw?.places)
+            .map((id) => normalizeRef(id))
+            .filter(Boolean),
+        ),
+      ].sort(),
+    ),
     definitions: sorted,
   };
 }
