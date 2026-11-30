@@ -3,7 +3,6 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import {
-  CONTENT_VERSION,
   ContentError,
   createRegistry,
   definitionsOfKind,
@@ -25,9 +24,8 @@ describe('the foundation', () => {
     definitionsOfKind(registry, 'map').flatMap(({ composition }) => composition.map(({ entity }) => entity)),
   );
 
-  it('validates with no finding, at the package version', () => {
+  it('validates with no finding', () => {
     expect(foundationFindings(readFoundation())).toEqual([]);
-    expect(registry.contentVersion).toBe(CONTENT_VERSION);
   });
 
   it('names only item types of the runtime contract', () => {
@@ -156,7 +154,7 @@ describe('definition validation', () => {
           { item: 'resource.log', buyback: true, buybackPayout: 2 },
           { item: 'resource.log', trade: false },
           { item: 'weapon.gun', burn: false, salvage: [{ item: 'resource.log', quantity: 1 }] },
-          { item: 'currency.chit', trade: false },
+          { item: 'currency.coin', trade: false },
         ],
       }),
     ]);
@@ -165,7 +163,7 @@ describe('definition validation', () => {
     expect(findings).toContain('economy.frontier: weapon.gun salvages without a burn');
     expect(findings).toContain('economy.frontier: currency.maxBalance is below a spawn wallet');
     expect(findings).toContain(
-      `economy.frontier: items[3].item must name a ${KINDS.economy.fields.items.of.fields.item.kinds.join(' | ')}, not currency.chit`,
+      `economy.frontier: items[3].item must name a ${KINDS.economy.fields.items.of.fields.item.kinds.join(' | ')}, not currency.coin`,
     );
   });
 
@@ -218,12 +216,12 @@ describe('definition validation', () => {
     const findings = findingsOf([
       ...definitions,
       { ...definitions[2] },
-      common('skin.runner', { name: 'walker', artBrief: brief, objectLayer: layer('skin', { effect: 1 }, true) }),
-      common('resource.chit', { artBrief: brief, objectLayer: layer('resource') }),
+      common('skin.runner', { name: 'walker', artBrief: brief, objectLayer: layer('skin', { effect: 1 }) }),
+      common('resource.coin', { artBrief: brief, objectLayer: layer('resource') }),
     ]);
     expect(findings).toContain('skin.walker: id is already used by skin.walker');
     expect(findings).toContain('skin.runner: name is already used by skin.walker');
-    expect(findings).toContain('resource.chit: item label is already used by currency.chit');
+    expect(findings).toContain('resource.coin: item label is already used by currency.coin');
   });
 
   it('checks references resolve to a definition of an allowed kind', () => {
@@ -242,14 +240,14 @@ describe('definition validation', () => {
     expect(findings).toContain('character.ghost: loadout names unknown definition skin.missing');
     expect(findings).toContain('map.nowhere: biome must name a biome, not region.home');
     expect(findings).toContain(
-      'map.nowhere: composition[0].entity must name a character | floor | tree | vegetation | rock | prop | structure | ruin | portal, not resource.log',
+      'map.nowhere: resource.log stands in the world only as a node: give it a harvest with its depleted state and yield',
     );
   });
 
   it('keeps a character to one skin, one item per type, and what its entity type holds', () => {
     const findings = findingsOf([
       ...minimalDefinitions(),
-      common('armor.vest', { artBrief: brief, objectLayer: layer('breastplate', { resistance: 5 }, true) }),
+      common('armor.vest', { artBrief: brief, objectLayer: layer('breastplate', { resistance: 5 }) }),
       common('character.twin', {
         archetype: 'archetype',
         voice: 'Two.',
@@ -298,7 +296,7 @@ describe('definition validation', () => {
         'character.packed',
         ores.map(({ id }) => id),
       ),
-      player('character.light', [...ores.slice(1).map(({ id }) => id), 'currency.chit']),
+      player('character.light', [...ores.slice(1).map(({ id }) => id), 'currency.coin']),
     ]);
     expect(findings).toContain(
       `character.packed: a player spawns with ${base + 1} stacks; its level-1 bag opens ${base}`,
@@ -317,7 +315,7 @@ describe('definition validation', () => {
       common('weapon.dosed', {
         artBrief: brief,
         abilities: ['ability.weapon-dose'],
-        objectLayer: layer('weapon', { effect: 5 }, true),
+        objectLayer: layer('weapon', { effect: 5 }),
       }),
     ]);
     expect(findings).toContain(
@@ -372,8 +370,56 @@ describe('definition validation', () => {
         objectLayer: layer('obstacle'),
       }),
     ]);
-    expect(findings).toContain('rock.boulder: a harvestable definition materializes as a resource');
+    expect(findings).toContain(
+      'rock.boulder: a harvestable definition materializes as a resource, or is an obstacle with behavior destructible',
+    );
+    expect(findings).toContain(
+      'rock.boulder: harvest.depleted must materialize as an obstacle, as the definition it depletes',
+    );
     expect(findings).toContain('rock.boulder: harvest.depleted must not be harvestable itself');
+  });
+
+  it('places a resource node and a destructible obstacle, each with its depleted state and yield', () => {
+    const resource = (id, harvest) =>
+      common(id, {
+        locations: ['biome.meadow'],
+        artBrief: brief,
+        objectLayer: layer('resource'),
+        ...(harvest && { harvest }),
+      });
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      resource('resource.sap-vial', { depleted: 'resource.sap-vial-empty', yields: 'resource.sap-vial' }),
+      resource('resource.sap-vial-empty'),
+      common('rock.cairn', {
+        locations: ['biome.meadow'],
+        artBrief: brief,
+        behavior: 'destructible',
+        harvest: { depleted: 'rock.cairn-rubble', yields: 'resource.log' },
+        objectLayer: layer('obstacle'),
+      }),
+      common('rock.cairn-rubble', { locations: ['biome.meadow'], artBrief: brief, objectLayer: layer('obstacle') }),
+      common('rock.roof-slab', {
+        locations: ['biome.meadow'],
+        artBrief: brief,
+        behavior: 'overhead-occlusion',
+        objectLayer: layer('obstacle'),
+      }),
+      common('map.glade', {
+        biome: 'biome.meadow',
+        composition: [
+          { entity: 'resource.sap-vial', count: 3 },
+          { entity: 'rock.cairn', count: 2 },
+          { entity: 'resource.sap-vial-empty', count: 1 },
+        ],
+      }),
+    ]);
+    expect(findings.filter((finding) => /sap-vial|cairn/.test(finding))).toEqual([
+      'map.glade: resource.sap-vial-empty stands in the world only as a node: give it a harvest with its depleted state and yield',
+    ]);
+    expect(findings).toContain(
+      'rock.roof-slab: behavior overhead-occlusion does not run on an obstacle: it takes destructible',
+    );
   });
 
   it('composes a map of entities its biome holds, each once', () => {
@@ -468,7 +514,7 @@ describe('definition validation', () => {
     manifest.baseline.entities.coin = 'floor.grass';
     const definitions = [
       ...minimalDefinitions(),
-      common('armor.vest', { artBrief: brief, objectLayer: layer('breastplate', { resistance: 5 }, true) }),
+      common('armor.vest', { artBrief: brief, objectLayer: layer('breastplate', { resistance: 5 }) }),
       common('character.guard', {
         archetype: 'archetype',
         voice: 'Stern.',
@@ -481,6 +527,157 @@ describe('definition validation', () => {
       'baseline.entities.bot: character.guard carries an item type a bot cannot hold',
       'baseline.entities.coin: floor.grass carries an item type a coin cannot hold',
     ]);
+  });
+
+  it('sets activable from the item type: an entity wears a skin, a breastplate and a weapon, nothing else', () => {
+    const item = (id, itemType, activable, stats = {}) =>
+      common(id, { artBrief: brief, objectLayer: { ...layer(itemType, stats), activable } });
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      item('armor.plate', 'breastplate', false, { resistance: 5 }),
+      item('resource.ore', 'resource', true),
+      item('projectile.spark', 'skill', true, { range: 5 }),
+      item('armor.vest', 'breastplate', true, { resistance: 5 }),
+    ]);
+    expect(findings).toContain('armor.plate: objectLayer.activable must be true: an entity wears a breastplate');
+    expect(findings).toContain('resource.ore: objectLayer.activable must be false: an entity never wears a resource');
+    expect(findings).toContain('projectile.spark: objectLayer.activable must be false: an entity never wears a skill');
+    expect(findings.some((finding) => finding.startsWith('armor.vest'))).toBe(false);
+  });
+
+  it('runs a manual skill only from an item an entity wears', () => {
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      common('tool.zapper', { artBrief: brief, abilities: ['ability.shot'], objectLayer: layer('resource') }),
+    ]);
+    expect(findings).toContain(
+      'tool.zapper: ability.shot is a manual skill: it runs only from an item an entity wears, never from a resource',
+    );
+  });
+
+  it('drops, carries, rewards, collects and trades only an item a player holds', () => {
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      common('vegetation.knot', { locations: ['biome.meadow'], artBrief: brief, objectLayer: layer('obstacle') }),
+      common('consumable.gel', { artBrief: brief, objectLayer: layer('consumable', { resistance: 10 }) }),
+      common('character.brute', {
+        locations: ['biome.meadow'],
+        archetype: 'archetype',
+        voice: 'Loud.',
+        loadout: ['skin.shards', 'weapon.gun'],
+        carries: ['vegetation.knot'],
+        entity: {
+          type: 'bot',
+          behavior: 'hostile',
+          drops: [
+            { item: 'vegetation.knot', chance: 0.5 },
+            { item: 'consumable.gel', chance: 0.5 },
+          ],
+        },
+      }),
+      common('quest.knots', {
+        provider: 'character.walker',
+        steps: [{ id: 'gather', objectives: [{ type: 'collect', target: 'vegetation.knot', quantity: 1 }] }],
+        rewards: [{ item: 'projectile.bolt', quantity: 1 }],
+      }),
+      common('action.knot-shop', {
+        provider: 'character.walker',
+        shop: [{ item: 'vegetation.knot', price: 'currency.coin', quantity: 1 }],
+      }),
+    ]);
+    const held = 'a player holds only skin, breastplate, weapon, resource, consumable, coin';
+    const stacks = 'a player holds only skin, breastplate, weapon, resource, consumable';
+    expect(findings).toContain(`character.brute: entity.drops[0].item names vegetation.knot, an obstacle: ${held}`);
+    expect(findings).toContain(`character.brute: carries names vegetation.knot, an obstacle: ${held}`);
+    expect(findings).toContain(`quest.knots: collect names vegetation.knot, an obstacle: ${stacks}`);
+    expect(findings).toContain(`quest.knots: rewards[0].item names projectile.bolt, a skill: ${held}`);
+    expect(findings).toContain(`action.knot-shop: shop[0].item names vegetation.knot, an obstacle: ${stacks}`);
+    expect(findings.some((finding) => finding.includes('consumable.gel'))).toBe(false);
+  });
+
+  it('moves the wallet coin only as a drop, a carried wallet, a reward and a price', () => {
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      common('resource.card', { artBrief: brief, objectLayer: layer('resource') }),
+      common('quest.coins', {
+        provider: 'character.walker',
+        steps: [{ id: 'save', objectives: [{ type: 'collect', target: 'currency.coin', quantity: 5 }] }],
+        rewards: [{ item: 'currency.coin', quantity: 5 }],
+      }),
+      common('action.mint', {
+        provider: 'character.walker',
+        shop: [{ item: 'currency.coin', price: 'resource.card', quantity: 1 }],
+        recipes: [
+          { outputs: [{ item: 'currency.coin', quantity: 1 }], ingredients: [{ item: 'resource.card', quantity: 1 }] },
+        ],
+      }),
+    ]);
+    const wallet = (field) =>
+      `${field} names currency.coin, the wallet coin: it takes an item stack (skin, breastplate, weapon, resource, consumable); coins move as a price, a fee or a reward`;
+    expect(findings).toContain(`quest.coins: ${wallet('collect')}`);
+    expect(findings).toContain(`action.mint: ${wallet('shop[0].item')}`);
+    expect(findings).toContain(`action.mint: ${wallet('recipes[0].outputs[0].item')}`);
+    expect(findings.some((finding) => finding.includes('rewards[0]') || finding.includes('.price'))).toBe(false);
+  });
+
+  it('prices a shop line in the coin, or in an item a player holds as a barter, never in the item it sells', () => {
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      common('resource.card', { artBrief: brief, objectLayer: layer('resource') }),
+      common('action.card-hall', {
+        provider: 'character.walker',
+        shop: [
+          { item: 'weapon.gun', price: 'resource.card', quantity: 3 },
+          { item: 'resource.card', price: 'currency.coin', quantity: 2 },
+          { item: 'weapon.gun', price: 'projectile.bolt', quantity: 1 },
+          { item: 'resource.card', price: 'resource.card', quantity: 1 },
+        ],
+      }),
+    ]);
+    expect(findings.filter((finding) => finding.startsWith('action.card-hall'))).toEqual([
+      'action.card-hall: shop[2].price names projectile.bolt, a skill: a player holds only skin, breastplate, weapon, resource, consumable, coin',
+      'action.card-hall: shop[3] sells resource.card for itself',
+    ]);
+  });
+
+  it('holds one currency, the wallet coin: an item of exchange is an ordinary item', () => {
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      common('currency.card', { artBrief: brief, objectLayer: layer('coin') }),
+      common('resource.shell', { artBrief: brief, objectLayer: layer('coin') }),
+    ]);
+    expect(findings).toContain(
+      'currency.card: only currency.coin, the wallet coin, is a currency: define currency.card as an ordinary item, such as resource.card, and price shop lines in it',
+    );
+    expect(findings).toContain('resource.shell: objectLayer.itemType must be one of: resource');
+  });
+
+  it('arms a hostile bot: it wears a weapon, and an item it wears fires at a direction', () => {
+    const brute = (id, loadout) =>
+      common(id, {
+        locations: ['biome.meadow'],
+        archetype: 'archetype',
+        voice: 'Loud.',
+        loadout,
+        entity: { type: 'bot', behavior: 'hostile' },
+      });
+    const findings = findingsOf([
+      ...minimalDefinitions(),
+      common('ability.echo', { logicEventId: 'doppelganger' }),
+      common('weapon.mirror', {
+        artBrief: brief,
+        abilities: ['ability.echo'],
+        objectLayer: layer('weapon', { effect: 5 }),
+      }),
+      brute('character.unarmed', ['skin.shards']),
+      brute('character.mirrored', ['skin.shards', 'weapon.mirror']),
+      brute('character.armed', ['skin.shards', 'weapon.gun']),
+    ]);
+    expect(findings).toContain('character.unarmed: a hostile bot wears a weapon: its loadout names none');
+    expect(findings).toContain(
+      'character.mirrored: a hostile bot attacks with a manual skill that aims at a direction: no item of its loadout has one',
+    );
+    expect(findings.some((finding) => finding.startsWith('character.armed'))).toBe(false);
   });
 
   it('keeps a consumable to a heal of its resistance, of its own type, with one known pickup behavior', () => {
@@ -530,7 +727,7 @@ describe('extending the foundation', () => {
 
   it('adds new definitions and leaves the base unchanged', () => {
     const extended = extendRegistry(base, [
-      common('weapon.axe', { artBrief: brief, objectLayer: layer('weapon', { effect: 6 }, true) }),
+      common('weapon.axe', { artBrief: brief, objectLayer: layer('weapon', { effect: 6 }) }),
     ]);
     expect(extended.byItemId.get('axe').id).toBe('weapon.axe');
     expect(base.byItemId.has('axe')).toBe(false);
@@ -538,7 +735,7 @@ describe('extending the foundation', () => {
 
   it('refuses a definition that duplicates a foundation label', () => {
     expect(() =>
-      extendRegistry(base, [common('armor.gun', { artBrief: brief, objectLayer: layer('breastplate', {}, true) })]),
+      extendRegistry(base, [common('armor.gun', { artBrief: brief, objectLayer: layer('breastplate', {}) })]),
     ).toThrow(ContentError);
   });
 });

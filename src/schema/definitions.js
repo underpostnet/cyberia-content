@@ -2,9 +2,9 @@
  * Schema of the content definitions: the kinds, their fields and the references between them.
  *
  * A definition id is `<kind>.<slug>`; its file is `<category>/<id>.json`. A labeled kind
- * materializes as one Object Layer item whose label is its slug. An entity kind is what a map
- * places, and each one has entity-type defaults. Every field is functional content or its meaning:
- * render and placement are authored in Studio, never here.
+ * materializes as one Object Layer item whose label is its slug. A definition that stands in the
+ * world ({@link standsInWorld}) is what a map places, and each one has an entity-type default. Every
+ * field is functional content or its meaning: render and placement are authored in Studio, never here.
  *
  * @module src/schema/definitions.js
  */
@@ -117,14 +117,20 @@ export const ENVIRONMENT_KINDS = Object.freeze([
 /** Kinds that materialize as an Object Layer item. */
 export const LABELED_KINDS = Object.freeze([...ENVIRONMENT_KINDS, ...ITEM_KINDS]);
 
-/** Kinds a map places. */
-export const ENTITY_KINDS = Object.freeze(['character', ...ENVIRONMENT_KINDS]);
+/** Kinds whose `harvest` names a depleted state and a yield: a resource with one is a node in the world. */
+export const HARVESTABLE_KINDS = Object.freeze(['tree', 'vegetation', 'rock', 'resource']);
 
-/** Kinds whose `harvest` names a depleted state and a yield. */
-export const HARVESTABLE_KINDS = Object.freeze(['tree', 'vegetation', 'rock']);
+/** Kinds a map places: a resource only as a node, with `harvest`. */
+export const ENTITY_KINDS = Object.freeze(['character', ...ENVIRONMENT_KINDS, 'resource']);
 
 /** Kinds only the foundation defines: the world a saga is set in, and the economies and markets worlds share. */
 export const FOUNDATION_KINDS = Object.freeze(['region', 'biome', 'faction', 'origin', 'material', 'economy', 'market']);
+
+/**
+ * Kinds the system owns: a currency is the wallet coin, which the foundation defines once. A saga
+ * names it and never defines one: an item of exchange is an ordinary item, such as a resource.
+ */
+export const SYSTEM_KINDS = Object.freeze(['currency']);
 
 const string = (required = true) => ({ type: 'string', required });
 const strings = (required = false) => ({ type: 'strings', required });
@@ -184,11 +190,17 @@ const OBJECT_LAYER_FIELDS = Object.freeze({
   materials: refs(['material']),
 });
 
-const environment = (itemTypes, extra = {}) => ({
-  category: 'environment',
-  itemTypes,
-  fields: { ...OBJECT_LAYER_FIELDS, ...extra },
-});
+/** The behaviors an entity of one of the item types runs, from the runtime contract. */
+const behaviorsOf = (itemTypes) => itemTypes.flatMap((itemType) => CONTRACT.entityBehaviors[itemType] ?? []);
+
+const environment = (itemTypes, extra = {}) => {
+  const behaviors = behaviorsOf(itemTypes);
+  return {
+    category: 'environment',
+    itemTypes,
+    fields: { ...OBJECT_LAYER_FIELDS, ...(behaviors.length > 0 && { behavior: oneOf(behaviors, false) }), ...extra },
+  };
+};
 
 const item = (itemTypes, extra = {}) => ({
   category: 'items',
@@ -257,8 +269,8 @@ export const KINDS = Object.freeze({
   skin: item(['skin']),
   projectile: item(['skill']),
   currency: item(['coin'], abilities),
-  resource: item(['resource']),
-  consumable: item(['consumable'], { ...abilities, loot: oneOf(CONTRACT.lootBehaviors, false) }),
+  resource: item(['resource'], harvest),
+  consumable: item(['consumable'], { ...abilities, loot: oneOf(CONTRACT.entityBehaviors.loot, false) }),
   relic: item(['resource'], abilities),
   technology: item(['resource'], abilities),
   implant: item(['resource'], abilities),
@@ -273,7 +285,7 @@ export const KINDS = Object.freeze({
       entity: object(
         {
           type: oneOf(ENTITY_TYPES),
-          behavior: oneOf(CONTRACT.entityBehaviors, false),
+          behavior: oneOf(CONTRACT.entityBehaviors.bot, false),
           level: integer(1),
           maxLife: number(0),
           lifeRegen: number(0),
@@ -334,9 +346,8 @@ export const KINDS = Object.freeze({
     category: 'actions',
     fields: {
       provider: ref(['character'], true),
-      shop: list(
-        object({ item: ref(LABELED_KINDS, true), price: ref(['currency'], true), quantity: integer(0, true) }),
-      ),
+      // One unit of `item` costs `quantity` of `price`: the wallet coin, or an item a player holds as a barter.
+      shop: list(object({ item: ref(LABELED_KINDS, true), price: ref(ITEM_KINDS, true), quantity: integer(0, true) })),
       recipes: list(
         object({
           outputs: stack(true),
@@ -409,6 +420,10 @@ export const slugOf = (id) => String(id ?? '').slice(kindOf(id).length + 1);
 
 /** Whether a definition id materializes as an Object Layer item. */
 export const isLabeled = (id) => LABELED_KINDS.includes(kindOf(id));
+
+/** Whether a definition stands in the world: a character, an environment definition, or a resource node. */
+export const standsInWorld = ({ id, harvest }) =>
+  ENTITY_KINDS.includes(kindOf(id)) && (kindOf(id) !== 'resource' || Boolean(harvest));
 
 /** Every definition id a value names through its field spec, with the dotted field that names it. */
 const refsIn = (spec, value, field) => {

@@ -14,6 +14,30 @@
     "static",
     "consumable"
   ],
+  "wearableItemTypes": [
+    "skin",
+    "breastplate",
+    "weapon"
+  ],
+  "carriedItemTypes": [
+    "skin",
+    "breastplate",
+    "weapon",
+    "resource",
+    "consumable"
+  ],
+  "heldItemTypes": [
+    "skin",
+    "breastplate",
+    "weapon",
+    "resource",
+    "consumable",
+    "coin"
+  ],
+  "wallet": {
+    "itemId": "coin",
+    "itemType": "coin"
+  },
   "entityItemTypes": {
     "player": [
       "skin",
@@ -57,15 +81,23 @@
       "consumable"
     ]
   },
-  "entityBehaviors": [
-    "passive",
-    "hostile",
-    "provider",
-    "provider-static"
-  ],
-  "lootBehaviors": [
-    "consume-on-pickup-heal"
-  ],
+  "entityBehaviors": {
+    "bot": [
+      "passive",
+      "hostile",
+      "provider",
+      "provider-static"
+    ],
+    "obstacle": [
+      "destructible"
+    ],
+    "foreground": [
+      "overhead-occlusion"
+    ],
+    "loot": [
+      "consume-on-pickup-heal"
+    ]
+  },
   "stats": {
     "types": [
       "effect",
@@ -402,21 +434,29 @@
   "skillLogic": [
     {
       "id": "projectile",
+      "activation": "manual",
+      "targeting": "direction",
       "summons": "skill",
       "summonsTrigger": false
     },
     {
       "id": "coin_drop_or_transaction",
+      "activation": "event",
+      "targeting": "none",
       "summons": "coin",
       "summonsTrigger": false
     },
     {
       "id": "doppelganger",
+      "activation": "manual",
+      "targeting": "self",
       "summons": null,
       "summonsTrigger": false
     },
     {
       "id": "zero-waste-auto-consume-heal",
+      "activation": "automatic",
+      "targeting": "self",
       "summons": "consumable",
       "summonsTrigger": true
     }
@@ -426,6 +466,16 @@
     "talk",
     "kill"
   ],
+  "actionCapabilities": [
+    "shop",
+    "craft",
+    "storage",
+    "market",
+    "buyback",
+    "burn",
+    "talk",
+    "quest-talk"
+  ],
   "portalModes": [
     "inter-portal",
     "inter-random",
@@ -434,6 +484,7 @@
   ],
   "casterSkinPlaceholder": "$active_skin",
   "itemDialoguePrefix": "default-",
+  "questTalkDialoguePrefix": "quest-talk-",
   "dialogueMoods": [
     "neutral",
     "happy",

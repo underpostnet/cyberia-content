@@ -4,7 +4,7 @@ import { FAMILIES, compileFoundation, compileSaga } from '../src/compiler.js';
 import { CONTENT_ROOT, createRegistry } from '../src/foundation.js';
 import { PACKAGE_SCHEMA_VERSION, normalizePackage, slugify, validatePackage } from '../src/generator/package.js';
 import { GENERATED_KINDS, foundationCatalog } from '../src/generator/prompts.js';
-import { FOUNDATION_KINDS } from '../src/schema/definitions.js';
+import { FOUNDATION_KINDS, SYSTEM_KINDS } from '../src/schema/definitions.js';
 import { forbiddenKeyPaths } from '../src/validation/definitions.js';
 import { canonicalJson } from '../src/validation/format.js';
 import { brief } from './fixtures.js';
@@ -98,7 +98,7 @@ describe('saga package normalization', () => {
 
   it('keeps new definitions, turns a re-declared foundation id into a reference, and drops world kinds', () => {
     expect(pkg.schemaVersion).toBe(PACKAGE_SCHEMA_VERSION);
-    expect(pkg.foundationVersion).toBe(registry.contentVersion);
+    expect(pkg).not.toHaveProperty('foundationVersion');
     expect(pkg.saga).toEqual({ code: 'the-last-signal', name: 'The Last Signal', description: 'A relay goes quiet.' });
     expect([...byId.keys()]).toEqual([
       'action.drift-merchant-the-last-signal',
@@ -225,7 +225,7 @@ describe('saga package validation', () => {
       pkg.references = pkg.references.slice(1);
       pkg.definitions.push({ id: 'faction.new-order', name: 'New Order', description: 'x', role: 'x' });
     });
-    expect(result).toContain('package: schemaVersion must be 2');
+    expect(result).toContain(`package: schemaVersion must be ${PACKAGE_SCHEMA_VERSION}`);
     expect(result).toContain('package: unknown field(s): cells, saga.mapCode');
     expect(result).toContain('faction.new-order: a saga cannot define a faction; the foundation owns the world');
     expect(result.some((finding) => finding.startsWith('package: references must list'))).toBe(true);
@@ -324,7 +324,6 @@ describe('saga compilation', () => {
   it('records what the saga references and adds, and the shell of its instance', () => {
     expect(saga).toMatchObject({
       code: 'the-last-signal',
-      foundationVersion: registry.contentVersion,
       references: pkg.references,
       definitions: pkg.definitions,
       mapCodes: ['relay-camp'],
@@ -361,9 +360,9 @@ describe('the committed saga', () => {
 });
 
 describe('semantic generator prompts', () => {
-  it('lets a saga define content but never the world it is set in', () => {
-    for (const kind of FOUNDATION_KINDS) expect(GENERATED_KINDS).not.toContain(kind);
-    expect(GENERATED_KINDS).toEqual(expect.arrayContaining(['character', 'map', 'quest', 'action']));
+  it('lets a saga define content but never the world it is set in or the currency', () => {
+    for (const kind of [...FOUNDATION_KINDS, ...SYSTEM_KINDS]) expect(GENERATED_KINDS).not.toContain(kind);
+    expect(GENERATED_KINDS).toEqual(expect.arrayContaining(['character', 'map', 'quest', 'action', 'resource']));
   });
 
   it('indexes every foundation definition in one line', () => {

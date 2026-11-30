@@ -6,7 +6,7 @@
  *
  * @module src/generator/package.js
  */
-import { clampStats } from '../schema/contract.js';
+import { clampStats, isActivable } from '../schema/contract.js';
 import {
   COLOR_PATTERN,
   COMMON_FIELDS,
@@ -18,26 +18,13 @@ import {
   referencesOf,
   slugOf,
 } from '../schema/definitions.js';
-import { validateDefinitions } from '../validation/definitions.js';
+import { unknownReference, validateDefinitions } from '../validation/definitions.js';
 
 /** Version of the package format. */
-export const PACKAGE_SCHEMA_VERSION = 2;
+export const PACKAGE_SCHEMA_VERSION = 3;
 
-/** A content version: `major.minor.patch`. */
-const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
-
-const PACKAGE_KEYS = Object.freeze([
-  'schemaVersion',
-  'foundationVersion',
-  'saga',
-  'references',
-  'places',
-  'definitions',
-]);
+const PACKAGE_KEYS = Object.freeze(['schemaVersion', 'saga', 'references', 'places', 'definitions']);
 const SAGA_KEYS = Object.freeze(['code', 'name', 'description']);
-
-/** Item types a runtime entity activates when it holds them. */
-const ACTIVABLE_TYPES = Object.freeze(['skin', 'breastplate', 'weapon', 'skill']);
 
 /**
  * Slugify a free-text string into a stable kebab-case code.
@@ -74,7 +61,7 @@ const normalizeObjectLayer = (layer, kind) => {
   const itemType = itemTypes.includes(layer?.itemType) ? layer.itemType : itemTypes[0];
   return {
     itemType,
-    activable: typeof layer?.activable === 'boolean' ? layer.activable : ACTIVABLE_TYPES.includes(itemType),
+    activable: isActivable(itemType),
     stats: clampStats(layer?.stats, itemType),
   };
 };
@@ -250,9 +237,6 @@ export function normalizePackage(raw, { registry, theme = '' }) {
   const sorted = [...definitions.values()].sort((a, b) => a.id.localeCompare(b.id));
   return {
     schemaVersion: PACKAGE_SCHEMA_VERSION,
-    foundationVersion: VERSION_PATTERN.test(raw?.foundationVersion ?? '')
-      ? raw.foundationVersion
-      : registry.contentVersion,
     saga,
     references: [...referencesOf(sorted)].filter((id) => registry.definitions.has(id)).sort(),
     places: nonEmpty([...new Set(asArray(raw?.places).map(normalizeRef).filter(Boolean))].sort()),
@@ -268,16 +252,16 @@ function placeFindings(pkg, registry) {
   const own = new Set(pkg.definitions.map(({ id }) => id));
   return pkg.places.flatMap((id, index) => {
     const at = `places[${index}]`;
+    if (kindOf(String(id)) === 'map' && !own.has(id) && !registry.definitions.has(id))
+      return [{ id: 'package', message: `${at} names unknown definition ${id}`, reference: unknownReference(id) }];
     const message =
       kindOf(String(id)) !== 'map'
         ? `${at} must name a map, not ${id}`
         : own.has(id)
           ? `${at} names ${id}, a map this saga defines: its own maps are its places already`
-          : !registry.definitions.has(id)
-            ? `${at} names unknown definition ${id}`
-            : pkg.places.indexOf(id) !== index
-              ? `${at} repeats ${id}`
-              : '';
+          : pkg.places.indexOf(id) !== index
+            ? `${at} repeats ${id}`
+            : '';
     return message ? [{ id: 'package', message }] : [];
   });
 }
@@ -300,7 +284,6 @@ export function validatePackage(pkg, registry) {
   ];
   if (unknown.length > 0) report(`unknown field(s): ${unknown.join(', ')}`);
   if (pkg.schemaVersion !== PACKAGE_SCHEMA_VERSION) report(`schemaVersion must be ${PACKAGE_SCHEMA_VERSION}`);
-  if (!VERSION_PATTERN.test(pkg.foundationVersion ?? '')) report('foundationVersion must be a content version');
   if (!SLUG_PATTERN.test(pkg.saga?.code ?? '')) report('saga.code must be a lowercase kebab-case slug');
   if (!text(pkg.saga?.name)) report('saga.name is required');
   if (!Array.isArray(pkg.definitions) || !Array.isArray(pkg.references)) {

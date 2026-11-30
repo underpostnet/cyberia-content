@@ -8,9 +8,9 @@ import path from 'node:path';
 import { IGNORED_SAGAS } from '../config.js';
 import { compileContext, compileSaga } from '../compiler.js';
 import { CONTENT_ROOT, createRegistry, foundationFindings, readFoundation, sagaBase } from '../foundation.js';
-import { validatePackage } from '../generator/package.js';
+import { normalizePackage, validatePackage } from '../generator/package.js';
 import { readProcedural } from '../procedural.js';
-import { CONTRACT } from '../schema/contract.js';
+import { CONTRACT, walletProblem } from '../schema/contract.js';
 import { formatFindings } from './format.js';
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -66,6 +66,73 @@ const pinFindings = (root, code) => {
         .map((message) => ({ id: `instances/${code}/${family}/${name}.json`, message })),
     ),
   );
+};
+
+/**
+ * Findings of the object layers of a snapshot: each one is the item its file names, and only the
+ * wallet item is of the wallet type.
+ */
+const walletFindings = (root, code) => {
+  const dir = path.join(root, 'instances', code);
+  return entriesOf(dir, 'object-layers', false).flatMap((itemId) => {
+    const item = readJson(path.join(dir, 'object-layers', `${itemId}.json`)).data?.item ?? {};
+    const message =
+      item.id !== itemId
+        ? `the object layer is item ${item.id ?? 'none'}, not ${itemId}`
+        : walletProblem(itemId, item.type);
+    return message ? [{ id: `instances/${code}/object-layers/${itemId}.json`, message }] : [];
+  });
+};
+
+/**
+ * Findings of the talk objectives of an instance: for each NPC skin a quest has you talk to, an
+ * action on the cell of a bot that wears it binds a quest talk the instance stores, never a greeting.
+ */
+const talkFindings = (root, code) => {
+  const dir = path.join(root, 'instances', code);
+  const read = (family) =>
+    entriesOf(dir, family, false).map((name) => [name, readJson(path.join(dir, family, `${name}.json`))]);
+  const dialogues = new Set(entriesOf(dir, 'cyberia-dialogues', false));
+  const wearers = new Map(
+    read('maps').flatMap(([, map]) =>
+      (map.entities ?? [])
+        .filter(({ entityType }) => entityType === 'bot')
+        .map(({ initCellX, initCellY, objectLayerItemIds = [] }) => [
+          `${map.code}:${initCellX},${initCellY}`,
+          objectLayerItemIds,
+        ]),
+    ),
+  );
+  const talks = read('cyberia-actions').flatMap(([, action]) =>
+    (action.questDialogueCodes ?? []).map(({ questCode, dialogCode }) => ({
+      questCode,
+      dialogCode,
+      skins: wearers.get(`${action.sourceMapCode}:${action.sourceCellX},${action.sourceCellY}`) ?? [],
+    })),
+  );
+  const problemOf = (dialogCode) => {
+    if (!dialogCode.startsWith(CONTRACT.questTalkDialoguePrefix))
+      return `${dialogCode} is not a quest talk: bind a ${CONTRACT.questTalkDialoguePrefix} dialogue`;
+    return dialogues.has(dialogCode) ? '' : `the quest talk ${dialogCode} is not stored`;
+  };
+  return read('cyberia-quests').flatMap(([name, quest]) => {
+    const id = `instances/${code}/cyberia-quests/${name}.json`;
+    const targets = new Set(
+      (quest.steps ?? [])
+        .flatMap(({ objectives = [] }) => objectives)
+        .filter(({ type }) => type === 'talk')
+        .map(({ itemId }) => itemId),
+    );
+    return [...targets].flatMap((skin) => {
+      const bound = talks.filter((talk) => talk.questCode === quest.code && talk.skins.includes(skin));
+      if (bound.length === 0)
+        return [{ id, message: `talk with ${skin}: no action on the cell of a bot that wears it binds a quest talk` }];
+      return bound
+        .map(({ dialogCode }) => problemOf(dialogCode))
+        .filter(Boolean)
+        .map((message) => ({ id, message: `talk with ${skin}: ${message}` }));
+    });
+  });
 };
 
 /**
@@ -192,6 +259,21 @@ export function checkPackage(pkg, root = CONTENT_ROOT) {
 }
 
 /**
+ * A package in the current schema: normalized against the foundation and every other saga, the way a
+ * generation writes it. Deterministic and idempotent: a package in canonical form comes back as it is.
+ * It keeps only the fields the schema declares, so a caller diffs the result to see what it changed.
+ * A package with only a saga identity becomes the empty package of that saga.
+ * @param {Object} pkg - A saga package, or `{ saga }`.
+ * @param {string} [root] - Content directory.
+ * @returns {Object} The package.
+ */
+export function migratePackage(pkg, root = CONTENT_ROOT) {
+  const code = typeof pkg?.saga?.code === 'string' ? pkg.saga.code : '';
+  const registry = createRegistry(readFoundation(path.join(root, 'foundation')));
+  return normalizePackage(pkg, { registry: sagaBase(registry, readSagas(root), code) });
+}
+
+/**
  * The content of a content directory: its registry, saga packages, instance codes, global content
  * CIDs and procedural templates.
  * @param {string} [root] - Content directory.
@@ -222,7 +304,12 @@ export function readContent(root = CONTENT_ROOT) {
     const file = path.join(root, 'instances', code, 'cyberia-instance.json');
     if (!fs.existsSync(file) || readJson(file).code !== code)
       findings.push({ id: `instances/${code}`, message: `cyberia-instance.json must hold instance ${code}` });
-    findings.push(...pinFindings(root, code), ...economyFindings(root, code, registry));
+    findings.push(
+      ...pinFindings(root, code),
+      ...walletFindings(root, code),
+      ...talkFindings(root, code),
+      ...economyFindings(root, code, registry),
+    );
   }
 
   const global = entriesOf(root, 'global', false);

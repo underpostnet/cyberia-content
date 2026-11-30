@@ -1,6 +1,5 @@
 {
-  "schemaVersion": 2,
-  "foundationVersion": "3.0.0",
+  "schemaVersion": 3,
   "saga": {
     "code": "sagapatchwork-clinic",
     "name": "The Patchwork Clinic",

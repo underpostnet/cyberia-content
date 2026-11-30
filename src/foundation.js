@@ -14,9 +14,6 @@ import { validateDefinitions, validateManifest } from './validation/definitions.
 /** Directory of the authored content: foundation, instances and sagas. */
 export const CONTENT_ROOT = fileURLToPath(new URL('./content/', import.meta.url));
 
-/** The package version is the content version. */
-export const CONTENT_VERSION = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
-
 const MANIFEST_FILE = 'foundation.json';
 
 export class ContentError extends Error {
@@ -85,7 +82,6 @@ export function foundationFindings({ manifest, definitions, findings = [] }) {
 
 const indexRegistry = ({ baseline }, definitions) =>
   Object.freeze({
-    contentVersion: CONTENT_VERSION,
     baseline,
     definitions: new Map(definitions.map((definition) => [definition.id, definition])),
     byItemId: new Map(
@@ -96,7 +92,7 @@ const indexRegistry = ({ baseline }, definitions) =>
 /**
  * A validated, indexed foundation.
  * @param {{manifest:Object, definitions:Object[], findings?:Array}} [source] - The stored foundation by default.
- * @returns {{contentVersion:string, baseline:Object, definitions:Map<string,Object>, byItemId:Map<string,Object>}}
+ * @returns {{baseline:Object, definitions:Map<string,Object>, byItemId:Map<string,Object>}}
  * @throws {ContentError} When the foundation has findings.
  */
 export function createRegistry(source = readFoundation()) {

@@ -3,6 +3,9 @@
   "name": "Scrap Maul",
   "description": "A heavy maul welded from a pipe and an engine block.",
   "role": "The close-combat weapon of Void Nomad raiders; slow but hard to stand up to.",
+  "abilities": [
+    "ability.hatchet-throw"
+  ],
   "factions": [
     "faction.void-nomads"
   ],

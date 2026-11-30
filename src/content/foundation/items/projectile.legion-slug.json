@@ -20,7 +20,7 @@
   },
   "objectLayer": {
     "itemType": "skill",
-    "activable": true,
+    "activable": false,
     "stats": {
       "effect": 9,
       "resistance": 0,

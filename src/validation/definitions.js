@@ -7,12 +7,21 @@
  *
  * @module src/validation/definitions.js
  */
-import { CONTRACT, ENTITY_TYPES, validateStats } from '../schema/contract.js';
+import {
+  CONTRACT,
+  ENTITY_TYPES,
+  isActivable,
+  isCarried,
+  isHeld,
+  skillLogicOf,
+  validateStats,
+} from '../schema/contract.js';
 import {
   COLOR_PATTERN,
   COMMON_FIELDS,
   ENVIRONMENT_KINDS,
   FORBIDDEN_KEYS,
+  FOUNDATION_KINDS,
   KINDS,
   SCHEMA_VERSION,
   SLUG_PATTERN,
@@ -20,10 +29,21 @@ import {
   isLabeled,
   kindOf,
   slugOf,
+  standsInWorld,
 } from '../schema/definitions.js';
 
 const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
+/** An item type with its article: `a skin`, `an obstacle`. */
+const aType = (itemType) => `${/^[aeiou]/.test(itemType) ? 'an' : 'a'} ${itemType}`;
+
+/**
+ * What a reference to no definition names: its id, its kind, and whether only the foundation defines
+ * that kind, so that a saga can only name one the foundation holds.
+ * @param {string} id
+ * @returns {{id:string, kind:string, foundationOnly:boolean}}
+ */
+export const unknownReference = (id) => ({ id, kind: kindOf(id), foundationOnly: FOUNDATION_KINDS.includes(kindOf(id)) });
 
 /** Every forbidden spatial or render key inside a value, as dotted paths. */
 export function forbiddenKeyPaths(value, path = '') {
@@ -37,6 +57,36 @@ export function forbiddenKeyPaths(value, path = '') {
 
 /** The Object Layer item type of a definition, or '' when it materializes as none. */
 const itemTypeOf = (definition) => definition?.objectLayer?.itemType ?? '';
+
+/** Whether an ability is a manual skill that aims at a direction: what a bot attacks with. */
+const isAttack = (ability) => {
+  const logic = skillLogicOf(ability?.logicEventId);
+  return logic?.activation === 'manual' && logic.targeting === 'direction';
+};
+
+/**
+ * A finding when `id` names an item a player never holds as a bag stack. With `wallet` the wallet coin
+ * is also one: a drop of it scatters a coin token, a reward credits the wallet, a price debits it.
+ */
+function checkCarried(id, field, context, { wallet = false } = {}) {
+  const itemType = itemTypeOf(context.lookup(id));
+  if (!itemType || (wallet ? isHeld(itemType) : isCarried(itemType))) return;
+  if (itemType === CONTRACT.wallet.itemType)
+    return context.report(
+      `${field} names ${id}, the wallet coin: it takes an item stack (${CONTRACT.carriedItemTypes.join(', ')}); coins move as a price, a fee or a reward`,
+    );
+  const types = wallet ? CONTRACT.heldItemTypes : CONTRACT.carriedItemTypes;
+  context.report(`${field} names ${id}, ${aType(itemType)}: a player holds only ${types.join(', ')}`);
+}
+
+/** A currency is the wallet coin: the one currency, whose slug is the wallet item. */
+function checkCurrency(definition, context) {
+  const { itemId } = CONTRACT.wallet;
+  if (slugOf(definition.id) !== itemId)
+    context.report(
+      `only currency.${itemId}, the wallet coin, is a currency: define ${definition.id} as an ordinary item, such as resource.${slugOf(definition.id)}, and price shop lines in it`,
+    );
+}
 
 /** Checks a value against its field spec. */
 function checkValue(spec, value, field, context) {
@@ -109,6 +159,10 @@ function checkObjectLayer(definition, kind, report) {
   if (!KINDS[kind].itemTypes.includes(layer.itemType))
     report(`objectLayer.itemType must be one of: ${KINDS[kind].itemTypes.join(', ')}`);
   if (typeof layer.activable !== 'boolean') report('objectLayer.activable must be true or false');
+  else if (KINDS[kind].itemTypes.includes(layer.itemType) && layer.activable !== isActivable(layer.itemType))
+    report(
+      `objectLayer.activable must be ${!layer.activable}: an entity ${layer.activable ? 'never wears' : 'wears'} ${aType(layer.itemType)}`,
+    );
   let stats;
   try {
     stats = validateStats(layer.stats ?? {});
@@ -124,13 +178,30 @@ function checkObjectLayer(definition, kind, report) {
   }
 }
 
+/**
+ * A harvest depletes a resource, or a destructible obstacle: its depleted state shows the same item
+ * type, and its yield is an item a player holds.
+ */
 function checkHarvest(definition, context) {
   const { harvest } = definition;
-  if (itemTypeOf(definition) !== 'resource') context.report('a harvestable definition materializes as a resource');
+  const itemType = itemTypeOf(definition);
+  if (itemType !== 'resource' && !(itemType === 'obstacle' && definition.behavior === 'destructible'))
+    context.report('a harvestable definition materializes as a resource, or is an obstacle with behavior destructible');
   const depleted = context.lookup(harvest.depleted);
-  if (depleted && itemTypeOf(depleted) !== 'resource')
-    context.report('harvest.depleted must materialize as a resource');
+  if (depleted && itemTypeOf(depleted) !== itemType)
+    context.report(`harvest.depleted must materialize as ${aType(itemType)}, as the definition it depletes`);
   if (depleted?.harvest) context.report('harvest.depleted must not be harvestable itself');
+  checkCarried(harvest.yields, 'harvest.yields', context, { wallet: true });
+}
+
+/** A world behavior runs on an entity of its item type only. */
+function checkBehavior(definition, context) {
+  const itemType = itemTypeOf(definition);
+  const behaviors = CONTRACT.entityBehaviors[itemType] ?? [];
+  if (!behaviors.includes(definition.behavior))
+    context.report(
+      `behavior ${definition.behavior} does not run on ${aType(itemType)}${behaviors.length > 0 ? `: it takes ${behaviors.join(', ')}` : ''}`,
+    );
 }
 
 function checkCharacter(definition, context) {
@@ -145,11 +216,22 @@ function checkCharacter(definition, context) {
     context.report(`entity.type ${entity.type} cannot hold every item of the loadout`);
   if (entity.type === 'bot' && !entity.behavior) context.report('entity.behavior is required for a bot');
   if (entity.type !== 'bot' && entity.behavior) context.report('entity.behavior applies to a bot only');
+  if (entity.type === 'bot' && entity.behavior === 'hostile') {
+    if (!types.includes('weapon')) context.report('a hostile bot wears a weapon: its loadout names none');
+    else if (!worn.some((wornItem) => (wornItem.abilities ?? []).some((id) => isAttack(context.lookup(id)))))
+      context.report(
+        'a hostile bot attacks with a manual skill that aims at a direction: no item of its loadout has one',
+      );
+  }
+  (entity.drops ?? []).forEach(({ item }, index) =>
+    checkCarried(item, `entity.drops[${index}].item`, context, { wallet: true }),
+  );
+  (definition.carries ?? []).forEach((id) => checkCarried(id, 'carries', context, { wallet: true }));
   if (entity.type === 'player') {
     // A player spawns with every item it wears and carries; each stack but the wallet takes a bag slot.
     const stacks = new Set(
       [...(definition.loadout ?? []), ...(definition.carries ?? [])].filter(
-        (id) => itemTypeOf(context.lookup(id)) !== 'coin',
+        (id) => slugOf(id) !== CONTRACT.wallet.itemId,
       ),
     );
     const { base } = CONTRACT.inventoryCapacity;
@@ -158,7 +240,7 @@ function checkCharacter(definition, context) {
 }
 
 function checkAbility(definition, context) {
-  const logic = CONTRACT.skillLogic.find(({ id }) => id === definition.logicEventId);
+  const logic = skillLogicOf(definition.logicEventId);
   if (!logic || logic.summons === null || logic.summonsTrigger) {
     if (definition.summons === undefined) return;
     if (!logic) context.report('summons needs a logicEventId');
@@ -173,16 +255,24 @@ function checkAbility(definition, context) {
     context.report(`${logic.id} summons a ${logic.summons}; ${definition.summons} is a ${itemTypeOf(summoned)}`);
 }
 
-/** An ability that summons the item carrying it needs an item of the type its logic summons. */
+/**
+ * An ability that summons the item carrying it needs an item of the type its logic summons. A manual
+ * ability runs only from an item an entity wears.
+ */
 function checkCarriedAbilities(definition, context) {
+  const itemType = itemTypeOf(definition);
   for (const ability of definition.abilities.map((id) => context.lookup(id)).filter(Boolean)) {
-    const logic = CONTRACT.skillLogic.find(({ id }) => id === ability.logicEventId);
-    if (logic?.summonsTrigger && definition.objectLayer?.itemType !== logic.summons)
+    const logic = skillLogicOf(ability.logicEventId);
+    if (logic?.summonsTrigger && itemType !== logic.summons)
       context.report(`${ability.id} summons the item that carries it, which must be a ${logic.summons}`);
+    if (logic?.activation === 'manual' && itemType && !isActivable(itemType))
+      context.report(
+        `${ability.id} is a manual skill: it runs only from an item an entity wears, never from ${aType(itemType)}`,
+      );
   }
 }
 
-/** A map places what belongs to its biome: each entity is located in the biome or its region. */
+/** A map places what stands in the world and belongs to its biome: each entity is located in the biome or its region. */
 function checkComposition(definition, context) {
   const biome = context.lookup(definition.biome);
   const ids = (definition.composition ?? []).map((entry) => entry?.entity);
@@ -190,6 +280,8 @@ function checkComposition(definition, context) {
   if (!biome) return;
   for (const id of ids) {
     const entity = context.lookup(id);
+    if (entity && !standsInWorld(entity))
+      context.report(`${id} stands in the world only as a node: give it a harvest with its depleted state and yield`);
     if (entity && !(entity.locations ?? []).some((location) => location === biome.id || location === biome.region))
       context.report(`${id} is not located in ${biome.id} or ${biome.region}`);
   }
@@ -200,12 +292,16 @@ function checkQuest(definition, context) {
   const objectives = (definition.steps ?? []).flatMap((step) => step?.objectives ?? []);
   for (const { type, target } of objectives) {
     if (type === 'collect' && target && !isLabeled(target)) context.report(`collect targets an item, not ${target}`);
+    if (type === 'collect' && target) checkCarried(target, 'collect', context);
     if ((type === 'kill' || type === 'talk') && target && kindOf(target) !== 'character')
       context.report(`${type} targets a character, not ${target}`);
     const entityType = context.lookup(target)?.entity?.type;
     if (type === 'kill' && kindOf(target) === 'character' && entityType && entityType !== 'bot')
       context.report(`kill targets a bot; ${target} spawns as a ${entityType}`);
   }
+  (definition.rewards ?? []).forEach(({ item }, index) =>
+    checkCarried(item, `rewards[${index}].item`, context, { wallet: true }),
+  );
   if (objectives.some(({ type }) => type === 'talk') && !definition.talk?.length)
     context.report('talk is required when an objective is to talk');
   const stepIds = (definition.steps ?? []).map((step) => step?.id);
@@ -266,6 +362,24 @@ function checkMarketProfile(definition, context) {
   if (fees.sale > limits.priceMin) context.report('fees.sale is above limits.priceMin');
 }
 
+/**
+ * Every line of a terminal trades an item stack: what it sells, crafts from and into, buys back, burns
+ * and lists. A shop line costs the wallet coin or, as a barter, an item a player holds.
+ */
+function checkAction(definition, context) {
+  (definition.shop ?? []).forEach(({ item, price }, index) => {
+    checkCarried(item, `shop[${index}].item`, context);
+    checkCarried(price, `shop[${index}].price`, context, { wallet: true });
+    if (item && item === price) context.report(`shop[${index}] sells ${item} for itself`);
+  });
+  (definition.recipes ?? []).forEach(({ outputs = [], ingredients = [] }, index) => {
+    outputs.forEach(({ item }, line) => checkCarried(item, `recipes[${index}].outputs[${line}].item`, context));
+    ingredients.forEach(({ item }, line) => checkCarried(item, `recipes[${index}].ingredients[${line}].item`, context));
+  });
+  for (const field of ['buyback', 'burn']) (definition[field] ?? []).forEach((id) => checkCarried(id, field, context));
+  (definition.market?.items ?? []).forEach((id) => checkCarried(id, 'market.items', context));
+}
+
 function checkDefinition(definition, context) {
   const { report } = context;
   if (!isPlainObject(definition)) return report('a definition must be an object');
@@ -280,12 +394,15 @@ function checkDefinition(definition, context) {
   if (ENVIRONMENT_KINDS.includes(kind) && !(definition.locations ?? []).some((id) => kindOf(id) === 'biome'))
     report('locations must name at least one biome');
   if (definition.harvest) checkHarvest(definition, context);
+  if (definition.behavior !== undefined && ENVIRONMENT_KINDS.includes(kind)) checkBehavior(definition, context);
+  if (kind === 'currency') checkCurrency(definition, context);
   if (kind === 'character') checkCharacter(definition, context);
   if (kind === 'ability') checkAbility(definition, context);
   if (Array.isArray(definition.abilities) && schema.itemTypes) checkCarriedAbilities(definition, context);
   if (kind === 'map') checkComposition(definition, context);
   if (kind === 'quest') checkQuest(definition, context);
   if (kind === 'economy') checkEconomy(definition, context);
+  if (kind === 'action') checkAction(definition, context);
   if (kind === 'action' && definition.market) checkMarket(definition.market, context);
   if (kind === 'market') checkMarketProfile(definition, context);
   if (kind === 'faction' && definition.parent === definition.id) report('a faction cannot be its own parent');
@@ -425,14 +542,14 @@ export function validateDefinitions(definitions, { base = null } = {}) {
   const lookup = (id) => own.get(id) ?? base?.definitions.get(id);
   const findings = [];
   for (const definition of definitions) {
-    const report = (message) => findings.push({ id: definition?.id ?? '(no id)', message });
+    const report = (message, detail = {}) => findings.push({ id: definition?.id ?? '(no id)', message, ...detail });
     const resolve = (id, kinds, field, required = false) => {
       if (id === undefined || id === null) {
         if (required) report(`${field} is required`);
         return null;
       }
       const target = lookup(id);
-      if (!target) report(`${field} names unknown definition ${id}`);
+      if (!target) report(`${field} names unknown definition ${id}`, { reference: unknownReference(id) });
       else if (kinds && !kinds.includes(kindOf(id))) report(`${field} must name a ${kinds.join(' | ')}, not ${id}`);
       return target ?? null;
     };

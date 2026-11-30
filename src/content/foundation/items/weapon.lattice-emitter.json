@@ -7,7 +7,8 @@
     "faction.transcendent-conclave"
   ],
   "abilities": [
-    "ability.echo-double"
+    "ability.echo-double",
+    "ability.pulse-shot"
   ],
   "artBrief": {
     "silhouette": "Short rod with a ring at its tip.",

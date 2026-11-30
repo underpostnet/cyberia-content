@@ -1,3 +1,4 @@
+import { isActivable } from '../src/schema/contract.js';
 import { SCHEMA_VERSION } from '../src/schema/definitions.js';
 
 export const zero = { effect: 0, resistance: 0, agility: 0, range: 0, intelligence: 0, utility: 0 };
@@ -11,9 +12,9 @@ export const brief = {
   requiredVariants: [],
 };
 
-export const layer = (itemType, stats = {}, activable = false) => ({
+export const layer = (itemType, stats = {}) => ({
   itemType,
-  activable,
+  activable: isActivable(itemType),
   stats: { ...zero, ...stats },
 });
 
@@ -34,27 +35,27 @@ export const minimalDefinitions = () => [
     paletteDirection: 'Greens.',
     palette: { base: ['#44aa44'], shadow: ['#226622'], highlight: ['#88dd88'], outline: ['#112211'] },
   }),
-  common('skin.walker', { artBrief: brief, objectLayer: layer('skin', { effect: 1 }, true) }),
-  common('skin.shards', { artBrief: brief, objectLayer: layer('skin', { effect: 1 }, true) }),
-  common('projectile.bolt', { artBrief: brief, objectLayer: layer('skill', { range: 5 }, true) }),
+  common('skin.walker', { artBrief: brief, objectLayer: layer('skin', { effect: 1 }) }),
+  common('skin.shards', { artBrief: brief, objectLayer: layer('skin', { effect: 1 }) }),
+  common('projectile.bolt', { artBrief: brief, objectLayer: layer('skill', { range: 5 }) }),
   common('ability.shot', { logicEventId: 'projectile', summons: 'projectile.bolt' }),
   common('weapon.gun', {
     artBrief: brief,
     abilities: ['ability.shot'],
-    objectLayer: layer('weapon', { effect: 5 }, true),
+    objectLayer: layer('weapon', { effect: 5 }),
   }),
-  common('currency.chit', { artBrief: brief, objectLayer: layer('coin') }),
+  common('currency.coin', { artBrief: brief, objectLayer: layer('coin') }),
   common('character.walker', {
     locations: ['biome.meadow'],
     archetype: 'archetype',
     voice: 'Plain.',
     loadout: ['skin.walker', 'weapon.gun'],
-    carries: ['currency.chit'],
+    carries: ['currency.coin'],
     entity: {
       type: 'bot',
       behavior: 'provider',
       level: 2,
-      drops: [{ item: 'currency.chit', chance: 0.5, quantity: 2 }],
+      drops: [{ item: 'currency.coin', chance: 0.5, quantity: 2 }],
     },
     greeting: [{ text: 'Hello.', mood: 'happy' }],
   }),
@@ -96,12 +97,12 @@ export const minimalDefinitions = () => [
         objectives: [{ type: 'talk', target: 'character.walker', quantity: 1 }],
       },
     ],
-    rewards: [{ item: 'currency.chit', quantity: 3 }],
+    rewards: [{ item: 'currency.coin', quantity: 3 }],
     talk: [{ text: 'Thanks.' }],
   }),
   common('action.walker-post', {
     provider: 'character.walker',
-    shop: [{ item: 'weapon.gun', price: 'currency.chit', quantity: 4 }],
+    shop: [{ item: 'weapon.gun', price: 'currency.coin', quantity: 4 }],
     recipes: [
       {
         outputs: [{ item: 'weapon.gun', quantity: 1 }],

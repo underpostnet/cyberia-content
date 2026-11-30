@@ -39,7 +39,7 @@ This repository creates content. The engine consumes it.
 - `src/content/` owns the authored content: foundation, instances, sagas and global content.
 - `src/schema/` owns the definition schema and reads the runtime contract.
 - `src/validation/` owns the content rules and the canonical form.
-- `src/generator/` owns semantic generation: prompts, stages, the saga package and the Gemini client.
+- `src/generator/` owns semantic generation: prompts, stages, the saga package and the LLM client.
 - `src/compiler.js` owns the runtime documents the artifact carries. The foundation and each saga compile the same way.
 - `src/saga-instance.js` owns the instance backup of a saga, in the layout of an engine instance export.
 - `src/packaging/` owns the artifact: build, manifest and digests. The artifact is data; its consumer verifies it.
@@ -50,10 +50,11 @@ This repository creates content. The engine consumes it.
 
 ## Release
 
-- The package version is the content version. A released version never changes.
+- The identity of an artifact is its source revision and its content digest. The package version names the packed tarball only.
 - `build` and `pack` build from committed content only.
 - The engine reads the artifact of this checkout, or of the path `CYBERIA_CONTENT_ROOT` names.
-- The deployment pins the released revision and artifact in its `underpost.lock.json`.
+- The deployment pins the released revision and the artifact digest in its `underpost.lock.json`.
+- Change a `schemaVersion` only when its format changes, never for a content edit.
 
 ## Documentation hot paths
 

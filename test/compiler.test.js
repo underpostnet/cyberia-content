@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { FAMILIES, compileContext, compileFoundation, compileSaga } from '../src/compiler.js';
 import { createRegistry, definitionsOfKind } from '../src/foundation.js';
 import { CONTRACT, ENTITY_TYPES } from '../src/schema/contract.js';
-import { ENTITY_KINDS, isLabeled, kindOf, slugOf } from '../src/schema/definitions.js';
+import { isLabeled, kindOf, slugOf, standsInWorld } from '../src/schema/definitions.js';
 import { readContent } from '../src/validation/content.js';
-import { minimalDefinitions, minimalManifest, zero } from './fixtures.js';
+import { brief, common, layer, minimalDefinitions, minimalManifest, zero } from './fixtures.js';
 
 const PLACEMENT_KEYS = ['initCellX', 'initCellY', 'sourceMapCode', 'sourceCellX', 'sourceCellY'];
 const RENDER_KEYS = ['render', 'renderFrames', 'frames', 'atlas', 'pixels', 'cid', 'metadataCid', 'dimX', 'dimY'];
@@ -31,12 +31,12 @@ describe('the compiled minimal foundation', () => {
   });
 
   it('materializes a labeled definition as an Object Layer item without render', () => {
-    expect(families.objectLayers.find(({ itemId }) => itemId === 'chit')).toEqual({
-      id: 'currency.chit',
-      itemId: 'chit',
+    expect(families.objectLayers.find(({ itemId }) => itemId === 'coin')).toEqual({
+      id: 'currency.coin',
+      itemId: 'coin',
       payload: {
         data: {
-          item: { id: 'chit', type: 'coin', description: 'The currency.chit.', activable: false },
+          item: { id: 'coin', type: 'coin', description: 'The currency.coin.', activable: false },
           stats: zero,
         },
       },
@@ -56,9 +56,9 @@ describe('the compiled minimal foundation', () => {
       entityType: 'bot',
       liveItemIds: ['walker', 'gun'],
       deadItemIds: ['shards'],
-      dropItemIds: ['chit'],
-      inventoryItemsIds: ['chit'],
-      overrideItemsIdsState: [{ itemId: 'chit', quantity: 2, dropChance: 0.5 }],
+      dropItemIds: ['coin'],
+      inventoryItemsIds: ['coin'],
+      overrideItemsIdsState: [{ itemId: 'coin', quantity: 2, dropChance: 0.5 }],
       behavior: 'provider',
     });
     expect(row('resource', 'oak')).toMatchObject({ deadItemIds: ['oak-stump'], dropItemIds: ['log'] });
@@ -75,6 +75,53 @@ describe('the compiled minimal foundation', () => {
     expect(baseline.find(({ entityType }) => entityType === 'loot')).toEqual(row('loot', 'salve'));
     expect(row('player', 'walker,gun')).toMatchObject({ deadItemIds: ['shards'], behavior: '' });
     expect(new Set(baseline.map(({ entityType }) => entityType))).toEqual(new Set(ENTITY_TYPES));
+  });
+
+  it('compiles a resource node and a destructible obstacle into their world defaults, and indexes each as an entity', () => {
+    const definitions = [
+      ...minimalDefinitions(),
+      common('resource.sap-vial', {
+        locations: ['biome.meadow'],
+        artBrief: brief,
+        harvest: { depleted: 'resource.sap-vial-empty', yields: 'resource.sap-vial' },
+        objectLayer: layer('resource'),
+      }),
+      common('resource.sap-vial-empty', {
+        locations: ['biome.meadow'],
+        artBrief: brief,
+        objectLayer: layer('resource'),
+      }),
+      common('rock.cairn', {
+        locations: ['biome.meadow'],
+        artBrief: brief,
+        behavior: 'destructible',
+        harvest: { depleted: 'rock.cairn-rubble', yields: 'resource.log' },
+        objectLayer: layer('obstacle'),
+      }),
+      common('rock.cairn-rubble', { locations: ['biome.meadow'], artBrief: brief, objectLayer: layer('obstacle') }),
+    ];
+    const nodes = createRegistry({ manifest: minimalManifest(), definitions });
+    const rows = compileFoundation(nodes).families.entityTypeDefaults;
+    const row = (live) => rows.find(({ liveItemIds }) => liveItemIds.join() === live);
+    expect(row('sap-vial')).toEqual({
+      entityType: 'resource',
+      liveItemIds: ['sap-vial'],
+      deadItemIds: ['sap-vial-empty'],
+      dropItemIds: ['sap-vial'],
+      inventoryItemsIds: [],
+      overrideItemsIdsState: [],
+      behavior: '',
+    });
+    expect(row('sap-vial-empty')).toBeUndefined();
+    expect(row('cairn')).toMatchObject({
+      entityType: 'obstacle',
+      deadItemIds: ['cairn-rubble'],
+      dropItemIds: ['log'],
+      behavior: 'destructible',
+    });
+    const { entities } = compileContext(nodes, new Map());
+    expect(entities['resource.sap-vial']).toEqual({ entityType: 'resource', objectLayerItemIds: ['sap-vial'] });
+    expect(entities['resource.sap-vial-empty']).toBeUndefined();
   });
 
   it('projects skills, quests, actions and dialogues with item labels and dialogue codes', () => {
@@ -118,7 +165,7 @@ describe('the compiled minimal foundation', () => {
           { id: 'cut', description: 'Cut logs.', objectives: [{ type: 'collect', itemId: 'log', quantity: 2 }] },
           { id: 'report', description: 'Report back.', objectives: [{ type: 'talk', itemId: 'walker', quantity: 1 }] },
         ],
-        rewards: [{ itemId: 'chit', quantity: 3 }],
+        rewards: [{ itemId: 'coin', quantity: 3 }],
       },
     ]);
     expect(families.actions).toEqual([
@@ -130,7 +177,7 @@ describe('the compiled minimal foundation', () => {
         sourceCellX: null,
         sourceCellY: null,
         questDialogueCodes: [{ questCode: 'logs', dialogCode: 'quest-talk-logs' }],
-        shopItems: [{ itemId: 'gun', priceItemId: 'chit', priceQty: 4 }],
+        shopItems: [{ itemId: 'gun', priceItemId: 'coin', priceQty: 4 }],
         craftRecipes: [
           { outputItems: [{ itemId: 'gun', qty: 1 }], ingredients: [{ itemId: 'log', qty: 2 }], craftTimeMs: 1000 },
         ],
@@ -193,8 +240,8 @@ describe('the compiled minimal foundation', () => {
     expect(lines('quest-talk-logs')).toEqual([
       { code: 'quest-talk-logs', order: 0, speaker: 'walker', text: 'Thanks.', mood: 'neutral' },
     ]);
-    expect(lines('default-chit')).toEqual([
-      { code: 'default-chit', order: 0, speaker: 'chit', text: 'The currency.chit.', mood: 'neutral' },
+    expect(lines('default-coin')).toEqual([
+      { code: 'default-coin', order: 0, speaker: 'coin', text: 'The currency.coin.', mood: 'neutral' },
     ]);
   });
 });
@@ -227,13 +274,14 @@ describe('the compiled foundation', () => {
     const keys = new Set(
       families.entityTypeDefaults.map(({ entityType, liveItemIds }) => `${entityType}|${liveItemIds}`),
     );
-    const entityDefinitions = [...registry.definitions.values()].filter(({ id }) => ENTITY_KINDS.includes(kindOf(id)));
+    const entityDefinitions = [...registry.definitions.values()].filter(standsInWorld);
     expect(families.entityTypeDefaults.length).toBeGreaterThanOrEqual(entityDefinitions.length);
     for (const row of baseline.filter(({ liveItemIds }) => liveItemIds.length > 0))
       expect(keys.has(`${row.entityType}|${row.liveItemIds}`), row.entityType).toBe(true);
     for (const row of families.entityTypeDefaults) {
       expect(ENTITY_TYPES).toContain(row.entityType);
-      if (row.entityType === 'bot') expect(CONTRACT.entityBehaviors, row.liveItemIds.join()).toContain(row.behavior);
+      if (row.behavior)
+        expect(CONTRACT.entityBehaviors[row.entityType], row.liveItemIds.join()).toContain(row.behavior);
     }
   });
 

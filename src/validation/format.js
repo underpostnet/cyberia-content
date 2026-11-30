@@ -6,7 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { IGNORED_SAGAS } from '../config.js';
+import { IGNORED_SAGAS, ignoredSagas, sagaCodeOf } from '../config.js';
 
 export const canonicalJson = (value) => JSON.stringify(value, null, 2) + '\n';
 
@@ -24,17 +24,18 @@ export const filesUnder = (root) =>
 
 /** The content JSON files under a content directory, without the package of an ignored saga. */
 const contentFiles = (root) =>
-  filesUnder(root).filter(
-    (file) => file.endsWith('.json') && !IGNORED_SAGAS.has(/^sagas\/([^/]+)\.json$/.exec(file)?.[1]),
-  );
+  filesUnder(root).filter((file) => file.endsWith('.json') && !IGNORED_SAGAS.has(sagaCodeOf(file)));
 
 /**
- * One finding per content JSON file that does not parse or is not in canonical form.
+ * One finding per content JSON file that does not parse or is not in canonical form. The package of
+ * an ignored saga only has to parse.
  * @param {string} root - Content directory.
  * @returns {Array<{id:string,message:string}>}
  */
 export function formatFindings(root) {
-  const findings = [];
+  const findings = ignoredSagas(root)
+    .filter(({ error }) => error)
+    .map(({ file, error }) => ({ id: file, message: error }));
   for (const file of contentFiles(root)) {
     const text = fs.readFileSync(path.join(root, file), 'utf8');
     try {

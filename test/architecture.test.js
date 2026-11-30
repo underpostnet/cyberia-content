@@ -23,8 +23,8 @@ describe('repository boundary', () => {
       }
   });
 
-  it('uses only Node built-ins in src and declared dependencies in bin', () => {
-    const declared = Object.keys(pkg.devDependencies);
+  it('uses only Node built-ins in src and runtime dependencies in bin: an image installs no dev dependency', () => {
+    const declared = Object.keys(pkg.dependencies);
     for (const file of sources)
       for (const specifier of importsOf(file).filter((name) => !name.startsWith('.'))) {
         if (specifier.startsWith('node:')) continue;

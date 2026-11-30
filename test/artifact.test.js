@@ -33,8 +33,8 @@ describe('artifact metadata', () => {
       schemaVersion: ARTIFACT_SCHEMA_VERSION,
       contentDigest: contentDigest(manifest.files),
       build: { definitionSchemaVersion: 3, runtimeContract: expect.stringMatching(/^sha256:[0-9a-f]{64}$/) },
-      instances: ['amethyst-strata-expansion', 'fallback', 'test'],
-      sagas: ['amethyst-strata-expansion'],
+      instances: ['amethyst-strata-expansion', 'beneath-leviathan', 'fallback', 'test'],
+      sagas: ['amethyst-strata-expansion', 'beneath-leviathan'],
       global: content.global,
     });
     expect(Object.keys(manifest.files).filter((file) => file.startsWith('global/'))).toEqual(
@@ -53,7 +53,9 @@ describe('artifact metadata', () => {
       'procedural/palettes.json',
     ]);
     expect(files.filter((file) => file.startsWith('sagas/')).sort()).toEqual(
-      ['saga.json', 'instance.json', ...families].map((file) => `sagas/amethyst-strata-expansion/${file}`).sort(),
+      ['amethyst-strata-expansion', 'beneath-leviathan']
+        .flatMap((code) => ['saga.json', 'instance.json', ...families].map((file) => `sagas/${code}/${file}`))
+        .sort(),
     );
     expect(files).toContain('instances/test/cyberia-instance.json');
     expect(files).toContain('context.json');

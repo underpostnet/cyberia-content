@@ -7,8 +7,15 @@
  *
  * @module src/compiler.js
  */
-import { CONTRACT, ENTITY_TYPES, itemDialogueCode, validateStats } from './schema/contract.js';
-import { ENTITY_KINDS, isLabeled, kindOf, referenceEntries, slugOf } from './schema/definitions.js';
+import {
+  CONTRACT,
+  ENTITY_TYPES,
+  itemDialogueCode,
+  questTalkDialogueCode,
+  skillLogicOf,
+  validateStats,
+} from './schema/contract.js';
+import { isLabeled, kindOf, referenceEntries, slugOf, standsInWorld } from './schema/definitions.js';
 import { ContentError, extendRegistry } from './foundation.js';
 
 /** Document families by artifact file name, in import order: a family names only what comes before it. */
@@ -25,9 +32,6 @@ export const FAMILIES = Object.freeze({
 });
 
 const UNPLACED_SOURCE = Object.freeze({ sourceMapCode: null, sourceCellX: null, sourceCellY: null });
-
-/** Dialogue code of the talk of a quest. */
-const questTalkCode = (questId) => `quest-talk-${slugOf(questId)}`;
 
 /** Item label of the skin a character wears. */
 const skinOf = (registry, characterId) =>
@@ -57,9 +61,10 @@ const entityRow = (entityType, lists = {}) => ({
 });
 
 /**
- * The entity-type default of an entity definition. A character wears its loadout, carries its
- * items, drops what its entity block names and falls into the baseline Fragmentation; a
- * harvestable rotates to its depleted state and drops its yield; loot binds its pickup behavior.
+ * The entity-type default of a definition that stands in the world. A character wears its loadout,
+ * carries its items, drops what its entity block names and falls into the baseline Fragmentation; a
+ * harvestable, a resource node or a destructible obstacle among them, rotates to its depleted state
+ * and drops its yield; a world entity runs its behavior; loot binds its pickup behavior.
  */
 function entityTypeDefault(registry, definition, entityType) {
   if (kindOf(definition.id) === 'character') {
@@ -86,7 +91,7 @@ function entityTypeDefault(registry, definition, entityType) {
     liveItemIds: [slugOf(definition.id)],
     deadItemIds: harvest ? [slugOf(harvest.depleted)] : [],
     dropItemIds: harvest ? [slugOf(harvest.yields)] : [],
-    behavior: rowType === 'loot' ? (definition.loot ?? '') : '',
+    behavior: rowType === 'loot' ? (definition.loot ?? '') : (definition.behavior ?? ''),
   });
 }
 
@@ -98,7 +103,7 @@ const entitySignature = (definition) =>
 
 /** The entity a skill of `ability` stores: none when its logic summons the trigger item, which the runtime resolves. */
 function summonedEntityOf(ability) {
-  if (CONTRACT.skillLogic.find(({ id }) => id === ability.logicEventId).summonsTrigger) return '';
+  if (skillLogicOf(ability.logicEventId).summonsTrigger) return '';
   return ability.summons ? slugOf(ability.summons) : CONTRACT.casterSkinPlaceholder;
 }
 
@@ -152,7 +157,11 @@ function dialogues(registry, definitions) {
     ...definitions
       .filter((definition) => kindOf(definition.id) === 'quest' && definition.talk)
       .flatMap((quest) =>
-        lineDocuments(questTalkCode(quest.id), registry.definitions.get(talkersOf(quest)[0]).name, quest.talk),
+        lineDocuments(
+          questTalkDialogueCode(slugOf(quest.id)),
+          registry.definitions.get(talkersOf(quest)[0]).name,
+          quest.talk,
+        ),
       ),
   ];
 }
@@ -181,9 +190,7 @@ function compileDefinitions(registry, definitions) {
         },
       })),
     entityTypeDefaults: [
-      ...definitions
-        .filter(({ id }) => ENTITY_KINDS.includes(kindOf(id)))
-        .map((definition) => entityTypeDefault(registry, definition)),
+      ...definitions.filter(standsInWorld).map((definition) => entityTypeDefault(registry, definition)),
       ...definitions.filter(({ loot }) => loot).map((definition) => entityTypeDefault(registry, definition, 'loot')),
     ],
     skills: skills(registry, definitions),
@@ -223,7 +230,7 @@ function compileDefinitions(registry, definitions) {
       ...UNPLACED_SOURCE,
       questDialogueCodes: quests
         .filter((quest) => quest.talk && talkersOf(quest).includes(action.provider))
-        .map((quest) => ({ questCode: slugOf(quest.id), dialogCode: questTalkCode(quest.id) })),
+        .map((quest) => ({ questCode: slugOf(quest.id), dialogCode: questTalkDialogueCode(slugOf(quest.id)) })),
       shopItems: (action.shop ?? []).map(({ item, price, quantity }) => ({
         itemId: slugOf(item),
         priceItemId: slugOf(price),
@@ -360,7 +367,6 @@ export function compileSaga(pkg, registry) {
     if (!own.has(id)) families.entityTypeDefaults.push(entityTypeDefault(extended, extended.definitions.get(id)));
   const saga = {
     ...pkg.saga,
-    foundationVersion: pkg.foundationVersion,
     references: pkg.references,
     definitions: pkg.definitions,
     mapCodes: maps.map(({ id }) => slugOf(id)),
@@ -418,7 +424,7 @@ export function compileContext(registry, sagas) {
     index.definitions[id] = definition;
     index.sources[id] = source;
     if (label) index.labels[label] = id;
-    if (ENTITY_KINDS.includes(kindOf(id))) index.entities[id] = entitySignature(definition);
+    if (standsInWorld(definition)) index.entities[id] = entitySignature(definition);
   };
   for (const definition of registry.definitions.values()) add(definition, 'foundation');
   for (const [code, pkg] of sagas) for (const definition of pkg.definitions) add(definition, code);

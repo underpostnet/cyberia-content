@@ -11,18 +11,45 @@ import { fileURLToPath } from 'node:url';
 
 export const CONTRACT_FILE = fileURLToPath(new URL('./runtime-contract.json', import.meta.url));
 
-/** @type {{itemTypes:string[], entityItemTypes:Object<string,string[]>, entityBehaviors:string[], lootBehaviors:string[],
+/** @type {{itemTypes:string[], wearableItemTypes:string[], carriedItemTypes:string[], heldItemTypes:string[],
+ *   wallet:{itemId:string,itemType:string},
+ *   entityItemTypes:Object<string,string[]>, entityBehaviors:Object<string,string[]>,
  *   stats:{types:string[],default:number,min:number,max:number,bounds:Object<string,Object<string,[number,number]>>},
  *   inventoryCapacity:{base:number,step:number,every:number,max:number},
- *   skillLogic:Array<{id:string,summons:string|null,summonsTrigger:boolean}>, questStepTypes:string[],
+ *   skillLogic:Array<{id:string,activation:string,targeting:string,summons:string|null,summonsTrigger:boolean}>,
+ *   questStepTypes:string[],
  *   casterSkinPlaceholder:string,
- *   itemDialoguePrefix:string, dialogueMoods:string[]}} */
+ *   itemDialoguePrefix:string, questTalkDialoguePrefix:string, dialogueMoods:string[]}} */
 export const CONTRACT = Object.freeze(JSON.parse(readFileSync(CONTRACT_FILE, 'utf8')));
 
 export const ENTITY_TYPES = Object.freeze(Object.keys(CONTRACT.entityItemTypes));
 
+/** Whether the items of a type are activable: an entity wears them. */
+export const isActivable = (itemType) => CONTRACT.wearableItemTypes.includes(itemType);
+
+/** Whether a player holds the items of a type as a bag stack. */
+export const isCarried = (itemType) => CONTRACT.carriedItemTypes.includes(itemType);
+
+/** Whether a player holds the items of a type: as a bag stack, or as the wallet coin. */
+export const isHeld = (itemType) => CONTRACT.heldItemTypes.includes(itemType);
+
+/** Why an item breaks the wallet identity, or '': the wallet item is the one item of the wallet type. */
+export function walletProblem(itemId, itemType) {
+  const { itemId: walletId, itemType: walletType } = CONTRACT.wallet;
+  if (!itemId || !itemType || (itemId === walletId) === (itemType === walletType)) return '';
+  return itemId === walletId
+    ? `${walletId} is the wallet coin: its type is ${walletType}, not ${itemType}`
+    : `only the wallet item ${walletId} is a ${walletType}: ${itemId} is an item of exchange of an ordinary type`;
+}
+
+/** The skill logic of a logic event id, or undefined. */
+export const skillLogicOf = (logicEventId) => CONTRACT.skillLogic.find(({ id }) => id === logicEventId);
+
 /** The dialogue code of an item: its flavor text, and an NPC's greeting when the item is its skin. */
 export const itemDialogueCode = (itemId) => `${CONTRACT.itemDialoguePrefix}${itemId}`;
+
+/** The dialogue code of the talk of a quest: the only dialogue that advances a talk objective. */
+export const questTalkDialogueCode = (questCode) => `${CONTRACT.questTalkDialoguePrefix}${questCode}`;
 
 /**
  * Every stat of the contract, each one an integer inside the contract range.
