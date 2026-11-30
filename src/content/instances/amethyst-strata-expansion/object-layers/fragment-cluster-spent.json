@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d3c",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "fragment-cluster-spent",
+      "type": "resource",
+      "description": "The dull stumps of a fragment cluster after its shards are taken.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreies6nvlwfkmlmqui7ii23byawcv4hkvxvfya26jz7j3rpswkfaavm",
+  "contentHash": "92f36abb154c5b21447d08d6c3805855e1d55bd4b806bc9cfd3b8be5651400ab",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.970Z",
+  "updatedAt": "2026-11-28T19:50:47.035Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309ac8612a79411a4d90",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "directive-architect",
+      "type": "skin",
+      "description": "A Singularity Directive systems architect in black, with lilac light at the collar and deep red lining.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 7,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 3
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreigsn262u2llswqk36h4zo3cde6nqc6qng4i2poah2pyrhw4gfiwsy",
+  "contentHash": "d26ebdaa696b95a0adf8fccbb62193cd80bd069b88d3dc03e9f889edc3151696",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:50.596Z",
+  "updatedAt": "2026-11-28T19:50:50.643Z",
+  "__v": 0
+}

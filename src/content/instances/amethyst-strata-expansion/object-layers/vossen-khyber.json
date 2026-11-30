@@ -1,5 +1,5 @@
 {
-  "_id": "6acab8e4683bcf93bf6e63aa",
+  "_id": "6b0b349e90119822a5e2b618",
   "schemaVersion": 1,
   "profile": {
     "id": "cyberia",
@@ -10,7 +10,7 @@
       "id": "vossen-khyber",
       "type": "skin",
       "description": "Elara Vossen-Khyber, the Atlas perimeter officer overseeing the reinforcement of the buffer's boundary lines.",
-      "activable": false
+      "activable": true
     },
     "stats": {
       "effect": 1,
@@ -25,11 +25,11 @@
       "metadataCid": "bafkreic35kahdelz4woo3ayfsmbkjazup25a6r2kcfi56w4ibgzg2wna7y"
     }
   },
-  "cid": "bafkreidaaymnsm7pspo4kopuuanxt5scusqxbmfbw2it5qorqi3jgy6wli",
-  "contentHash": "600618d933ef93ddc539f4a01b79f642a4a170b0a1b6913ec1d182369363d65a",
-  "createdBy": "6ac5491baa38993d97470ce4",
+  "cid": "bafkreihtnooitti3w33va2zkcqdoyz72zbpzkddxmy3dxrsvqrwt5m6vge",
+  "contentHash": "f36b9c89cd1bb6f7506b2a1406ec67fac85f950c7766363bc655846d3eb3d531",
+  "createdBy": "",
   "archivedAt": null,
-  "createdAt": "2026-11-12T02:12:54.310Z",
-  "updatedAt": "2026-11-12T02:12:54.336Z",
+  "createdAt": "2026-11-28T20:07:58.820Z",
+  "updatedAt": "2026-11-28T20:07:58.851Z",
   "__v": 0
 }

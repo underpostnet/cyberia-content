@@ -7,6 +7,402 @@
     {
       "entityType": "floor",
       "respawnDurationMs": 3000,
+      "initCellX": 28,
+      "initCellY": 40,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b883"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 32,
+      "initCellY": 40,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating-mossed"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b884"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 60,
+      "initCellY": 40,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b885"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 64,
+      "initCellY": 40,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating-mossed"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b886"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 28,
+      "initCellY": 44,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b887"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 32,
+      "initCellY": 44,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b888"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 60,
+      "initCellY": 44,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b889"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 64,
+      "initCellY": 44,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b88a"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 28,
+      "initCellY": 48,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating-overgrown"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b88b"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 32,
+      "initCellY": 48,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b88c"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 60,
+      "initCellY": 48,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b88d"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 64,
+      "initCellY": 48,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating-mossed"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b88e"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 28,
+      "initCellY": 52,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b88f"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 32,
+      "initCellY": 52,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b890"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 48,
+      "initCellY": 52,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b891"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 52,
+      "initCellY": 52,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b892"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 48,
+      "initCellY": 56,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b893"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 52,
+      "initCellY": 56,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating-overgrown"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b894"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 48,
+      "initCellY": 60,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b895"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 52,
+      "initCellY": 60,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating-overgrown"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b896"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 48,
+      "initCellY": 64,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b897"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
+      "initCellX": 52,
+      "initCellY": 64,
+      "dimX": 4,
+      "dimY": 4,
+      "color": "rgba(60, 60, 60, 1)",
+      "objectLayerItemIds": [
+        "array-plating"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b898"
+    },
+    {
+      "entityType": "floor",
+      "respawnDurationMs": 3000,
       "initCellX": 0,
       "initCellY": 0,
       "dimX": 5,
@@ -20,7 +416,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb0"
+      "_id": "6b0b34ab90119822a5e2b899"
     },
     {
       "entityType": "floor",
@@ -38,7 +434,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb1"
+      "_id": "6b0b34ab90119822a5e2b89a"
     },
     {
       "entityType": "floor",
@@ -56,7 +452,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb2"
+      "_id": "6b0b34ab90119822a5e2b89b"
     },
     {
       "entityType": "floor",
@@ -74,7 +470,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb3"
+      "_id": "6b0b34ab90119822a5e2b89c"
     },
     {
       "entityType": "floor",
@@ -92,7 +488,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb4"
+      "_id": "6b0b34ab90119822a5e2b89d"
     },
     {
       "entityType": "floor",
@@ -110,7 +506,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb5"
+      "_id": "6b0b34ab90119822a5e2b89e"
     },
     {
       "entityType": "floor",
@@ -128,7 +524,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb6"
+      "_id": "6b0b34ab90119822a5e2b89f"
     },
     {
       "entityType": "floor",
@@ -146,7 +542,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb7"
+      "_id": "6b0b34ab90119822a5e2b8a0"
     },
     {
       "entityType": "floor",
@@ -164,7 +560,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb8"
+      "_id": "6b0b34ab90119822a5e2b8a1"
     },
     {
       "entityType": "floor",
@@ -182,7 +578,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eb9"
+      "_id": "6b0b34ab90119822a5e2b8a2"
     },
     {
       "entityType": "floor",
@@ -200,7 +596,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eba"
+      "_id": "6b0b34ab90119822a5e2b8a3"
     },
     {
       "entityType": "floor",
@@ -218,7 +614,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ebb"
+      "_id": "6b0b34ab90119822a5e2b8a4"
     },
     {
       "entityType": "floor",
@@ -236,7 +632,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ebc"
+      "_id": "6b0b34ab90119822a5e2b8a5"
     },
     {
       "entityType": "floor",
@@ -254,7 +650,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ebd"
+      "_id": "6b0b34ab90119822a5e2b8a6"
     },
     {
       "entityType": "floor",
@@ -272,7 +668,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ebe"
+      "_id": "6b0b34ab90119822a5e2b8a7"
     },
     {
       "entityType": "floor",
@@ -290,7 +686,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ebf"
+      "_id": "6b0b34ab90119822a5e2b8a8"
     },
     {
       "entityType": "floor",
@@ -308,7 +704,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec0"
+      "_id": "6b0b34ab90119822a5e2b8a9"
     },
     {
       "entityType": "floor",
@@ -326,7 +722,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec1"
+      "_id": "6b0b34ab90119822a5e2b8aa"
     },
     {
       "entityType": "floor",
@@ -344,7 +740,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec2"
+      "_id": "6b0b34ab90119822a5e2b8ab"
     },
     {
       "entityType": "floor",
@@ -362,7 +758,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec3"
+      "_id": "6b0b34ab90119822a5e2b8ac"
     },
     {
       "entityType": "floor",
@@ -380,7 +776,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec4"
+      "_id": "6b0b34ab90119822a5e2b8ad"
     },
     {
       "entityType": "floor",
@@ -398,7 +794,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec5"
+      "_id": "6b0b34ab90119822a5e2b8ae"
     },
     {
       "entityType": "floor",
@@ -416,7 +812,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec6"
+      "_id": "6b0b34ab90119822a5e2b8af"
     },
     {
       "entityType": "floor",
@@ -434,7 +830,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec7"
+      "_id": "6b0b34ab90119822a5e2b8b0"
     },
     {
       "entityType": "floor",
@@ -452,7 +848,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec8"
+      "_id": "6b0b34ab90119822a5e2b8b1"
     },
     {
       "entityType": "floor",
@@ -470,7 +866,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ec9"
+      "_id": "6b0b34ab90119822a5e2b8b2"
     },
     {
       "entityType": "floor",
@@ -488,7 +884,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eca"
+      "_id": "6b0b34ab90119822a5e2b8b3"
     },
     {
       "entityType": "floor",
@@ -506,7 +902,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ecb"
+      "_id": "6b0b34ab90119822a5e2b8b4"
     },
     {
       "entityType": "floor",
@@ -524,7 +920,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ecc"
+      "_id": "6b0b34ab90119822a5e2b8b5"
     },
     {
       "entityType": "floor",
@@ -542,7 +938,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ecd"
+      "_id": "6b0b34ab90119822a5e2b8b6"
     },
     {
       "entityType": "floor",
@@ -560,7 +956,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ece"
+      "_id": "6b0b34ab90119822a5e2b8b7"
     },
     {
       "entityType": "floor",
@@ -578,7 +974,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ecf"
+      "_id": "6b0b34ab90119822a5e2b8b8"
     },
     {
       "entityType": "floor",
@@ -596,7 +992,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed0"
+      "_id": "6b0b34ab90119822a5e2b8b9"
     },
     {
       "entityType": "floor",
@@ -614,7 +1010,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed1"
+      "_id": "6b0b34ab90119822a5e2b8ba"
     },
     {
       "entityType": "floor",
@@ -632,7 +1028,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed2"
+      "_id": "6b0b34ab90119822a5e2b8bb"
     },
     {
       "entityType": "floor",
@@ -650,7 +1046,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed3"
+      "_id": "6b0b34ab90119822a5e2b8bc"
     },
     {
       "entityType": "floor",
@@ -668,7 +1064,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed4"
+      "_id": "6b0b34ab90119822a5e2b8bd"
     },
     {
       "entityType": "floor",
@@ -686,7 +1082,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed5"
+      "_id": "6b0b34ab90119822a5e2b8be"
     },
     {
       "entityType": "floor",
@@ -704,7 +1100,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed6"
+      "_id": "6b0b34ab90119822a5e2b8bf"
     },
     {
       "entityType": "floor",
@@ -722,7 +1118,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed7"
+      "_id": "6b0b34ab90119822a5e2b8c0"
     },
     {
       "entityType": "floor",
@@ -740,7 +1136,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed8"
+      "_id": "6b0b34ab90119822a5e2b8c1"
     },
     {
       "entityType": "floor",
@@ -758,7 +1154,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ed9"
+      "_id": "6b0b34ab90119822a5e2b8c2"
     },
     {
       "entityType": "floor",
@@ -776,7 +1172,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eda"
+      "_id": "6b0b34ab90119822a5e2b8c3"
     },
     {
       "entityType": "floor",
@@ -794,7 +1190,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188edb"
+      "_id": "6b0b34ab90119822a5e2b8c4"
     },
     {
       "entityType": "floor",
@@ -812,7 +1208,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188edc"
+      "_id": "6b0b34ab90119822a5e2b8c5"
     },
     {
       "entityType": "floor",
@@ -830,7 +1226,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188edd"
+      "_id": "6b0b34ab90119822a5e2b8c6"
     },
     {
       "entityType": "floor",
@@ -848,7 +1244,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ede"
+      "_id": "6b0b34ab90119822a5e2b8c7"
     },
     {
       "entityType": "floor",
@@ -866,7 +1262,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188edf"
+      "_id": "6b0b34ab90119822a5e2b8c8"
     },
     {
       "entityType": "floor",
@@ -884,7 +1280,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee0"
+      "_id": "6b0b34ab90119822a5e2b8c9"
     },
     {
       "entityType": "floor",
@@ -902,7 +1298,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee1"
+      "_id": "6b0b34ab90119822a5e2b8ca"
     },
     {
       "entityType": "floor",
@@ -920,7 +1316,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee2"
+      "_id": "6b0b34ab90119822a5e2b8cb"
     },
     {
       "entityType": "floor",
@@ -938,7 +1334,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee3"
+      "_id": "6b0b34ab90119822a5e2b8cc"
     },
     {
       "entityType": "floor",
@@ -956,7 +1352,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee4"
+      "_id": "6b0b34ab90119822a5e2b8cd"
     },
     {
       "entityType": "floor",
@@ -974,7 +1370,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee5"
+      "_id": "6b0b34ab90119822a5e2b8ce"
     },
     {
       "entityType": "floor",
@@ -992,7 +1388,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee6"
+      "_id": "6b0b34ab90119822a5e2b8cf"
     },
     {
       "entityType": "floor",
@@ -1010,7 +1406,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee7"
+      "_id": "6b0b34ab90119822a5e2b8d0"
     },
     {
       "entityType": "floor",
@@ -1028,7 +1424,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee8"
+      "_id": "6b0b34ab90119822a5e2b8d1"
     },
     {
       "entityType": "floor",
@@ -1046,7 +1442,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ee9"
+      "_id": "6b0b34ab90119822a5e2b8d2"
     },
     {
       "entityType": "floor",
@@ -1064,7 +1460,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eea"
+      "_id": "6b0b34ab90119822a5e2b8d3"
     },
     {
       "entityType": "floor",
@@ -1082,7 +1478,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eeb"
+      "_id": "6b0b34ab90119822a5e2b8d4"
     },
     {
       "entityType": "floor",
@@ -1100,7 +1496,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eec"
+      "_id": "6b0b34ab90119822a5e2b8d5"
     },
     {
       "entityType": "floor",
@@ -1118,7 +1514,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eed"
+      "_id": "6b0b34ab90119822a5e2b8d6"
     },
     {
       "entityType": "floor",
@@ -1136,7 +1532,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eee"
+      "_id": "6b0b34ab90119822a5e2b8d7"
     },
     {
       "entityType": "floor",
@@ -1154,7 +1550,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eef"
+      "_id": "6b0b34ab90119822a5e2b8d8"
     },
     {
       "entityType": "floor",
@@ -1172,7 +1568,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef0"
+      "_id": "6b0b34ab90119822a5e2b8d9"
     },
     {
       "entityType": "floor",
@@ -1190,7 +1586,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef1"
+      "_id": "6b0b34ab90119822a5e2b8da"
     },
     {
       "entityType": "floor",
@@ -1208,7 +1604,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef2"
+      "_id": "6b0b34ab90119822a5e2b8db"
     },
     {
       "entityType": "floor",
@@ -1226,7 +1622,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef3"
+      "_id": "6b0b34ab90119822a5e2b8dc"
     },
     {
       "entityType": "floor",
@@ -1244,7 +1640,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef4"
+      "_id": "6b0b34ab90119822a5e2b8dd"
     },
     {
       "entityType": "floor",
@@ -1262,7 +1658,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef5"
+      "_id": "6b0b34ab90119822a5e2b8de"
     },
     {
       "entityType": "floor",
@@ -1280,7 +1676,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef6"
+      "_id": "6b0b34ab90119822a5e2b8df"
     },
     {
       "entityType": "floor",
@@ -1298,7 +1694,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef7"
+      "_id": "6b0b34ab90119822a5e2b8e0"
     },
     {
       "entityType": "floor",
@@ -1316,7 +1712,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef8"
+      "_id": "6b0b34ab90119822a5e2b8e1"
     },
     {
       "entityType": "floor",
@@ -1334,7 +1730,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188ef9"
+      "_id": "6b0b34ab90119822a5e2b8e2"
     },
     {
       "entityType": "floor",
@@ -1352,7 +1748,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188efa"
+      "_id": "6b0b34ab90119822a5e2b8e3"
     },
     {
       "entityType": "floor",
@@ -1370,7 +1766,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188efb"
+      "_id": "6b0b34ab90119822a5e2b8e4"
     },
     {
       "entityType": "floor",
@@ -1388,7 +1784,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188efc"
+      "_id": "6b0b34ab90119822a5e2b8e5"
     },
     {
       "entityType": "floor",
@@ -1406,7 +1802,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188efd"
+      "_id": "6b0b34ab90119822a5e2b8e6"
     },
     {
       "entityType": "floor",
@@ -1424,7 +1820,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188efe"
+      "_id": "6b0b34ab90119822a5e2b8e7"
     },
     {
       "entityType": "floor",
@@ -1442,7 +1838,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188eff"
+      "_id": "6b0b34ab90119822a5e2b8e8"
     },
     {
       "entityType": "floor",
@@ -1460,7 +1856,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f00"
+      "_id": "6b0b34ab90119822a5e2b8e9"
     },
     {
       "entityType": "floor",
@@ -1478,7 +1874,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f01"
+      "_id": "6b0b34ab90119822a5e2b8ea"
     },
     {
       "entityType": "floor",
@@ -1496,7 +1892,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f02"
+      "_id": "6b0b34ab90119822a5e2b8eb"
     },
     {
       "entityType": "floor",
@@ -1514,7 +1910,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f03"
+      "_id": "6b0b34ab90119822a5e2b8ec"
     },
     {
       "entityType": "floor",
@@ -1532,7 +1928,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f04"
+      "_id": "6b0b34ab90119822a5e2b8ed"
     },
     {
       "entityType": "floor",
@@ -1550,7 +1946,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f05"
+      "_id": "6b0b34ab90119822a5e2b8ee"
     },
     {
       "entityType": "floor",
@@ -1568,7 +1964,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f06"
+      "_id": "6b0b34ab90119822a5e2b8ef"
     },
     {
       "entityType": "floor",
@@ -1586,7 +1982,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f07"
+      "_id": "6b0b34ab90119822a5e2b8f0"
     },
     {
       "entityType": "floor",
@@ -1604,7 +2000,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f08"
+      "_id": "6b0b34ab90119822a5e2b8f1"
     },
     {
       "entityType": "floor",
@@ -1622,7 +2018,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f09"
+      "_id": "6b0b34ab90119822a5e2b8f2"
     },
     {
       "entityType": "floor",
@@ -1640,7 +2036,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f0a"
+      "_id": "6b0b34ab90119822a5e2b8f3"
     },
     {
       "entityType": "floor",
@@ -1658,7 +2054,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f0b"
+      "_id": "6b0b34ab90119822a5e2b8f4"
     },
     {
       "entityType": "floor",
@@ -1676,7 +2072,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f0c"
+      "_id": "6b0b34ab90119822a5e2b8f5"
     },
     {
       "entityType": "floor",
@@ -1694,7 +2090,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f0d"
+      "_id": "6b0b34ab90119822a5e2b8f6"
     },
     {
       "entityType": "floor",
@@ -1712,7 +2108,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f0e"
+      "_id": "6b0b34ab90119822a5e2b8f7"
     },
     {
       "entityType": "floor",
@@ -1730,7 +2126,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f0f"
+      "_id": "6b0b34ab90119822a5e2b8f8"
     },
     {
       "entityType": "floor",
@@ -1748,7 +2144,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f10"
+      "_id": "6b0b34ab90119822a5e2b8f9"
     },
     {
       "entityType": "floor",
@@ -1766,7 +2162,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f11"
+      "_id": "6b0b34ab90119822a5e2b8fa"
     },
     {
       "entityType": "floor",
@@ -1784,7 +2180,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f12"
+      "_id": "6b0b34ab90119822a5e2b8fb"
     },
     {
       "entityType": "floor",
@@ -1802,7 +2198,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f13"
+      "_id": "6b0b34ab90119822a5e2b8fc"
     },
     {
       "entityType": "floor",
@@ -1820,7 +2216,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f14"
+      "_id": "6b0b34ab90119822a5e2b8fd"
     },
     {
       "entityType": "floor",
@@ -1838,7 +2234,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f15"
+      "_id": "6b0b34ab90119822a5e2b8fe"
     },
     {
       "entityType": "floor",
@@ -1856,7 +2252,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f16"
+      "_id": "6b0b34ab90119822a5e2b8ff"
     },
     {
       "entityType": "floor",
@@ -1874,7 +2270,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f17"
+      "_id": "6b0b34ab90119822a5e2b900"
     },
     {
       "entityType": "floor",
@@ -1892,7 +2288,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f18"
+      "_id": "6b0b34ab90119822a5e2b901"
     },
     {
       "entityType": "floor",
@@ -1910,7 +2306,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f19"
+      "_id": "6b0b34ab90119822a5e2b902"
     },
     {
       "entityType": "floor",
@@ -1928,7 +2324,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f1a"
+      "_id": "6b0b34ab90119822a5e2b903"
     },
     {
       "entityType": "floor",
@@ -1946,7 +2342,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f1b"
+      "_id": "6b0b34ab90119822a5e2b904"
     },
     {
       "entityType": "floor",
@@ -1964,7 +2360,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f1c"
+      "_id": "6b0b34ab90119822a5e2b905"
     },
     {
       "entityType": "floor",
@@ -1982,7 +2378,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f1d"
+      "_id": "6b0b34ab90119822a5e2b906"
     },
     {
       "entityType": "floor",
@@ -2000,7 +2396,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f1e"
+      "_id": "6b0b34ab90119822a5e2b907"
     },
     {
       "entityType": "floor",
@@ -2018,7 +2414,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f1f"
+      "_id": "6b0b34ab90119822a5e2b908"
     },
     {
       "entityType": "floor",
@@ -2036,7 +2432,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f20"
+      "_id": "6b0b34ab90119822a5e2b909"
     },
     {
       "entityType": "floor",
@@ -2054,7 +2450,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f21"
+      "_id": "6b0b34ab90119822a5e2b90a"
     },
     {
       "entityType": "floor",
@@ -2072,7 +2468,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f22"
+      "_id": "6b0b34ab90119822a5e2b90b"
     },
     {
       "entityType": "floor",
@@ -2090,7 +2486,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f23"
+      "_id": "6b0b34ab90119822a5e2b90c"
     },
     {
       "entityType": "floor",
@@ -2108,7 +2504,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f24"
+      "_id": "6b0b34ab90119822a5e2b90d"
     },
     {
       "entityType": "floor",
@@ -2126,7 +2522,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f25"
+      "_id": "6b0b34ab90119822a5e2b90e"
     },
     {
       "entityType": "floor",
@@ -2144,7 +2540,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f26"
+      "_id": "6b0b34ab90119822a5e2b90f"
     },
     {
       "entityType": "floor",
@@ -2162,7 +2558,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f27"
+      "_id": "6b0b34ab90119822a5e2b910"
     },
     {
       "entityType": "floor",
@@ -2180,7 +2576,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f28"
+      "_id": "6b0b34ab90119822a5e2b911"
     },
     {
       "entityType": "floor",
@@ -2198,7 +2594,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f29"
+      "_id": "6b0b34ab90119822a5e2b912"
     },
     {
       "entityType": "floor",
@@ -2216,7 +2612,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f2a"
+      "_id": "6b0b34ab90119822a5e2b913"
     },
     {
       "entityType": "floor",
@@ -2234,7 +2630,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f2b"
+      "_id": "6b0b34ab90119822a5e2b914"
     },
     {
       "entityType": "floor",
@@ -2252,7 +2648,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f2c"
+      "_id": "6b0b34ab90119822a5e2b915"
     },
     {
       "entityType": "floor",
@@ -2270,7 +2666,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f2d"
+      "_id": "6b0b34ab90119822a5e2b916"
     },
     {
       "entityType": "floor",
@@ -2288,7 +2684,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f2e"
+      "_id": "6b0b34ab90119822a5e2b917"
     },
     {
       "entityType": "floor",
@@ -2306,7 +2702,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f2f"
+      "_id": "6b0b34ab90119822a5e2b918"
     },
     {
       "entityType": "floor",
@@ -2324,7 +2720,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f30"
+      "_id": "6b0b34ab90119822a5e2b919"
     },
     {
       "entityType": "floor",
@@ -2342,7 +2738,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f31"
+      "_id": "6b0b34ab90119822a5e2b91a"
     },
     {
       "entityType": "floor",
@@ -2360,7 +2756,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f32"
+      "_id": "6b0b34ab90119822a5e2b91b"
     },
     {
       "entityType": "floor",
@@ -2378,7 +2774,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f33"
+      "_id": "6b0b34ab90119822a5e2b91c"
     },
     {
       "entityType": "floor",
@@ -2396,7 +2792,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f34"
+      "_id": "6b0b34ab90119822a5e2b91d"
     },
     {
       "entityType": "floor",
@@ -2414,7 +2810,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f35"
+      "_id": "6b0b34ab90119822a5e2b91e"
     },
     {
       "entityType": "floor",
@@ -2432,7 +2828,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f36"
+      "_id": "6b0b34ab90119822a5e2b91f"
     },
     {
       "entityType": "floor",
@@ -2450,7 +2846,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f37"
+      "_id": "6b0b34ab90119822a5e2b920"
     },
     {
       "entityType": "floor",
@@ -2468,7 +2864,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f38"
+      "_id": "6b0b34ab90119822a5e2b921"
     },
     {
       "entityType": "floor",
@@ -2486,7 +2882,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f39"
+      "_id": "6b0b34ab90119822a5e2b922"
     },
     {
       "entityType": "floor",
@@ -2504,7 +2900,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f3a"
+      "_id": "6b0b34ab90119822a5e2b923"
     },
     {
       "entityType": "floor",
@@ -2522,7 +2918,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f3b"
+      "_id": "6b0b34ab90119822a5e2b924"
     },
     {
       "entityType": "floor",
@@ -2540,7 +2936,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f3c"
+      "_id": "6b0b34ab90119822a5e2b925"
     },
     {
       "entityType": "floor",
@@ -2558,7 +2954,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f3d"
+      "_id": "6b0b34ab90119822a5e2b926"
     },
     {
       "entityType": "static",
@@ -2576,7 +2972,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f3e"
+      "_id": "6b0b34ab90119822a5e2b927"
     },
     {
       "entityType": "static",
@@ -2594,7 +2990,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f3f"
+      "_id": "6b0b34ab90119822a5e2b928"
     },
     {
       "entityType": "static",
@@ -2612,7 +3008,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f40"
+      "_id": "6b0b34ab90119822a5e2b929"
     },
     {
       "entityType": "static",
@@ -2630,7 +3026,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f41"
+      "_id": "6b0b34ab90119822a5e2b92a"
     },
     {
       "entityType": "static",
@@ -2648,7 +3044,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f42"
+      "_id": "6b0b34ab90119822a5e2b92b"
     },
     {
       "entityType": "static",
@@ -2666,7 +3062,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f43"
+      "_id": "6b0b34ab90119822a5e2b92c"
     },
     {
       "entityType": "static",
@@ -2684,7 +3080,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f44"
+      "_id": "6b0b34ab90119822a5e2b92d"
     },
     {
       "entityType": "static",
@@ -2702,7 +3098,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f45"
+      "_id": "6b0b34ab90119822a5e2b92e"
     },
     {
       "entityType": "static",
@@ -2720,7 +3116,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f46"
+      "_id": "6b0b34ab90119822a5e2b92f"
     },
     {
       "entityType": "static",
@@ -2738,7 +3134,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f47"
+      "_id": "6b0b34ab90119822a5e2b930"
     },
     {
       "entityType": "static",
@@ -2756,7 +3152,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f48"
+      "_id": "6b0b34ab90119822a5e2b931"
     },
     {
       "entityType": "static",
@@ -2774,7 +3170,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f49"
+      "_id": "6b0b34ab90119822a5e2b932"
     },
     {
       "entityType": "static",
@@ -2792,7 +3188,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f4a"
+      "_id": "6b0b34ab90119822a5e2b933"
     },
     {
       "entityType": "static",
@@ -2810,7 +3206,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f4b"
+      "_id": "6b0b34ab90119822a5e2b934"
     },
     {
       "entityType": "static",
@@ -2828,7 +3224,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f4c"
+      "_id": "6b0b34ab90119822a5e2b935"
     },
     {
       "entityType": "static",
@@ -2846,7 +3242,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f4d"
+      "_id": "6b0b34ab90119822a5e2b936"
     },
     {
       "entityType": "static",
@@ -2864,7 +3260,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f4e"
+      "_id": "6b0b34ab90119822a5e2b937"
     },
     {
       "entityType": "static",
@@ -2882,7 +3278,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f4f"
+      "_id": "6b0b34ab90119822a5e2b938"
     },
     {
       "entityType": "floor",
@@ -2900,7 +3296,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f50"
+      "_id": "6b0b34ab90119822a5e2b939"
     },
     {
       "entityType": "floor",
@@ -2918,7 +3314,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f51"
+      "_id": "6b0b34ab90119822a5e2b93a"
     },
     {
       "entityType": "floor",
@@ -2936,7 +3332,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f52"
+      "_id": "6b0b34ab90119822a5e2b93b"
     },
     {
       "entityType": "floor",
@@ -2954,7 +3350,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f53"
+      "_id": "6b0b34ab90119822a5e2b93c"
     },
     {
       "entityType": "floor",
@@ -2972,7 +3368,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f54"
+      "_id": "6b0b34ab90119822a5e2b93d"
     },
     {
       "entityType": "floor",
@@ -2990,7 +3386,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f55"
+      "_id": "6b0b34ab90119822a5e2b93e"
     },
     {
       "entityType": "floor",
@@ -3008,7 +3404,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f56"
+      "_id": "6b0b34ab90119822a5e2b93f"
     },
     {
       "entityType": "floor",
@@ -3026,7 +3422,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f57"
+      "_id": "6b0b34ab90119822a5e2b940"
     },
     {
       "entityType": "floor",
@@ -3044,7 +3440,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f58"
+      "_id": "6b0b34ab90119822a5e2b941"
     },
     {
       "entityType": "floor",
@@ -3062,7 +3458,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f59"
+      "_id": "6b0b34ab90119822a5e2b942"
     },
     {
       "entityType": "floor",
@@ -3080,7 +3476,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f5a"
+      "_id": "6b0b34ab90119822a5e2b943"
     },
     {
       "entityType": "floor",
@@ -3098,7 +3494,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f5b"
+      "_id": "6b0b34ab90119822a5e2b944"
     },
     {
       "entityType": "floor",
@@ -3116,7 +3512,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f5c"
+      "_id": "6b0b34ab90119822a5e2b945"
     },
     {
       "entityType": "floor",
@@ -3134,7 +3530,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f5d"
+      "_id": "6b0b34ab90119822a5e2b946"
     },
     {
       "entityType": "floor",
@@ -3152,7 +3548,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f5e"
+      "_id": "6b0b34ab90119822a5e2b947"
     },
     {
       "entityType": "floor",
@@ -3170,7 +3566,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f5f"
+      "_id": "6b0b34ab90119822a5e2b948"
     },
     {
       "entityType": "floor",
@@ -3188,7 +3584,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f60"
+      "_id": "6b0b34ab90119822a5e2b949"
     },
     {
       "entityType": "floor",
@@ -3206,7 +3602,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f61"
+      "_id": "6b0b34ab90119822a5e2b94a"
     },
     {
       "entityType": "obstacle",
@@ -3224,7 +3620,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f62"
+      "_id": "6b0b34ab90119822a5e2b94b"
     },
     {
       "entityType": "obstacle",
@@ -3242,7 +3638,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f63"
+      "_id": "6b0b34ab90119822a5e2b94c"
     },
     {
       "entityType": "obstacle",
@@ -3260,7 +3656,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f64"
+      "_id": "6b0b34ab90119822a5e2b94d"
     },
     {
       "entityType": "obstacle",
@@ -3278,7 +3674,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f65"
+      "_id": "6b0b34ab90119822a5e2b94e"
     },
     {
       "entityType": "obstacle",
@@ -3296,7 +3692,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f66"
+      "_id": "6b0b34ab90119822a5e2b94f"
     },
     {
       "entityType": "obstacle",
@@ -3314,7 +3710,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f67"
+      "_id": "6b0b34ab90119822a5e2b950"
     },
     {
       "entityType": "obstacle",
@@ -3332,7 +3728,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f68"
+      "_id": "6b0b34ab90119822a5e2b951"
     },
     {
       "entityType": "floor",
@@ -3350,7 +3746,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f69"
+      "_id": "6b0b34ab90119822a5e2b952"
     },
     {
       "entityType": "floor",
@@ -3368,7 +3764,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f6a"
+      "_id": "6b0b34ab90119822a5e2b953"
     },
     {
       "entityType": "portal",
@@ -3379,14 +3775,14 @@
       "dimY": 4,
       "color": "rgba(255, 0, 0, 1)",
       "objectLayerItemIds": [
-        "amethyst-grass-portal"
+        "violet-gate"
       ],
       "portalSubtype": "",
       "spawnRadius": 0,
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f6b"
+      "_id": "6b0b34ab90119822a5e2b954"
     },
     {
       "entityType": "portal",
@@ -3397,14 +3793,14 @@
       "dimY": 5,
       "color": "rgba(255, 0, 0, 1)",
       "objectLayerItemIds": [
-        "amethyst-grass-portal"
+        "violet-gate"
       ],
       "portalSubtype": "",
       "spawnRadius": 0,
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f6c"
+      "_id": "6b0b34ab90119822a5e2b955"
     },
     {
       "entityType": "obstacle",
@@ -3422,7 +3818,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f6d"
+      "_id": "6b0b34ab90119822a5e2b956"
     },
     {
       "entityType": "obstacle",
@@ -3440,7 +3836,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f6e"
+      "_id": "6b0b34ab90119822a5e2b957"
     },
     {
       "entityType": "obstacle",
@@ -3458,7 +3854,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f6f"
+      "_id": "6b0b34ab90119822a5e2b958"
     },
     {
       "entityType": "obstacle",
@@ -3476,7 +3872,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f70"
+      "_id": "6b0b34ab90119822a5e2b959"
     },
     {
       "entityType": "obstacle",
@@ -3494,7 +3890,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f71"
+      "_id": "6b0b34ab90119822a5e2b95a"
     },
     {
       "entityType": "obstacle",
@@ -3512,7 +3908,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f72"
+      "_id": "6b0b34ab90119822a5e2b95b"
     },
     {
       "entityType": "obstacle",
@@ -3530,7 +3926,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f73"
+      "_id": "6b0b34ab90119822a5e2b95c"
     },
     {
       "entityType": "bot",
@@ -3548,7 +3944,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f74"
+      "_id": "6b0b34ab90119822a5e2b95d"
     },
     {
       "entityType": "bot",
@@ -3566,7 +3962,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f75"
+      "_id": "6b0b34ab90119822a5e2b95e"
     },
     {
       "entityType": "bot",
@@ -3584,7 +3980,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f76"
+      "_id": "6b0b34ab90119822a5e2b95f"
     },
     {
       "entityType": "foreground",
@@ -3602,7 +3998,7 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f77"
+      "_id": "6b0b34ab90119822a5e2b960"
     },
     {
       "entityType": "foreground",
@@ -3620,26 +4016,357 @@
       "aggroRange": 0,
       "maxLife": 0,
       "lifeRegen": 0,
-      "_id": "6abce5ab9a9111c19e188f78"
+      "_id": "6b0b34ab90119822a5e2b961"
+    },
+    {
+      "entityType": "bot",
+      "respawnDurationMs": 3000,
+      "initCellX": 51,
+      "initCellY": 0,
+      "dimX": 2,
+      "dimY": 2,
+      "color": "rgba(255, 128, 0, 1)",
+      "objectLayerItemIds": [
+        "elara-voss-kalu",
+        "violet-spore-gland"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b962"
+    },
+    {
+      "entityType": "bot",
+      "respawnDurationMs": 3000,
+      "initCellX": 27,
+      "initCellY": 3,
+      "dimX": 2,
+      "dimY": 2,
+      "color": "rgba(255, 128, 0, 1)",
+      "objectLayerItemIds": [
+        "elara-voss-kalu",
+        "violet-spore-gland"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b963"
+    },
+    {
+      "entityType": "bot",
+      "respawnDurationMs": 3000,
+      "initCellX": 21,
+      "initCellY": 49,
+      "dimX": 2,
+      "dimY": 2,
+      "color": "rgba(255, 128, 0, 1)",
+      "objectLayerItemIds": [
+        "elara-voss-kalu",
+        "violet-spore-gland"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b964"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 58,
+      "initCellY": 11,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b965"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 36,
+      "initCellY": 3,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b966"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 2,
+      "initCellY": 62,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b967"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 3,
+      "initCellY": 29,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b968"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 29,
+      "initCellY": 24,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b969"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 0,
+      "initCellY": 37,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b96a"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 17,
+      "initCellY": 17,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall-crown"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b96b"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 19,
+      "initCellY": 39,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall-crown"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b96c"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 59,
+      "initCellY": 1,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall-worn"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b96d"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 38,
+      "initCellY": 17,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall-worn"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b96e"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 46,
+      "initCellY": 21,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall-worn"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b96f"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 16,
+      "initCellY": 62,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "array-wall-worn"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b970"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 36,
+      "initCellY": 62,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "violet-growth-knot"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b971"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 19,
+      "initCellY": 0,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "violet-growth-knot"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b972"
+    },
+    {
+      "entityType": "obstacle",
+      "respawnDurationMs": 3000,
+      "initCellX": 25,
+      "initCellY": 34,
+      "dimX": 3,
+      "dimY": 3,
+      "color": "rgba(80, 80, 80, 1)",
+      "objectLayerItemIds": [
+        "violet-growth-knot"
+      ],
+      "portalSubtype": "",
+      "spawnRadius": 0,
+      "aggroRange": 0,
+      "maxLife": 0,
+      "lifeRegen": 0,
+      "_id": "6b0b34ab90119822a5e2b973"
     }
   ],
   "tags": [
-    "sap",
-    "logic",
-    "array"
+    "violet-strata",
+    "frontier-colonies"
   ],
   "status": "unlisted",
   "thumbnail": "6abce5ab9a9111c19e188d1b",
-  "preview": "6abd0a4ee75b643cbdbb6a81",
-  "media": null,
+  "preview": "6b0b34ac90119822a5e2b974",
+  "media": {
+    "revision": 7,
+    "status": "ready",
+    "error": "",
+    "at": "2026-11-28T20:08:12.271Z"
+  },
   "worldX": null,
   "worldY": null,
-  "gridX": 64,
-  "gridY": 64,
+  "gridX": 65,
+  "gridY": 65,
   "cellWidth": 15,
   "cellHeight": 15,
-  "revision": 5,
+  "revision": 7,
   "createdAt": "2026-06-27T19:25:52.252Z",
-  "updatedAt": "2026-06-27T19:25:52.252Z",
+  "updatedAt": "2026-11-28T20:08:11.939Z",
   "__v": 0
 }

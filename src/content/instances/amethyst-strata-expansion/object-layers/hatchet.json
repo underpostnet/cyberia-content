@@ -1,5 +1,5 @@
 {
-  "_id": "6ae37101193d8ac05776f573",
+  "_id": "6b0aee8a4660e7bc1a9298f0",
   "schemaVersion": 1,
   "profile": {
     "id": "cyberia",
@@ -21,15 +21,15 @@
       "utility": 3
     },
     "render": {
-      "cid": "",
-      "metadataCid": ""
+      "cid": "bafkreifttolp23gzq754edfga4xkrc6qqjzfzvmcha2mudbcmm4zt77hpy",
+      "metadataCid": "bafkreihqf3xmvmwdakufqbvl3ivyufwlumgu5j2h7mwjpym7ezqf7hjwty"
     }
   },
-  "cid": "bafkreib2bhiyj6bntrcwe4ezhtxio7quwvbueaw7fyexgt3mqza65m27fq",
-  "contentHash": "3a09d184f82d9c456270993cee877e14b5434202df2e09734f6c8641eeb35f2c",
-  "createdBy": "",
+  "cid": "bafkreieklvhhd5llhpc5gx52wwwn4udgagpjgmm4aeinuxnmxoipojaxei",
+  "contentHash": "8a5d4e71f56b3bc5d35fbab5acde5066019e93319c0110da5dacbb90f7241722",
+  "createdBy": "system:saga-auto-run",
   "archivedAt": null,
-  "createdAt": "2026-11-12T02:12:46.671Z",
-  "updatedAt": "2026-11-12T02:12:46.967Z",
+  "createdAt": "2026-11-28T19:51:09.176Z",
+  "updatedAt": "2026-11-28T19:51:09.201Z",
   "__v": 0
 }

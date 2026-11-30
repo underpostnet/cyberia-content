@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1244",
+    "code": "default-instance-diver",
+    "order": 0,
+    "speaker": "Instance Diver",
+    "text": "I left my body on a cot two layers down. It is safe. I think it is safe.",
+    "mood": "sad",
+    "createdAt": "2026-11-28T15:05:30.406Z",
+    "updatedAt": "2026-11-28T15:05:30.406Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aedbabed4f521905d1245",
+    "code": "default-instance-diver",
+    "order": 1,
+    "speaker": "Instance Diver",
+    "text": "The archive remembers you differently than you do. Do not argue with it.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.406Z",
+    "updatedAt": "2026-11-28T15:05:30.406Z",
+    "__v": 0
+  }
+]

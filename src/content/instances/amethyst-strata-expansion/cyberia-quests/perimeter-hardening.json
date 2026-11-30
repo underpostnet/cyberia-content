@@ -4,7 +4,7 @@
   "sourceCellY": 14,
   "code": "perimeter-hardening",
   "title": "Perimeter Hardening",
-  "description": "Atlas security is deploying reinforced bark-composite plating to stabilize the boundary. Scavenge the necessary materials from recent combat zones to assist in the deployment.",
+  "description": "Atlas security is deploying reinforced bark-composite plating to stabilize the boundary. Kaelen Thon-Zheng crafts it at the Border-Watch Workshop from violet node cores and purplish sap: bring the finished plating to the checkpoint.",
   "prerequisiteCodes": [
     "knot-node-neutralization"
   ],
@@ -14,28 +14,28 @@
   "steps": [
     {
       "id": "scavenge-plating",
-      "description": "Collect discarded plating from the skirmish sites.",
+      "description": "Craft composite bark plating at the Border-Watch Workshop and bring it to the checkpoint.",
       "objectives": [
         {
           "type": "collect",
           "itemId": "composite-bark-plating",
           "quantity": 10,
-          "_id": "6ac91f26b16aad2b651a77f2"
+          "_id": "6b0b349e90119822a5e2b620"
         }
       ],
-      "_id": "6ac91f26b16aad2b651a77f1"
+      "_id": "6b0b349e90119822a5e2b61f"
     }
   ],
   "rewards": [
     {
-      "itemId": "biometric-masking-array",
-      "quantity": 1,
-      "_id": "6ac91f26b16aad2b651a77f3"
+      "itemId": "coin",
+      "quantity": 120,
+      "_id": "6b0b349e90119822a5e2b61e"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "_id": "6ac91f26b16aad2b651a77f0",
   "createdAt": "2026-10-09T17:06:46.985Z",
-  "updatedAt": "2026-10-09T17:06:46.985Z",
+  "updatedAt": "2026-11-28T20:07:58.993Z",
   "__v": 0
 }

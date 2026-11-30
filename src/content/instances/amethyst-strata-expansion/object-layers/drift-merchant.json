@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309ac8612a79411a4d94",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "drift-merchant",
+      "type": "skin",
+      "description": "A traveling trader in a green coat with a white scarf and a red trade badge.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 7,
+      "agility": 8,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreihbeoy6jrvzuvc4phovswujmmy2w4wzltqlaeghb2wougjj2ldyhq",
+  "contentHash": "e123b1e4c6b9a545c79dd595a896331ab72d95ce0b010c70eacea1929d2c783c",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:50.694Z",
+  "updatedAt": "2026-11-28T19:50:50.743Z",
+  "__v": 0
+}

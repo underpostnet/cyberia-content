@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1238",
+    "code": "default-atlas-cartographer",
+    "order": 0,
+    "speaker": "Atlas Cartographer",
+    "text": "Hold still. This crossing drifted four cells since last cycle, and my charts disagree with the ground.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.389Z",
+    "updatedAt": "2026-11-28T15:05:30.389Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aedbabed4f521905d1239",
+    "code": "default-atlas-cartographer",
+    "order": 1,
+    "speaker": "Atlas Cartographer",
+    "text": "If you find a gate that is not on my map, tell me before you step through it.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.389Z",
+    "updatedAt": "2026-11-28T15:05:30.389Z",
+    "__v": 0
+  }
+]

@@ -9,7 +9,7 @@
     {
       "questCode": "the-bloom-reclamation",
       "dialogCode": "quest-talk-the-bloom-reclamation",
-      "_id": "6ac54933c06bbae4af1bad34"
+      "_id": "6b0b349f90119822a5e2b627"
     }
   ],
   "shopItems": [],
@@ -19,40 +19,49 @@
         {
           "itemId": "composite-bark-plating",
           "qty": 1,
-          "_id": "6ac54933c06bbae4af1bad36"
+          "_id": "6b0b349f90119822a5e2b624"
         }
       ],
       "ingredients": [
         {
-          "itemId": "violet-growth-knot",
+          "itemId": "violet-node-core",
           "qty": 3,
-          "_id": "6ac54933c06bbae4af1bad37"
+          "_id": "6b0b349f90119822a5e2b625"
         },
         {
           "itemId": "purplish-sap-vial",
           "qty": 1,
-          "_id": "6ac54933c06bbae4af1bad38"
+          "_id": "6b0b349f90119822a5e2b626"
         }
       ],
       "craftTimeMs": 3000,
-      "_id": "6ac54933c06bbae4af1bad35"
+      "_id": "6b0b349f90119822a5e2b623"
     }
   ],
   "storageSlots": 6,
-  "buybackItems": [],
-  "burnItems": [],
+  "buybackItems": [
+    "composite-bark-plating",
+    "purplish-sap-vial"
+  ],
+  "burnItems": [
+    "violet-node-core"
+  ],
   "market": {
-    "marketCode": "",
-    "selection": "policy",
-    "itemIds": [],
+    "marketCode": "frontier-exchange",
+    "selection": "items",
+    "itemIds": [
+      "composite-bark-plating",
+      "violet-node-core",
+      "purplish-sap-vial"
+    ],
     "listingModes": [
       "fixed",
       "auction"
     ]
   },
-  "revision": 1,
+  "revision": 2,
   "_id": "6ac54933c06bbae4af1bad33",
   "createdAt": "2026-10-06T19:17:07.153Z",
-  "updatedAt": "2026-10-06T19:17:07.153Z",
+  "updatedAt": "2026-11-28T20:07:59.011Z",
   "__v": 0
 }

@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1231",
+    "code": "default-thrown-hatchet",
+    "order": 0,
+    "speaker": "Thrown Hatchet",
+    "text": "A hatchet spinning through the air.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.375Z",
+    "updatedAt": "2026-11-28T15:05:30.375Z",
+    "__v": 0
+  }
+]

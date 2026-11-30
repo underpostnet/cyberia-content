@@ -1,10 +1,10 @@
 {
-  "code": "standard",
+  "code": "amethyst-strata-expansion",
   "currency": {
     "code": "coin",
     "maxBalance": 4294967295
   },
-  "description": "The coin economy the frontier worlds share: spawn wallets, kill drops, fees, and what merchants buy back and burn.",
+  "description": "The coin economy of the Amethyst Strata expansion: the standard frontier rules, with bark-plating buybacks, sap buybacks and node-core burns for the border workshop.",
   "fees": {
     "portal": 0,
     "craft": 0
@@ -19,7 +19,7 @@
     "craftSurcharge": 0,
     "market": false
   },
-  "name": "Standard Economy",
+  "name": "Amethyst Strata Expansion Economy",
   "rules": {
     "botSpawnCoins": 50,
     "playerSpawnCoins": 50,
@@ -30,6 +30,12 @@
   },
   "status": "active",
   "items": [
+    {
+      "itemId": "composite-bark-plating",
+      "buyback": true,
+      "buybackPayout": 6,
+      "market": true
+    },
     {
       "itemId": "hatchet",
       "buyback": true,
@@ -44,6 +50,12 @@
       ]
     },
     {
+      "itemId": "purplish-sap-vial",
+      "buyback": true,
+      "buybackPayout": 1,
+      "market": true
+    },
+    {
       "itemId": "rustbark-log",
       "buyback": true,
       "buybackPayout": 1
@@ -52,6 +64,12 @@
       "itemId": "scrap-alloy",
       "buyback": true,
       "buybackPayout": 2
+    },
+    {
+      "itemId": "violet-node-core",
+      "burn": true,
+      "burnCoinFee": 1,
+      "market": true
     }
   ]
 }

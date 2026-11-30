@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d26",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "ruin-meadow-buttercups",
+      "type": "floor",
+      "description": "Meadow grass dotted with yellow buttercups.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreiddxpnwnz7oblrgrsf23skpvtyivgudpo3xcke535jnjbfho572ra",
+  "contentHash": "63bbdb66e7ee0ae268c8badc94facf08a9a837bb771289ddf52d484a7777fa88",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.358Z",
+  "updatedAt": "2026-11-28T19:50:46.385Z",
+  "__v": 0
+}

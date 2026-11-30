@@ -4,12 +4,14 @@
   "liveItemIds": [
     "knot-node-terminal"
   ],
-  "deadItemIds": [],
+  "deadItemIds": [
+    "fragmentation"
+  ],
   "dropItemIds": [],
   "inventoryItemsIds": [],
   "overrideItemsIdsState": [],
   "behavior": "provider-static",
   "createdAt": "2026-06-30T23:55:42.043Z",
-  "updatedAt": "2026-06-30T23:55:42.043Z",
+  "updatedAt": "2026-11-28T20:07:58.984Z",
   "__v": 0
 }

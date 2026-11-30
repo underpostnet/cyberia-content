@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d1e",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "deck-grating",
+      "type": "floor",
+      "description": "Steel grating of fortress decks with stenciled lane marks.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreidfej73jl2xmoegxvwl6nzy4j7ch2qrlcc6kj4s67qrx6m6367fka",
+  "contentHash": "65227fb4af5763886bd6cbf3738e27e23ea115885e52792f7e11bf99edfbe550",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.191Z",
+  "updatedAt": "2026-11-28T19:50:46.219Z",
+  "__v": 0
+}

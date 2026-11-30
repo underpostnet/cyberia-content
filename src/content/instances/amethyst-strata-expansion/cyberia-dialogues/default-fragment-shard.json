@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1235",
+    "code": "default-fragment-shard",
+    "order": 0,
+    "speaker": "Fragment Shard",
+    "text": "A shard of breach glass that hums when held near a crossing.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.383Z",
+    "updatedAt": "2026-11-28T15:05:30.383Z",
+    "__v": 0
+  }
+]

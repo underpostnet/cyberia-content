@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309cc8612a79411a4db2",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "survey-scanner",
+      "type": "resource",
+      "description": "A handheld scanner that maps terrain and traces crossings between layers.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreib5cpeq2257secsghkyb5oebmeoaqefg3nmqtnqga4j2lvlkok6xa",
+  "contentHash": "3d13c90d6bbf9105231d580f5c40b08e0408536dac84db030389d2eab5395eb8",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:52.360Z",
+  "updatedAt": "2026-11-28T19:50:52.449Z",
+  "__v": 0
+}

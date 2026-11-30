@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309ac8612a79411a4d8e",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "clan-elder",
+      "type": "skin",
+      "description": "An old Mutagen with chitin plates along the arms, wrapped in a patched yellow shawl.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 12,
+      "agility": -3,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreif2hk25bh6w7nucfrhajqaynssgvzhjjt2sznn7z66mw7bki5dhly",
+  "contentHash": "ba3ab5d09fd6fb6822c4e04c0186ca46ae4e94cf52cb5bfcfbccb7c2a474675e",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:50.557Z",
+  "updatedAt": "2026-11-28T19:50:50.584Z",
+  "__v": 0
+}

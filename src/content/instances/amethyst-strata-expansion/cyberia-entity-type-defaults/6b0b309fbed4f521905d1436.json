@@ -1,0 +1,32 @@
+{
+  "_id": "6b0b309fbed4f521905d1436",
+  "entityType": "bot",
+  "liveItemIds": [
+    "elara-voss-kalu",
+    "violet-spore-gland"
+  ],
+  "__v": 0,
+  "behavior": "hostile",
+  "createdAt": "2026-11-28T19:50:55.620Z",
+  "deadItemIds": [
+    "fragmentation"
+  ],
+  "dropItemIds": [
+    "violet-node-core",
+    "purplish-sap-vial"
+  ],
+  "inventoryItemsIds": [],
+  "overrideItemsIdsState": [
+    {
+      "itemId": "violet-node-core",
+      "quantity": 1,
+      "dropChance": 0.5
+    },
+    {
+      "itemId": "purplish-sap-vial",
+      "quantity": 1,
+      "dropChance": 0.4
+    }
+  ],
+  "updatedAt": "2026-11-28T19:50:55.620Z"
+}

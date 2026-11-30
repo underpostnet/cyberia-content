@@ -1,0 +1,16 @@
+{
+  "_id": "6b0aedbabed4f521905d1204",
+  "triggerItemId": "scrap-maul",
+  "skills": [
+    {
+      "skillId": "hatchet-throw",
+      "logicEventId": "projectile",
+      "name": "Hatchet Throw",
+      "description": "Throws a spinning hatchet toward the target.",
+      "summonedEntityItemId": "thrown-hatchet"
+    }
+  ],
+  "createdAt": "2026-11-28T15:05:30.273Z",
+  "updatedAt": "2026-11-28T15:05:30.273Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309bc8612a79411a4d9e",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "instance-diver",
+      "type": "skin",
+      "description": "A quiet diver with dark brown hair and pale skin, dressed plainly for long hours in an Instance.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 0,
+      "agility": 8,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreiezikr5btjbi3oxwakrtz3szyfdtaetvy6u2afqebd3y7tvsrhs6m",
+  "contentHash": "9942a3d0cd2146dd7b01519e772ce0a398093ae3d4d00b02047bc7e75944f2f3",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:51.362Z",
+  "updatedAt": "2026-11-28T19:50:51.448Z",
+  "__v": 0
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d18",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "ash-crust",
+      "type": "floor",
+      "description": "A crust of grey ash over dead soil, cracked in hexagons where it dried.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreie7nzpgafefdzzcpzs3na7dmh3eotdbm3vlgz3cate4gfud66rn3y",
+  "contentHash": "9f6e5e6014851e7227e65b683e361f6474c6166eab3676204c9c31683f7a2dde",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.058Z",
+  "updatedAt": "2026-11-28T19:50:46.088Z",
+  "__v": 0
+}

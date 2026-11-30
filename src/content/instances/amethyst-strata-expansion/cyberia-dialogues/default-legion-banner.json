@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d121b",
+    "code": "default-legion-banner",
+    "order": 0,
+    "speaker": "Legion Banner",
+    "text": "A red Iron Legion banner on a steel pole, marking a garrison or checkpoint.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.331Z",
+    "updatedAt": "2026-11-28T15:05:30.331Z",
+    "__v": 0
+  }
+]

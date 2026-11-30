@@ -1,0 +1,35 @@
+{
+  "code": "frontier-exchange",
+  "name": "Frontier Exchange",
+  "description": "The common exchange of the frontier worlds: fixed-price sales and timed auctions between players of one universe.",
+  "status": "active",
+  "revision": 2,
+  "scope": "universe",
+  "currencyCode": "coin",
+  "modes": [
+    "fixed",
+    "auction"
+  ],
+  "hours": [
+    1,
+    12,
+    48
+  ],
+  "auction": {
+    "raisePercent": 5,
+    "minRaise": 1
+  },
+  "fees": {
+    "listing": 0,
+    "sale": 0
+  },
+  "limits": {
+    "priceMin": 1,
+    "priceMax": 1000000000,
+    "listingsPerPlayer": 20
+  },
+  "_id": "6b0b309dbed4f521905d1433",
+  "createdAt": "2026-11-28T19:50:53.215Z",
+  "updatedAt": "2026-11-28T19:51:38.692Z",
+  "__v": 0
+}

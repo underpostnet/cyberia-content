@@ -1,8 +1,8 @@
 {
-  "_id": "6af520a50aa5a7585e7942ba",
+  "_id": "6b0b30b6bed4f521905d1560",
   "objectLayerCid": "bafkreiaj6dzlvytdfaurvzzfmuggqc4qrqhr7gk5cz3sad73zhgzizkyam",
   "__v": 0,
-  "createdAt": "2026-11-12T02:12:53.787Z",
+  "createdAt": "2026-11-28T19:51:18.551Z",
   "format": "indexed8",
   "frameDurationMs": 900,
   "frames": {
@@ -29,6 +29,6 @@
     "#9c6adbff"
   ],
   "revision": 1,
-  "updatedAt": "2026-11-12T02:12:53.787Z",
+  "updatedAt": "2026-11-28T19:51:18.551Z",
   "width": 16
 }

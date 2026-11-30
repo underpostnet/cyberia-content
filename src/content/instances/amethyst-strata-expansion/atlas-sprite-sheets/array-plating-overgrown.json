@@ -1,0 +1,62 @@
+{
+  "_id": "6b0b3385bed4f521905d15ee",
+  "objectLayerCid": "bafkreielxcpp52dw46dr5qq6xvnhqt4msq2ihczpmbn3d7rmy76u3rlfu4",
+  "__v": 0,
+  "createdAt": "2026-11-28T20:03:17.017Z",
+  "fileId": "d6703c54f2d92d7cd1e20259",
+  "idlePreviewFileId": "e306c5cd0ec67689841eca19",
+  "metadata": {
+    "itemKey": "array-plating-overgrown",
+    "atlasWidth": 48,
+    "atlasHeight": 48,
+    "cellPixelDim": 1,
+    "upscaleFactor": 20,
+    "frame_duration": 1000,
+    "frames": {
+      "up_idle": [],
+      "down_idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "right_idle": [],
+      "left_idle": [],
+      "up_right_idle": [],
+      "down_right_idle": [],
+      "up_left_idle": [],
+      "down_left_idle": [],
+      "default_idle": [
+        {
+          "x": 24,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "up_walking": [],
+      "down_walking": [],
+      "right_walking": [],
+      "left_walking": [],
+      "up_right_walking": [],
+      "down_right_walking": [],
+      "up_left_walking": [],
+      "down_left_walking": [],
+      "none_idle": [
+        {
+          "x": 0,
+          "y": 24,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-28T20:03:17.017Z",
+  "upscaleFileId": "0fe290b96d63d7b348d83cc5"
+}

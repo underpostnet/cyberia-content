@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3097c8612a79411a4d44",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "collapsed-tower",
+      "type": "obstacle",
+      "description": "The broken base of a pre-Cataclysm tower, its floors pancaked into a slope of concrete.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreialco3ejbod5xv6xxbioeq4mmux2pyvj7ew6qgvw55dfsv27kdyry",
+  "contentHash": "0b13b64485c3edebebdc287121c63297d3f154fc96f40d5b77a32cabafa8788e",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:47.164Z",
+  "updatedAt": "2026-11-28T19:50:47.241Z",
+  "__v": 0
+}

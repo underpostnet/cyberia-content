@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d121f",
+    "code": "default-rust-boulder-split",
+    "order": 0,
+    "speaker": "Split Rust Boulder",
+    "text": "A rust boulder broken in two by frost or old blasts.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.339Z",
+    "updatedAt": "2026-11-28T15:05:30.339Z",
+    "__v": 0
+  }
+]

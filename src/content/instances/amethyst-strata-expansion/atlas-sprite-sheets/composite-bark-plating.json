@@ -1,0 +1,62 @@
+{
+  "_id": "6b0b336cbed4f521905d15ca",
+  "objectLayerCid": "bafkreiccbe4of23seraxr637zma7depx7pfj27r3pb47dlcgziffrqmucm",
+  "__v": 0,
+  "createdAt": "2026-11-28T20:02:52.582Z",
+  "fileId": "384bacc5094cecb0bb919dae",
+  "idlePreviewFileId": "a2bb150a5baafa8719388175",
+  "metadata": {
+    "itemKey": "composite-bark-plating",
+    "atlasWidth": 48,
+    "atlasHeight": 48,
+    "cellPixelDim": 1,
+    "upscaleFactor": 20,
+    "frame_duration": 500,
+    "frames": {
+      "up_idle": [],
+      "down_idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "right_idle": [],
+      "left_idle": [],
+      "up_right_idle": [],
+      "down_right_idle": [],
+      "up_left_idle": [],
+      "down_left_idle": [],
+      "default_idle": [
+        {
+          "x": 24,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "up_walking": [],
+      "down_walking": [],
+      "right_walking": [],
+      "left_walking": [],
+      "up_right_walking": [],
+      "down_right_walking": [],
+      "up_left_walking": [],
+      "down_left_walking": [],
+      "none_idle": [
+        {
+          "x": 0,
+          "y": 24,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-28T20:02:52.582Z",
+  "upscaleFileId": "3de3ebcb7cb3645a66bd0c2e"
+}

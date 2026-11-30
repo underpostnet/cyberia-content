@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3097c8612a79411a4d48",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "vault-door",
+      "type": "obstacle",
+      "description": "The sealed round door of a pre-Cataclysm bunker, set into a slope of concrete.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreihnig7bfdai4652de6ljdpjjrllqkrn26amrt2tbfwuzgpsa5sdoa",
+  "contentHash": "ed41be128c08e7bba193cb48de94c56b82a2dd780c8cf53096d4c99f20764370",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:47.291Z",
+  "updatedAt": "2026-11-28T19:50:47.341Z",
+  "__v": 0
+}

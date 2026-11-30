@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309bc8612a79411a4d9c",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "harmony-speaker",
+      "type": "skin",
+      "description": "The elected voice of the Harmony Enclaves in a yellow travel cloak sewn with every member clan mark.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 8,
+      "agility": 3,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 5
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreidzfnyttoyxtgcwdzlwzpnmnmyls3aftxwolkdh4osrfd5b6ic7jy",
+  "contentHash": "792b7139bb17998561e576cbdac6b30b96c059dece5a867e3a5128fa1f205f4e",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:51.263Z",
+  "updatedAt": "2026-11-28T19:50:51.351Z",
+  "__v": 0
+}

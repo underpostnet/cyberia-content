@@ -1,6 +1,5 @@
 {
-  "schemaVersion": 2,
-  "foundationVersion": "2.0.0",
+  "schemaVersion": 3,
   "saga": {
     "code": "amethyst-strata-expansion",
     "name": "The Violet-Flora Strata",
@@ -19,6 +18,7 @@
     "floor.frontier-grass",
     "floor.violet-undergrowth",
     "floor.violet-undergrowth-dense",
+    "market.frontier-exchange",
     "origin.baseline-human",
     "origin.mutagen",
     "origin.synthetic",
@@ -33,6 +33,17 @@
     "tree.veinwood"
   ],
   "definitions": [
+    {
+      "id": "ability.spore-burst",
+      "name": "Spore Burst",
+      "description": "Bursts a spore cloud toward the target. Spawn chance and lifetime scale with Intelligence and Range.",
+      "role": "The ranged attack of the violet spore gland.",
+      "logicEventId": "projectile",
+      "summons": "projectile.biometric-masking-array",
+      "effects": [
+        "effect.kinetic-damage"
+      ]
+    },
     {
       "id": "ability.spore-suppression-volley",
       "name": "Spore Suppression Volley",
@@ -70,8 +81,17 @@
     {
       "id": "action.interact-thon-zheng",
       "name": "Border-Watch Workshop",
-      "description": "Kaelen Thon-Zheng's workshop, where growth knots and sap become bark plating.",
+      "description": "Kaelen Thon-Zheng's workshop, where node cores and sap become bark plating.",
       "role": "Crafts composite bark plating and offers the bloom reclamation.",
+      "tags": [
+        "instance-market"
+      ],
+      "relations": [
+        {
+          "type": "trades-with",
+          "target": "market.frontier-exchange"
+        }
+      ],
       "provider": "character.thon-zheng",
       "recipes": [
         {
@@ -83,7 +103,7 @@
           ],
           "ingredients": [
             {
-              "item": "vegetation.violet-growth-knot",
+              "item": "resource.violet-node-core",
               "quantity": 3
             },
             {
@@ -94,7 +114,27 @@
           "timeMs": 3000
         }
       ],
-      "storageSlots": 6
+      "storageSlots": 6,
+      "buyback": [
+        "armor.composite-bark-plating",
+        "resource.purplish-sap-vial"
+      ],
+      "burn": [
+        "resource.violet-node-core"
+      ],
+      "market": {
+        "market": "market.frontier-exchange",
+        "selection": "items",
+        "items": [
+          "armor.composite-bark-plating",
+          "resource.violet-node-core",
+          "resource.purplish-sap-vial"
+        ],
+        "listingModes": [
+          "fixed",
+          "auction"
+        ]
+      }
     },
     {
       "id": "action.interact-vossen-khyber",
@@ -115,7 +155,7 @@
       "id": "armor.composite-bark-plating",
       "name": "Composite Bark Plating",
       "description": "Protective gear fashioned from the hardened, indigo-hued stems of the local flora.",
-      "role": "The armor Atlas deploys along the buffer, crafted from growth knots and sap.",
+      "role": "The armor Atlas deploys along the buffer, crafted from node cores and sap.",
       "factions": [
         "faction.atlas-confederation"
       ],
@@ -136,7 +176,7 @@
       },
       "objectLayer": {
         "itemType": "breastplate",
-        "activable": false,
+        "activable": true,
         "stats": {
           "effect": 0,
           "resistance": 9,
@@ -159,7 +199,8 @@
       "archetype": "recurring",
       "voice": "Fragments of registry entries, spoken as if the forest were listening.",
       "loadout": [
-        "skin.elara-voss-kalu"
+        "skin.elara-voss-kalu",
+        "weapon.violet-spore-gland"
       ],
       "entity": {
         "type": "bot",
@@ -169,6 +210,11 @@
         "aggroRange": 8,
         "spawnRadius": 4,
         "drops": [
+          {
+            "item": "resource.violet-node-core",
+            "chance": 0.5,
+            "quantity": 1
+          },
           {
             "item": "resource.purplish-sap-vial",
             "chance": 0.4,
@@ -292,7 +338,7 @@
       "id": "map.amethyst-foliage-expanse",
       "name": "Amethyst Foliage Expanse",
       "description": "The deep interior of the forest, characterized by dense, violet-hued growth and the presence of divergent humanoids with chromatic skin shifts.",
-      "role": "The deep forest where the survey starts and the humanoid growths walk.",
+      "role": "The deep forest where the survey starts, the humanoid growths walk, and the sap sources stand.",
       "biome": "biome.violet-strata",
       "composition": [
         {
@@ -309,6 +355,10 @@
         },
         {
           "entity": "portal.violet-gate",
+          "count": 2
+        },
+        {
+          "entity": "resource.purplish-sap-vial",
           "count": 2
         },
         {
@@ -495,7 +545,7 @@
       },
       "objectLayer": {
         "itemType": "skill",
-        "activable": true,
+        "activable": false,
         "stats": {
           "effect": 6,
           "resistance": 5,
@@ -582,11 +632,11 @@
         },
         {
           "id": "harvest-nodes",
-          "description": "Recover the central growth nodes from the neutralized entities.",
+          "description": "Recover the node cores the neutralized humanoids carry.",
           "objectives": [
             {
               "type": "collect",
-              "target": "vegetation.violet-growth-knot",
+              "target": "resource.violet-node-core",
               "quantity": 1
             }
           ]
@@ -608,8 +658,8 @@
     {
       "id": "quest.perimeter-hardening",
       "name": "Perimeter Hardening",
-      "description": "Atlas security is deploying reinforced bark-composite plating to stabilize the boundary. Scavenge the necessary materials from recent combat zones to assist in the deployment.",
-      "role": "Gather the plating that reinforces the buffer.",
+      "description": "Atlas security is deploying reinforced bark-composite plating to stabilize the boundary. Kaelen Thon-Zheng crafts it at the Border-Watch Workshop from violet node cores and purplish sap: bring the finished plating to the checkpoint.",
+      "role": "Bring the crafted plating that reinforces the buffer.",
       "provider": "character.vossen-khyber",
       "prerequisites": [
         "quest.knot-node-neutralization"
@@ -620,7 +670,7 @@
       "steps": [
         {
           "id": "scavenge-plating",
-          "description": "Collect discarded plating from the skirmish sites.",
+          "description": "Craft composite bark plating at the Border-Watch Workshop and bring it to the checkpoint.",
           "objectives": [
             {
               "type": "collect",
@@ -632,8 +682,8 @@
       ],
       "rewards": [
         {
-          "item": "projectile.biometric-masking-array",
-          "quantity": 1
+          "item": "currency.coin",
+          "quantity": 120
         }
       ],
       "talk": [
@@ -682,7 +732,7 @@
       "id": "resource.purplish-sap-vial",
       "name": "Purplish Sap Vial",
       "description": "A viscous, violet fluid harvested from the rogue biomass, used in improvised biological stabilizers.",
-      "role": "The sample the buffer survey asks for, and an ingredient of bark plating.",
+      "role": "The sample the buffer survey asks for, and an ingredient of bark plating. Harvested from a sap source, it leaves a drained vial behind.",
       "locations": [
         "biome.violet-strata"
       ],
@@ -709,15 +759,25 @@
           "intelligence": 0,
           "utility": 0
         }
+      },
+      "harvest": {
+        "depleted": "resource.purplish-sap-vial-extracted",
+        "yields": "resource.purplish-sap-vial"
       }
     },
     {
       "id": "resource.purplish-sap-vial-extracted",
       "name": "Drained Sap Vial",
       "description": "A viscous, violet fluid harvested from the rogue biomass, used in improvised biological stabilizers.",
-      "role": "The depleted state of a sap source after its vial is taken.",
+      "role": "The depleted state of a sap source after its vial is taken; the harvest of purplish-sap-vial shows it.",
       "locations": [
         "biome.violet-strata"
+      ],
+      "relations": [
+        {
+          "type": "found-with",
+          "target": "resource.purplish-sap-vial"
+        }
       ],
       "artBrief": {
         "silhouette": "Small vial.",
@@ -737,6 +797,40 @@
         "stats": {
           "effect": 0,
           "resistance": 10,
+          "agility": 0,
+          "range": 0,
+          "intelligence": 0,
+          "utility": 0
+        }
+      }
+    },
+    {
+      "id": "resource.violet-node-core",
+      "name": "Violet Node Core",
+      "description": "The dense, pulsing seed-core a changed humanoid carries; it tethers the violet growth to the array.",
+      "role": "What the knot-node neutralization recovers from fallen humanoids, and an ingredient of bark plating.",
+      "locations": [
+        "biome.violet-strata"
+      ],
+      "artBrief": {
+        "silhouette": "Small round core with short root stubs.",
+        "detail": "A violet knot of tissue around a faint glowing seed.",
+        "distinctiveFeatures": [
+          "glowing seed",
+          "root stubs"
+        ],
+        "paletteDirection": "Violets #671596 to #8530b5, a pale green glow.",
+        "spriteScale": "One cell; drawn as an inventory icon and a dropped item.",
+        "matches": [
+          "vegetation.violet-growth-knot"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "resource",
+        "activable": false,
+        "stats": {
+          "effect": 0,
+          "resistance": 4,
           "agility": 0,
           "range": 0,
           "intelligence": 0,
@@ -878,7 +972,7 @@
       },
       "objectLayer": {
         "itemType": "skin",
-        "activable": false,
+        "activable": true,
         "stats": {
           "effect": 1,
           "resistance": 5,
@@ -918,7 +1012,7 @@
       },
       "objectLayer": {
         "itemType": "skin",
-        "activable": false,
+        "activable": true,
         "stats": {
           "effect": 1,
           "resistance": 6,
@@ -933,7 +1027,7 @@
       "id": "vegetation.violet-growth-knot",
       "name": "Violet Growth Knot",
       "description": "A dense, pulsating mass of purple-pigmented biomass that obstructs navigation through the undergrowth.",
-      "role": "The growth nodes that anchor the violet phenotype; they block paths and are harvested once neutralized.",
+      "role": "The growth nodes that anchor the violet phenotype and block paths through the undergrowth.",
       "locations": [
         "biome.violet-strata"
       ],
@@ -1004,6 +1098,47 @@
       },
       "abilities": [
         "ability.spore-suppression-volley"
+      ]
+    },
+    {
+      "id": "weapon.violet-spore-gland",
+      "name": "Violet Spore Gland",
+      "description": "A swollen violet growth on the forearm of a changed registrar; it bursts spore clouds at whoever comes near.",
+      "role": "The weapon the violet humanoids attack with.",
+      "locations": [
+        "biome.violet-strata"
+      ],
+      "artBrief": {
+        "silhouette": "Bulbous growth wrapped around a forearm.",
+        "detail": "Violet tissue with open pores that leak green-violet spores.",
+        "distinctiveFeatures": [
+          "open pores",
+          "spore haze"
+        ],
+        "paletteDirection": "Violets #671596 to #8530b5, sickly green spores.",
+        "spriteScale": "Worn by a 2×2 cell character; drawn over its skin.",
+        "requiredVariants": [
+          "8 directions, each with idle and walk frames (the Object Layer direction set)"
+        ],
+        "matches": [
+          "projectile.biometric-masking-array",
+          "skin.elara-voss-kalu"
+        ]
+      },
+      "objectLayer": {
+        "itemType": "weapon",
+        "activable": true,
+        "stats": {
+          "effect": 6,
+          "resistance": 0,
+          "agility": 0,
+          "range": 3,
+          "intelligence": 3,
+          "utility": 2
+        }
+      },
+      "abilities": [
+        "ability.spore-burst"
       ]
     }
   ]

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3097c8612a79411a4d52",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "dome-rib",
+      "type": "obstacle",
+      "description": "A curved support rib of a lunar dome where it meets the regolith.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreibhelhgntj4y7vllvgfwvkxkqlu4ploxt5ql3vmlu3zsmvlukdy44",
+  "contentHash": "2722ce66cd3cc7eab5d4c5b555754174e3d6ebcfb05eeac5d379932aba2878e7",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:47.761Z",
+  "updatedAt": "2026-11-28T19:50:47.790Z",
+  "__v": 0
+}

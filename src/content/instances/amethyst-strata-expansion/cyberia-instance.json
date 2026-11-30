@@ -13,7 +13,8 @@
     "amethyst-foliage-expanse",
     "athel-ferrum-outpost",
     "sap-logic-array",
-    "verdant-buffer-zone"
+    "verdant-buffer-zone",
+    "the-bloom-apex"
   ],
   "portals": [
     {
@@ -51,15 +52,6 @@
       "targetCellX": 53,
       "targetCellY": 5,
       "portalMode": "inter-portal"
-    },
-    {
-      "sourceMapCode": "amethyst-foliage-expanse",
-      "sourceCellX": 53,
-      "sourceCellY": 5,
-      "targetMapCode": "amethyst-foliage-expanse",
-      "targetCellX": -1,
-      "targetCellY": -1,
-      "portalMode": "intra-random"
     },
     {
       "sourceMapCode": "athel-ferrum-outpost",
@@ -105,9 +97,41 @@
       "targetCellX": -1,
       "targetCellY": -1,
       "portalMode": "intra-random"
+    },
+    {
+      "sourceMapCode": "amethyst-foliage-expanse",
+      "sourceCellX": 53,
+      "sourceCellY": 5,
+      "targetMapCode": "the-bloom-apex",
+      "targetCellX": -1,
+      "targetCellY": -1,
+      "portalMode": "inter-random"
+    },
+    {
+      "sourceMapCode": "the-bloom-apex",
+      "sourceCellX": 58,
+      "sourceCellY": 15,
+      "targetMapCode": "amethyst-foliage-expanse",
+      "targetCellX": -1,
+      "targetCellY": -1,
+      "portalMode": "inter-random"
+    },
+    {
+      "sourceMapCode": "the-bloom-apex",
+      "sourceCellX": 26,
+      "sourceCellY": 34,
+      "targetMapCode": "amethyst-foliage-expanse",
+      "targetCellX": -1,
+      "targetCellY": -1,
+      "portalMode": "inter-random"
     }
   ],
   "mapLayout": [
+    {
+      "mapCode": "amethyst-foliage-expanse",
+      "x": 0,
+      "y": 0
+    },
     {
       "mapCode": "athel-ferrum-outpost",
       "x": 2,
@@ -122,10 +146,15 @@
       "mapCode": "verdant-buffer-zone",
       "x": 1,
       "y": 1
+    },
+    {
+      "mapCode": "the-bloom-apex",
+      "x": 2,
+      "y": 0
     }
   ],
-  "preview": "6ad731bba2d6500b893f0866",
-  "previewKey": "ab301e03cb907db469c852f4202de12d",
+  "preview": "6b0b361d90119822a5e2bcd8",
+  "previewKey": "ddc6131bb052bd7e3a7102840bfe6161",
   "playerSpawn": {
     "sourceMapCode": "sap-logic-array",
     "sourceCellX": 35,
@@ -135,8 +164,8 @@
   "seed": "",
   "topologyMode": "procedural",
   "conf": "6a4019d98df0fac6c13c2168",
-  "revision": 14,
+  "revision": 15,
   "createdAt": "2026-06-27T18:13:51.301Z",
-  "updatedAt": "2026-11-13T11:13:57.056Z",
+  "updatedAt": "2026-11-28T20:08:40.071Z",
   "__v": 0
 }

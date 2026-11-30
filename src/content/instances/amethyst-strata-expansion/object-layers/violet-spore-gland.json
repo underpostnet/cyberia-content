@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b336d90119822a5e29b67",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "violet-spore-gland",
+      "type": "weapon",
+      "description": "A swollen violet growth on the forearm of a changed registrar; it bursts spore clouds at whoever comes near.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 6,
+      "resistance": 0,
+      "agility": 0,
+      "range": 3,
+      "intelligence": 3,
+      "utility": 2
+    },
+    "render": {
+      "cid": "bafkreiaxma733zvyyhhtkz4trdmws47mhuualpu7iv653ks5n6yuiwflzm",
+      "metadataCid": "bafkreifbbbjax6zi2tlfg6cnqwl2eewvs7uj23udczs5ms6qqvyjtqzfta"
+    }
+  },
+  "cid": "bafkreiesnlsi3if7iqag6kz3dmzzccboavnv7cqcevjsibsstwgyknhvii",
+  "contentHash": "926ae48da0bf44006f2b3b1b3391082e055b5f8a0225532406529d8d8534f542",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T20:02:53.132Z",
+  "updatedAt": "2026-11-28T20:08:01.955Z",
+  "__v": 0
+}

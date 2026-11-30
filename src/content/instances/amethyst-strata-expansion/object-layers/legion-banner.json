@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d38",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "legion-banner",
+      "type": "static",
+      "description": "A red Iron Legion banner on a steel pole, marking a garrison or checkpoint.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreiao7hampb2lrxzpyyhzcsrd2emqtx7rcbj3pn4g63xflikzau3gom",
+  "contentHash": "0ef9c0c7874b8df2fc60f914a23d11909dff11053b7b786f6ee55a1590536673",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.771Z",
+  "updatedAt": "2026-11-28T19:50:46.861Z",
+  "__v": 0
+}

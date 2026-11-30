@@ -1,0 +1,16 @@
+{
+  "_id": "6b0aedbabed4f521905d11ff",
+  "triggerItemId": "atlas-pistol-mk2",
+  "skills": [
+    {
+      "skillId": "pulse-shot",
+      "logicEventId": "projectile",
+      "name": "Pulse Shot",
+      "description": "Fires a cyan pulse round toward the target. Spawn chance and lifetime scale with Intelligence and Range.",
+      "summonedEntityItemId": "pulse-round"
+    }
+  ],
+  "createdAt": "2026-11-28T15:05:30.263Z",
+  "updatedAt": "2026-11-28T15:05:30.263Z",
+  "__v": 0
+}

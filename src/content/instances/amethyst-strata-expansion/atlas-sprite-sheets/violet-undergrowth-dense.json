@@ -1,0 +1,62 @@
+{
+  "_id": "6b0b336dbed4f521905d15e2",
+  "objectLayerCid": "bafkreiduoiruhpkgk42qhvljl24s3gpnog5hkucvxrhztne5fgatfcj6sm",
+  "__v": 0,
+  "createdAt": "2026-11-28T20:02:53.430Z",
+  "fileId": "38c66e24688cd1f4c121653c",
+  "idlePreviewFileId": "7289bc7e323be84d390fa56f",
+  "metadata": {
+    "itemKey": "violet-undergrowth-dense",
+    "atlasWidth": 48,
+    "atlasHeight": 48,
+    "cellPixelDim": 1,
+    "upscaleFactor": 20,
+    "frame_duration": 1000,
+    "frames": {
+      "up_idle": [],
+      "down_idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "right_idle": [],
+      "left_idle": [],
+      "up_right_idle": [],
+      "down_right_idle": [],
+      "up_left_idle": [],
+      "down_left_idle": [],
+      "default_idle": [
+        {
+          "x": 24,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ],
+      "up_walking": [],
+      "down_walking": [],
+      "right_walking": [],
+      "left_walking": [],
+      "up_right_walking": [],
+      "down_right_walking": [],
+      "up_left_walking": [],
+      "down_left_walking": [],
+      "none_idle": [
+        {
+          "x": 0,
+          "y": 24,
+          "width": 24,
+          "height": 24,
+          "frameIndex": 0
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-28T20:02:53.430Z",
+  "upscaleFileId": "68b500eff84a8e6ae92fb985"
+}

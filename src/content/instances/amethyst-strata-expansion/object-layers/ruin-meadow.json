@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d2c",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "ruin-meadow",
+      "type": "floor",
+      "description": "Emerald meadow grass that grew over the paved streets of a dead city.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreiambcgm3mugrolfvsng7licez2gtyelhcitnqm2pmzizljeep3v5m",
+  "contentHash": "0c088ccdb2868b965ac9a6fad02267469e08b389136c19a7b328cad2423f75eb",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.477Z",
+  "updatedAt": "2026-11-28T19:50:46.504Z",
+  "__v": 0
+}

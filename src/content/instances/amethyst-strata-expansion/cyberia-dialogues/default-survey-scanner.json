@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1250",
+    "code": "default-survey-scanner",
+    "order": 0,
+    "speaker": "Survey Scanner",
+    "text": "A handheld scanner that maps terrain and traces crossings between layers.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.426Z",
+    "updatedAt": "2026-11-28T15:05:30.426Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d3a",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "relay-dish",
+      "type": "foreground",
+      "description": "A tilted pre-Cataclysm satellite dish that still points at an empty sky.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreicivu4h4wg2hddtm6zs5hpgnucfv4tqb2kkdaybfmsk3t4p7kaj3q",
+  "contentHash": "48ad387e58da38c7367b32e9de66d045af2700e94a183012b24adcf8ffa809dc",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.873Z",
+  "updatedAt": "2026-11-28T19:50:46.956Z",
+  "__v": 0
+}

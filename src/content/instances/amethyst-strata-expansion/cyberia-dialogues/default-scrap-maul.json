@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1255",
+    "code": "default-scrap-maul",
+    "order": 0,
+    "speaker": "Scrap Maul",
+    "text": "A heavy maul welded from a pipe and an engine block.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.437Z",
+    "updatedAt": "2026-11-28T15:05:30.437Z",
+    "__v": 0
+  }
+]

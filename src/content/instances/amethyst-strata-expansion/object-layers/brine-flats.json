@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d1c",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "brine-flats",
+      "type": "floor",
+      "description": "Wet salt flats washed by chemical tides, with a teal film on the surface.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreibeqinz76vebphhnrub4llh64hhrj7gv4jw4xxznlbuyzgdcsbdde",
+  "contentHash": "24821b9ffaa40bce76c681e2d67f70e78a7e6af136e5ef96ac34c64c31482319",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.150Z",
+  "updatedAt": "2026-11-28T19:50:46.178Z",
+  "__v": 0
+}

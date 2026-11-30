@@ -1,13 +1,24 @@
 [
   {
-    "_id": "6a5c162a2e1dbf5a3a3087b6",
+    "_id": "6b0b349fbed4f521905d1601",
     "code": "quest-talk-buffer-drift-survey",
     "order": 0,
-    "speaker": "jiro-samsara-lin",
+    "__v": 0,
+    "createdAt": "2026-11-28T20:07:59.006Z",
+    "mood": "neutral",
+    "speaker": "Jiro Samsara-Lin",
+    "text": "The arboreal canopy is losing its hue. We need to map the extent of this chromatic drift before the greenery is lost entirely.",
+    "updatedAt": "2026-11-28T20:07:59.006Z"
+  },
+  {
+    "_id": "6b0b349fbed4f521905d1602",
+    "order": 1,
+    "code": "quest-talk-buffer-drift-survey",
+    "__v": 0,
+    "createdAt": "2026-11-28T20:07:59.006Z",
+    "mood": "neutral",
+    "speaker": "Jiro Samsara-Lin",
     "text": "The survey is done. The somatic shift is more widespread than the Atlas edicts suggested. It's not just the leaves; it's the roots themselves.",
-    "mood": "grim",
-    "createdAt": "2026-07-19T00:11:22.866Z",
-    "updatedAt": "2026-07-19T00:11:22.866Z",
-    "__v": 0
+    "updatedAt": "2026-11-28T20:07:59.006Z"
   }
 ]

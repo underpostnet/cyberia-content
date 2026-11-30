@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3096c8612a79411a4d28",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "ruin-meadow-lush",
+      "type": "floor",
+      "description": "Denser meadow grass where the old city drains still hold water.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreigdoqz524tos2x7haajw274vxnbnkbuoxdyvvlbwn33dsll32bzqm",
+  "contentHash": "c37433dd726e96aff38009b6bfcadda16a83475c78ad561b377b1c96bde83983",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:46.399Z",
+  "updatedAt": "2026-11-28T19:50:46.426Z",
+  "__v": 0
+}

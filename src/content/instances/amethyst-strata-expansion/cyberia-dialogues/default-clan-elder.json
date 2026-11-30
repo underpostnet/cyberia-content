@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d123a",
+    "code": "default-clan-elder",
+    "order": 0,
+    "speaker": "Clan Elder",
+    "text": "The ash taught my clan one law: share the water, and remember who shut the gate.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.391Z",
+    "updatedAt": "2026-11-28T15:05:30.391Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aedbabed4f521905d123b",
+    "code": "default-clan-elder",
+    "order": 1,
+    "speaker": "Clan Elder",
+    "text": "Zenith calls us contamination. The grass grows on us all the same.",
+    "mood": "sad",
+    "createdAt": "2026-11-28T15:05:30.391Z",
+    "updatedAt": "2026-11-28T15:05:30.391Z",
+    "__v": 0
+  }
+]

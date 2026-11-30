@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3097c8612a79411a4d40",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "rust-boulder-split",
+      "type": "obstacle",
+      "description": "A rust boulder broken in two by frost or old blasts.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreig2b4dwqrafj4fela3e6y57iacnhpz5kmwj2kknctm3tlxz7koema",
+  "contentHash": "da0f076844054f0a458364f63bf4004d3bf3d532c9d294d14d9b9aef9fa9c460",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:47.086Z",
+  "updatedAt": "2026-11-28T19:50:47.113Z",
+  "__v": 0
+}

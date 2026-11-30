@@ -1,5 +1,5 @@
 {
-  "_id": "6ac65ac020f041969301ee10",
+  "_id": "6b0b349e90119822a5e2b617",
   "schemaVersion": 1,
   "profile": {
     "id": "cyberia",
@@ -10,7 +10,7 @@
       "id": "thon-zheng",
       "type": "skin",
       "description": "Kaelen Thon-Zheng, a border-watch fabricator who barters reclaimed bark-composite gear for salvage.",
-      "activable": false
+      "activable": true
     },
     "stats": {
       "effect": 1,
@@ -25,11 +25,11 @@
       "metadataCid": "bafkreihmdi2qim6wvcjcw4ez4lmy2orkyirbyzidsicbg3rwv3ziyezvte"
     }
   },
-  "cid": "bafkreiafdgwoujxooyoi5rxgmmbp442t6jwsvy6q3dtwqvq3zvvi5e4gxe",
-  "contentHash": "0519acea26ee761c8ec6e66302fe7353f26d2ae3d0d8e768561bcd6a8e9386b9",
-  "createdBy": "6ac5491baa38993d97470ce4",
+  "cid": "bafkreieagcxmivxdrzatc2si6zyb3ylbih5p4kumyvcdwrew7kqqjzk2ca",
+  "contentHash": "8030aec456e38e41316a48f6701de16141fafe2a8cc5443b4496faa104e55a10",
+  "createdBy": "",
   "archivedAt": null,
-  "createdAt": "2026-11-12T02:12:52.700Z",
-  "updatedAt": "2026-11-12T02:12:52.898Z",
+  "createdAt": "2026-11-28T20:07:58.734Z",
+  "updatedAt": "2026-11-28T20:07:58.760Z",
   "__v": 0
 }

@@ -3,13 +3,13 @@
   "sourceCellX": 20,
   "sourceCellY": 48,
   "code": "interact-jiro-samsara-lin",
-  "label": "Jiro Samsara Lin",
+  "label": "Buffer Survey Post",
   "dialogCode": "default-jiro-samsara-lin",
   "questDialogueCodes": [
     {
       "questCode": "buffer-drift-survey",
       "dialogCode": "quest-talk-buffer-drift-survey",
-      "_id": "6a5c16aac86fa6bafd4e4bd5"
+      "_id": "6b0b349f90119822a5e2b622"
     }
   ],
   "shopItems": [
@@ -17,7 +17,7 @@
       "itemId": "elara-voss-kalu",
       "priceItemId": "coin",
       "priceQty": 85,
-      "_id": "6a5c162a35d4e57a36f1d57d"
+      "_id": "6b0b349f90119822a5e2b621"
     }
   ],
   "craftRecipes": [],
@@ -33,9 +33,9 @@
       "auction"
     ]
   },
-  "revision": 1,
+  "revision": 2,
   "_id": "6a5c162a2e1dbf5a3a3087ba",
   "createdAt": "2026-07-19T00:11:22.875Z",
-  "updatedAt": "2026-07-19T00:11:22.875Z",
+  "updatedAt": "2026-11-28T20:07:59.007Z",
   "__v": 0
 }

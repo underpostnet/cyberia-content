@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b309bc8612a79411a4daa",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "vault-keeper",
+      "type": "skin",
+      "description": "A Mutagen with white hair and pale skin in black clothes, keys at the belt.",
+      "activable": true
+    },
+    "stats": {
+      "effect": 1,
+      "resistance": 8,
+      "agility": 8,
+      "range": 0,
+      "intelligence": 2,
+      "utility": 1
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreig23dhlnv6qinylcyp6wkabh6nga47rjunbqv7nbzwdmep5c4pki4",
+  "contentHash": "dad8ceb6d7d04370b161feb28013f9a6073f14d1a1857ed0e6c3611fd171ea47",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:51.851Z",
+  "updatedAt": "2026-11-28T19:50:51.883Z",
+  "__v": 0
+}

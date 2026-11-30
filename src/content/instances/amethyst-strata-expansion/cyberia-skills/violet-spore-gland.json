@@ -1,0 +1,16 @@
+{
+  "_id": "6b0b1a585e82de034d501e44",
+  "triggerItemId": "violet-spore-gland",
+  "skills": [
+    {
+      "skillId": "spore-burst",
+      "logicEventId": "projectile",
+      "name": "Spore Burst",
+      "description": "Bursts a spore cloud toward the target. Spawn chance and lifetime scale with Intelligence and Range.",
+      "summonedEntityItemId": "biometric-masking-array"
+    }
+  ],
+  "createdAt": "2026-11-28T18:15:52.526Z",
+  "updatedAt": "2026-11-28T18:15:52.526Z",
+  "__v": 0
+}

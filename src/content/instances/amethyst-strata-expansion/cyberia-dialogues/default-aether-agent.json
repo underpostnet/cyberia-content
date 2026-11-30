@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1236",
+    "code": "default-aether-agent",
+    "order": 0,
+    "speaker": "Aether Council Agent",
+    "text": "Civilian, this zone is under Council administration. State your purpose and your permit number.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.385Z",
+    "updatedAt": "2026-11-28T15:05:30.385Z",
+    "__v": 0
+  }
+]

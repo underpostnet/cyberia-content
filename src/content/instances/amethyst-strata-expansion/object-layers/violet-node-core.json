@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b336c90119822a5e29b64",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "violet-node-core",
+      "type": "resource",
+      "description": "The dense, pulsing seed-core a changed humanoid carries; it tethers the violet growth to the array.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 4,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "bafkreihp2lyc5fn7l5wuhu44yymo2yu3tbczhtdjwzausvkbj4x5rnihmy",
+      "metadataCid": "bafkreic5ci3ii6s7k4nstesrypp3pmtb6rxbvb2tzjp27l76tob5qh3q5u"
+    }
+  },
+  "cid": "bafkreidtobsmmw2ow4fgjqojhdrpowndjrtvx54xpmler63woewlozskfi",
+  "contentHash": "737064c65b4eb70a64c1c938e2f759a34c675bf7977b1648fb76712cb7664a2a",
+  "createdBy": "system:saga-auto-run",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T20:02:52.899Z",
+  "updatedAt": "2026-11-28T20:08:01.705Z",
+  "__v": 0
+}

@@ -1,8 +1,8 @@
 {
-  "_id": "6af520a60aa5a7585e7942bf",
-  "objectLayerCid": "bafkreidaaymnsm7pspo4kopuuanxt5scusqxbmfbw2it5qorqi3jgy6wli",
+  "_id": "6b0b349ebed4f521905d15fd",
+  "objectLayerCid": "bafkreihtnooitti3w33va2zkcqdoyz72zbpzkddxmy3dxrsvqrwt5m6vge",
   "__v": 0,
-  "createdAt": "2026-11-12T02:12:54.340Z",
+  "createdAt": "2026-11-28T20:07:58.857Z",
   "format": "indexed8",
   "frameDurationMs": 250,
   "frames": {
@@ -92,6 +92,6 @@
     "#582e09ff"
   ],
   "revision": 1,
-  "updatedAt": "2026-11-12T02:12:54.340Z",
+  "updatedAt": "2026-11-28T20:07:58.857Z",
   "width": 25
 }

@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6b0aedbabed4f521905d1251",
+    "code": "default-atlas-pistol-mk2",
+    "order": 0,
+    "speaker": "Atlas Pistol MK2",
+    "text": "A compact Atlas sidearm that fires cyan energy rounds.",
+    "mood": "neutral",
+    "createdAt": "2026-11-28T15:05:30.429Z",
+    "updatedAt": "2026-11-28T15:05:30.429Z",
+    "__v": 0
+  }
+]

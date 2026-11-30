@@ -20,35 +20,35 @@
           "type": "kill",
           "itemId": "elara-voss-kalu",
           "quantity": 5,
-          "_id": "6a44fa84b38301b2f28dd50e"
+          "_id": "6b0b349e90119822a5e2b61b"
         }
       ],
-      "_id": "6a44fa84b38301b2f28dd50d"
+      "_id": "6b0b349e90119822a5e2b61a"
     },
     {
       "id": "harvest-nodes",
-      "description": "Recover the central growth nodes from the neutralized entities.",
+      "description": "Recover the node cores the neutralized humanoids carry.",
       "objectives": [
         {
           "type": "collect",
-          "itemId": "violet-growth-knot",
+          "itemId": "violet-node-core",
           "quantity": 1,
-          "_id": "6a44fa84b38301b2f28dd510"
+          "_id": "6b0b349e90119822a5e2b61d"
         }
       ],
-      "_id": "6a44fa84b38301b2f28dd50f"
+      "_id": "6b0b349e90119822a5e2b61c"
     }
   ],
   "rewards": [
     {
       "itemId": "spore-suppressor-slugger",
       "quantity": 1,
-      "_id": "6a44fa84b38301b2f28dd511"
+      "_id": "6b0b349e90119822a5e2b619"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "_id": "6a44f92c31ac5af0172d5c37",
   "createdAt": "2026-07-01T11:25:32.612Z",
-  "updatedAt": "2026-07-01T11:25:32.612Z",
+  "updatedAt": "2026-11-28T20:07:58.990Z",
   "__v": 0
 }

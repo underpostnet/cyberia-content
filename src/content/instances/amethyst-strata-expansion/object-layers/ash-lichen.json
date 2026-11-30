@@ -1,0 +1,35 @@
+{
+  "_id": "6b0b3098c8612a79411a4d60",
+  "schemaVersion": 1,
+  "profile": {
+    "id": "cyberia",
+    "version": 2
+  },
+  "data": {
+    "item": {
+      "id": "ash-lichen",
+      "type": "static",
+      "description": "A pale lichen that grows on ash and concrete and glows faintly at dusk.",
+      "activable": false
+    },
+    "stats": {
+      "effect": 0,
+      "resistance": 0,
+      "agility": 0,
+      "range": 0,
+      "intelligence": 0,
+      "utility": 0
+    },
+    "render": {
+      "cid": "",
+      "metadataCid": ""
+    }
+  },
+  "cid": "bafkreieb2h3mn4p556ojo4ar357w325hy3an3kzfv5tcfodyo3vvnrp6ra",
+  "contentHash": "81d1f6c6f1fdef9c977011df7f6deba7c6c0ddab25af6622b87876eb56c5fe88",
+  "createdBy": "",
+  "archivedAt": null,
+  "createdAt": "2026-11-28T19:50:48.559Z",
+  "updatedAt": "2026-11-28T19:50:48.653Z",
+  "__v": 0
+}

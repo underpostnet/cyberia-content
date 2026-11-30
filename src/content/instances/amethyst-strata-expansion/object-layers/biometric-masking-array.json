@@ -1,5 +1,5 @@
 {
-  "_id": "6acbe21380d54ffad7efb9fc",
+  "_id": "6b0b349e90119822a5e2b616",
   "schemaVersion": 1,
   "profile": {
     "id": "cyberia",
@@ -10,7 +10,7 @@
       "id": "biometric-masking-array",
       "type": "skill",
       "description": "A tactical adjustment that mimics the biological signature of the local violet-flora.",
-      "activable": true
+      "activable": false
     },
     "stats": {
       "effect": 6,
@@ -25,11 +25,11 @@
       "metadataCid": "bafkreie32qvtrgs5atife7erutvs2qy7uys77ayptvpt4n5k4scgnlqbzi"
     }
   },
-  "cid": "bafkreigmpp3kzttll7q57f7lx4kmoiny3ack6srwx3opyb5b6r3bthepmi",
-  "contentHash": "cc7bf6acce6b5fe1df97ebbf14c721b8d804af4a36bedcfc07a1f476199c8f62",
-  "createdBy": "66bcdbc25c813ef40a58073f",
+  "cid": "bafkreiekn726i46vvtmock2r37pij7wbjsncfbztqih66g6xfpostyltk4",
+  "contentHash": "8a6ff5e473d5acd8e12b51dfde84fec14c9a228733820fef1bd72bdd29e17357",
+  "createdBy": "",
   "archivedAt": null,
-  "createdAt": "2026-11-12T02:12:42.820Z",
-  "updatedAt": "2026-11-12T02:12:42.887Z",
+  "createdAt": "2026-11-28T20:07:58.647Z",
+  "updatedAt": "2026-11-28T20:07:58.681Z",
   "__v": 0
 }
