@@ -10,9 +10,11 @@
  *
  * A completion runs the same stages over an existing package, its `base`: the composition is the
  * base, and a stage runs only for a gap of the base or of the request `coverage`. A definition of the
- * base keeps every field it has; a stage only adds the fields it lacks, and the new offers of an action. The repair step then replaces
- * the definitions of its scope ({@link repairScope}) it corrects, and adds the definitions a
- * correction needs; it changes no other definition.
+ * base keeps every field it has; a stage only adds the fields it lacks, and the new offers of an action.
+ *
+ * The repair step corrects the findings the request names and each finding the stages added to the
+ * base. It replaces the definitions of its scope ({@link repairScope}) it corrects, and adds the
+ * definitions a correction needs; it changes no other definition.
  *
  * A generation is a state that each step advances: the theme, each stage, then the package. The
  * state is JSON, so a caller can store it after each step and resume a generation that stopped.
@@ -163,6 +165,30 @@ export function repairScope(pkg, targets) {
   const biomes = new Set(pkg.definitions.filter(({ id }) => scope.has(id)).flatMap(({ locations = [] }) => locations));
   for (const { id, biome } of pkg.definitions) if (kindOf(id) === 'map' && biomes.has(biome)) scope.add(id);
   return pkg.definitions.map(({ id }) => id).filter((id) => scope.has(id));
+}
+
+/**
+ * The world entities of the registry that give each item of `ids`: a node whose harvest yields it, or a
+ * character that drops it. A saga reuses one by placing it on a map.
+ */
+function worldSources(registry, ids) {
+  const sources = {};
+  for (const definition of registry.definitions.values()) {
+    if (!standsInWorld(definition)) continue;
+    const given = [definition.harvest?.yields, ...(definition.entity?.drops ?? []).map(({ item }) => item)];
+    for (const id of new Set(given.filter((item) => ids.includes(item))))
+      (sources[id] ??= []).push({ id: definition.id, locations: definition.locations ?? [] });
+  }
+  return sources;
+}
+
+/** The findings of a package that its base does not have, as repair findings: what the stages added. */
+function addedFindings(pkg, base, registry) {
+  const key = ({ id, message }) => `${id}\n${message}`;
+  const known = new Set(base ? validatePackage(normalizePackage(base, { registry }), registry).map(key) : []);
+  return validatePackage(pkg, registry)
+    .filter((finding) => !known.has(key(finding)))
+    .map(({ id, message }) => ({ target: id, problem: message }));
 }
 
 /** The steps of a generation, in order: the theme, the six stages, the repair, then the package. */
@@ -466,14 +492,17 @@ const STAGE_CONTEXTS = {
       effects: definitionsOfKind(registry, 'effect').map(({ id, name }) => ({ id, name })),
     };
   },
-  repair: ({ pkg, lookup, registry, repair, world }) => {
+  repair: ({ pkg, base, lookup, registry, repair, world }) => {
     const own = new Set(pkg.definitions.map(({ id }) => id));
     // A finding a world draft clears needs no saga definition: the target world gives its context.
-    const findings = repair.filter(({ target, document }) => own.has(target) || (document && world));
+    const findings = [...repair, ...addedFindings(pkg, base, registry)].filter(
+      ({ target, document }) => own.has(target) || (document && world),
+    );
     if (findings.length === 0) return null;
     const scope = repairScope(pkg, [...new Set(findings.map(({ target }) => target).filter((id) => own.has(id)))]);
     const definitions = scope.map(lookup);
     const named = [...referencesOf(definitions)];
+    const sources = worldSources(registry, named.filter(isLabeled));
     // A reference of a kind only the foundation defines can only name a definition the foundation holds.
     const unknownKinds = [
       ...new Set(named.filter((id) => !lookup(id) && FOUNDATION_KINDS.includes(kindOf(id))).map(kindOf)),
@@ -498,6 +527,7 @@ const STAGE_CONTEXTS = {
           ]),
         ),
       }),
+      ...(Object.keys(sources).length > 0 && { sources }),
       ...(world && { world }),
       contract: { market: CONTRACT.market, economy: CONTRACT.economy },
       moods: MOODS,
@@ -518,9 +548,9 @@ const worldChanges = (answer) =>
 
 /**
  * The repair answer applied: each target becomes its corrected definition, each new definition joins
- * the package, and each world document of the answer becomes a draft. A definition outside the scope
- * of the repair keeps its place unchanged. Each finding the answer cannot clear stays in `unresolved`,
- * with its reason.
+ * the package, and each world document of the answer becomes a draft when the request read the world.
+ * A definition outside the scope of the repair keeps its place unchanged. Each finding the answer
+ * cannot clear stays in `unresolved`, with its reason.
  */
 function applyRepair(state, answer, targets, existing) {
   const corrected = new Map();
@@ -536,7 +566,7 @@ function applyRepair(state, answer, targets, existing) {
       definitions: [...state.raw.definitions.map((definition) => corrected.get(definition.id) ?? definition), ...added],
     },
     changed: [...corrected.keys()],
-    drafts: worldChanges(answer),
+    drafts: state.request.world ? worldChanges(answer) : [],
     unresolved: (Array.isArray(answer?.unresolved) ? answer.unresolved : [])
       .filter((entry) => typeof entry?.definition === 'string' && typeof entry.reason === 'string')
       .map(({ definition, reason }) => ({ definition, reason })),
@@ -598,6 +628,7 @@ async function stageStep(stage, state, { registry, model, log }) {
   const repair = base ? (request.repair ?? []) : [];
   const context = STAGE_CONTEXTS[stage]({
     pkg,
+    base,
     registry,
     lookup,
     own,

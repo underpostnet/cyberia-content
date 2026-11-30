@@ -230,6 +230,9 @@ the LLM, six bounded stages, each one returning definitions
    │   5 actions     → what each quest provider and talk target offers
    │   6 abilities   → abilities of new items, reused or defined
    ▼
+repair  (the LLM corrects each content finding the stages made)
+   │
+   ▼
 normalize → validate → src/content/sagas/<saga-code>.json
 ```
 
@@ -274,8 +277,10 @@ those definitions whole, the definitions they name, for each kind only the found
 they name with no definition the foundation definitions of that kind (`foundation`), the target world
 read only when the request holds it, and the dialogue moods; it replaces each target with its
 corrected definition and adds the definitions a correction needs. It changes no other definition
-and no world document. A finding of an unknown reference holds `reference`: `{ id, kind,
-foundationOnly }`, where `foundationOnly` says that only the foundation defines that kind.
+and no world document. The repair step of a generation or a completion also corrects each content
+finding its stages made, so one wrong reference does not fail the whole package. A finding of an
+unknown reference holds `reference`: `{ id, kind, foundationOnly }`, where `foundationOnly` says that
+only the foundation defines that kind.
 
 A repair is a state with a `base` package and a request `repair` without `coverage`. Its steps are the
 repair and the package: no theme and no stage run. The base keeps its identity and every definition no

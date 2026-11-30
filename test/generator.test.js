@@ -791,6 +791,26 @@ describe('saga completion', () => {
     );
   });
 
+  it('gives the repair the world entities of other sources that give an item, to place before it defines one', async () => {
+    const base = await basePackage();
+    const stall = base.definitions.find(({ id }) => id === 'action.relay-stall');
+    stall.recipes = [
+      {
+        outputs: [{ item: 'weapon.relay-rifle', quantity: 1 }],
+        ingredients: [{ item: 'resource.rustbark-log', quantity: 2 }],
+      },
+    ];
+    const client = stubClient();
+    let state = generationState(
+      { repair: [{ target: 'action.relay-stall', problem: 'rustbark-log: no source' }] },
+      { base },
+    );
+    while (nextStep(state)) state = await runStep(state, { registry, client, log });
+    const [repair] = client.prompts;
+    expect(repair.system).toContain('context.sources lists, for each item the definitions name');
+    expect(repair.user).toMatch(/"sources":\{[^}]*"resource\.rustbark-log":\[[^\]]*"id":"tree\.rustbark"/);
+  });
+
   it('skips the repair of a finding on a definition the saga does not hold', async () => {
     const base = await basePackage();
     const client = stubClient();
@@ -798,6 +818,37 @@ describe('saga completion', () => {
     while (nextStep(state)) state = await runStep(state, { registry, client, log });
     expect(client.prompts).toEqual([]);
     expect(state.package).toEqual(base);
+  });
+
+  it('repairs each content finding its stages made, and no finding of the base the request leaves out', async () => {
+    const client = stubClient((stages) => {
+      const [quest] = stages.quests.definitions;
+      stages.repair = {
+        definitions: [structuredClone(quest)],
+        world: [{ domain: 'economy', code: 'relay-watch', data: { code: 'relay-watch' }, reason: 'unread' }],
+      };
+      quest.steps[0].objectives[0].target = 'character.relay-ghost';
+    });
+    let generated = generationState({ prompt: 'A relay keeper' });
+    while (nextStep(generated)) generated = await runStep(generated, { registry, client, log });
+    expect(generated.findings).toEqual([]);
+    expect(generated.drafts).toEqual([]);
+    const pkg = generated.package;
+    const repair = client.prompts.find(({ system }) => system.includes('STAGE: repair.'));
+    expect(repair.user).toContain(
+      '"problem":"steps[0].objectives[0].target names unknown definition character.relay-ghost"',
+    );
+    expect(pkg.definitions.find(({ id }) => id === 'quest.relay-first').steps[0].objectives[0].target).toBe(
+      'character.drift-merchant',
+    );
+
+    const base = structuredClone(pkg);
+    base.definitions.find(({ id }) => id === 'quest.relay-first').steps[0].objectives[0].target =
+      'character.relay-ghost';
+    const asked = stubClient();
+    let state = generationState({ repair: [{ target: 'action.relay-stall', problem: 'x' }] }, { base });
+    while (nextStep(state)) state = await runStep(state, { registry, client: asked, log });
+    expect(asked.prompts[0].user).not.toContain('names unknown definition');
   });
 });
 
